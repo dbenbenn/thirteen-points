@@ -6,8 +6,8 @@
 @media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--mut:#a0a0a0;--line:#777;--disk:#2e2e2e;--cell:#222;--or:#e76624;--bl:#338ced;--gr:#00a888;--btn:#2c2c2c}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 40px}h1{font-size:1.5rem;margin:0 0 4px;text-wrap:balance}p{margin:.4em 0;max-width:70ch}.mut{color:var(--mut)}
-.planes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 8px}figcaption span{min-height:3em}@media(max-width:720px){.planes{grid-template-columns:1fr}figcaption span{min-height:0}}
-figure{margin:0;min-width:0}figcaption{font-weight:600}figcaption span{display:block;font-weight:400;color:var(--mut);font-size:.88rem}
+.planes{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;row-gap:0;margin:14px 0 8px}@media(max-width:720px){.planes{grid-template-columns:1fr}figure+figure{margin-top:16px}}
+figure{margin:0;min-width:0;display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:0}figcaption{font-weight:600}figcaption span{display:block;font-weight:400;color:var(--mut);font-size:.88rem}
 canvas{display:block;width:100%;aspect-ratio:1;margin-top:6px;border-radius:6px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 #say{margin:14px 0;display:grid;gap:6px}#say div{display:grid;grid-template-columns:minmax(0,21em) auto;gap:12px;align-items:center;justify-content:start}#say dt{color:var(--mut)}#say dd{margin:0}.v{display:block;width:5.8em;padding:2px 10px;border-radius:999px;background:var(--btn);text-align:center;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.v.wide{width:11.5em}@media(max-width:480px){#say div{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}}
 .bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}a{color:var(--bl)}button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
@@ -18,7 +18,7 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 <p class="mut">Can a honeycomb of disjoint unit disks be shifted so that it covers all the points? Every position on the right stands for one shift of the packing on the left. It belongs to the point that is farthest from its nearest disk center.</p>
 <div class="planes">
 <figure><figcaption>The points and the packing<span>Drag the background to shift the packing. Click a point to select it, or drag it. Double-click to add a point.</span></figcaption><canvas id="a" tabindex="0" aria-label="Points and disk packing. Arrow keys shift the packing, Delete removes the selected point."></canvas></figure>
-<figure><figcaption>The plane of shifts<span>Drag the cross: it is where the disk center is on the left. The hexagon is one cell, centered on the selected point; everything outside repeats it.</span></figcaption><canvas id="b" tabindex="0" aria-label="Plane of shifts divided into regions. Arrow keys move the cross."></canvas></figure>
+<figure><figcaption>The plane of shifts<span>Drag to move the cross: it is where the disk center is on the left. The hexagon is one cell, centered on the selected point; everything outside repeats it.</span></figcaption><canvas id="b" tabindex="0" aria-label="Plane of shifts divided into regions. Arrow keys move the cross."></canvas></figure>
 </div>
 <div class="key"><span><i style="background:var(--or)"></i>selected point and its region</span><span><i style="background:var(--bl)"></i>point under the pointer and its region</span><span><i style="background:var(--gr)"></i>shifts that cover all points</span></div>
 <div class="bar" role="group" aria-label="Point sets"><button data-set="hard">Hardest 13 points</button><button data-set="bn">18 points: no luck without rotating</button><button data-set="rnd">Random points</button><button id="best">Go to the best shift</button></div>
@@ -86,9 +86,9 @@ A.onpointerdown=e=>{const p=at(A,e),k=near(p);A.setPointerCapture(e.pointerId);d
 A.onpointermove=e=>{const p=at(A,e);if(!drag){const k=near(p);if(k!=hov){hov=k;draw()}return}const d=[p[0]-drag.p[0],p[1]-drag.p[1]];
  if(drag.k>=0){if(!drag.m&&Math.hypot(...d)*p[2]<4)return;drag.m=1;const c=v=>Math.max(-LIM,Math.min(LIM,v));P[drag.k]=[c(drag.o[0]+d[0]),c(drag.o[1]+d[1])];mark('');change(1)}else{z=[drag.z[0]+d[0],drag.z[1]+d[1]];draw()}};
 let tap=null;A.onpointercancel=()=>drag=null;A.onpointerup=e=>{const g=drag;drag=null;if(!g||g.k>=0)return tap=null;const p=at(A,e);if(Math.hypot(p[0]-g.p[0],p[1]-g.p[1])*p[2]>5)return tap=null;const t=performance.now();if(tap&&t-tap.t<400&&Math.hypot(p[0]-tap.p[0],p[1]-tap.p[1])*p[2]<20){tap=null;if(Math.max(Math.abs(p[0]),Math.abs(p[1]))<=LIM)add([p[0],p[1]])}else tap={t,p}};A.onpointerleave=()=>{if(!drag&&hov>=0){hov=-1;draw()}};
-let db=0;const setz=e=>{const p=at(B,e);z=[p[0],p[1]];draw()};
-B.onpointerdown=e=>{B.setPointerCapture(e.pointerId);db=1;setz(e)};B.onpointerup=B.onpointercancel=()=>db=0;
-B.onpointermove=e=>{if(db)return setz(e);if(!map)return;const p=at(B,e),N=map.N,i=Math.floor((p[0]+R)/(2*R)*N),j=Math.floor((R-p[1])/(2*R)*N),k=i>=0&&j>=0&&i<N&&j<N?map.ix[j*N+i]:-1,h=k==sel?-1:k;if(h!=hov){hov=h;draw()}};
+let db=null;
+B.onpointerdown=e=>{B.setPointerCapture(e.pointerId);db={p:at(B,e),z:[...z]}};B.onpointerup=B.onpointercancel=()=>db=null;
+B.onpointermove=e=>{const p=at(B,e);if(db){z=[db.z[0]+p[0]-db.p[0],db.z[1]+p[1]-db.p[1]];return draw()}if(!map)return;const N=map.N,i=Math.floor((p[0]+R)/(2*R)*N),j=Math.floor((R-p[1])/(2*R)*N),k=i>=0&&j>=0&&i<N&&j<N?map.ix[j*N+i]:-1,h=k==sel?-1:k;if(h!=hov){hov=h;draw()}};
 B.onpointerleave=()=>{if(hov>=0){hov=-1;draw()}};
 for(const c of[A,B])c.onkeydown=e=>{if(c==A&&(e.key=='Delete'||e.key=='Backspace')){e.preventDefault();return del()}const s=e.shiftKey?.1:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){z=[z[0]+d[0],z[1]+d[1]];e.preventDefault();draw()}};
 function mark(n){document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set==n))}
