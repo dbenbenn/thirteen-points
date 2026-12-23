@@ -37,8 +37,8 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 <p class="mut">This picture belongs to <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">Every thirteen points in the plane can be covered by disjoint unit disks</a>, which shows that for 13 points a covering by disjoint disks always exists, if the packing may also be rotated and far-apart groups of points are treated separately. <a href="https://github.com/dbenbenn/thirteen-points">Source</a>.</p>
 </main><script>
 'use strict';
-const HARD=[[0.00521, -0.31806], [-0.27284, 0.63586], [-0.58575, -0.37842], [-0.34254, 0.16354], [0.3794, -0.61458], [-0.12738, -0.78826], [0.69231, 0.3997], [0.31127, 0.8279], [1.25365, 0.5156], [0.512, -0.14438], [0.13096, 0.28381], [-1.02964, -0.55422], [-0.92665, -0.02849]],BN=[[-0.709, 0.0], [0.709, 0.0], [0.0, -0.687624], [0.0, 0.687624], [0.0, -0.796743], [0.0, 0.796743], [-0.305, -0.2702], [-0.305, 0.2702], [0.305, -0.2702], [0.305, 0.2702], [-0.936, -0.505759], [-0.936, 0.505759], [0.936, -0.505759], [0.936, 0.505759], [-0.554, -0.701481], [-0.554, 0.701481], [0.554, -0.701481], [0.554, 0.701481]],S3=Math.sqrt(3),R=2.4,LIM=1.4;      // both planes show the square |x|,|y| <= R in the same coordinates; points stay within LIM
-let P,z=[-.222,-.141],al=0,sel=6,hov=-1,map=null,info={},hc=null,ani=0;      // hc: displayed centre of the hexagon, on its way to the selected point
+const HARD=[[0.00521, -0.31806], [-0.27284, 0.63586], [-0.58575, -0.37842], [-0.34254, 0.16354], [0.3794, -0.61458], [-0.12738, -0.78826], [0.69231, 0.3997], [0.31127, 0.8279], [1.25365, 0.5156], [0.512, -0.14438], [0.13096, 0.28381], [-1.02964, -0.55422], [-0.92665, -0.02849]],BN=[[-0.709, 0.0], [0.709, 0.0], [0.0, -0.687624], [0.0, 0.687624], [0.0, -0.796743], [0.0, 0.796743], [-0.305, -0.2702], [-0.305, 0.2702], [0.305, -0.2702], [0.305, 0.2702], [-0.936, -0.505759], [-0.936, 0.505759], [0.936, -0.505759], [0.936, 0.505759], [-0.554, -0.701481], [-0.554, 0.701481], [0.554, -0.701481], [0.554, 0.701481]],S3=Math.sqrt(3),R=2,LIM=1.96;      // both planes show the square |x|,|y| <= R in the same coordinates; points can go anywhere in it
+let P,z=[-.222,-.141],al=0,sel=6,hov=-1,map=null,info={};
 const A=document.getElementById('a'),B=document.getElementById('b'),$=i=>document.getElementById(i);
 const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const rgb=n=>{const h=col(n).slice(1),f=h.length==3?[...h].map(c=>c+c):h.match(/../g);return f.map(x=>parseInt(x,16))};
@@ -63,14 +63,11 @@ function paintB(){if(!map)compute(live?260:600);const{N,ix,good}=map,W=B.width,g
  for(let o=0;o<N*N;o++){const k=ix[o],i=o%N;let c=k==sel?or:k==hov?bl:ce;if(good[o])c=k==sel||k==hov?c.map((v,t)=>.45*v+.55*gr[t]):gr.map((v,t)=>.6*v+.4*ce[t]);
   if((i<N-1&&ix[o+1]!=k)||(o<N*N-N&&ix[o+N]!=k))c=li;for(let t=0;t<3;t++)D[4*o+t]=c[t];D[4*o+3]=255}
  off.width=off.height=N;off.getContext('2d').putImageData(im,0,0);g.imageSmoothingEnabled=true;g.fillStyle=col('--bg');g.fillRect(0,0,W,W);g.globalAlpha=.38;g.drawImage(off,0,0,W,W);g.globalAlpha=1;
- const u=W/(2*R),q=W/520,X=x=>W/2+u*x,Y=y=>W/2-u*y;if(!hc)hc=[...mid()];
+ const u=W/(2*R),q=W/520,X=x=>W/2+u*x,Y=y=>W/2-u*y,hc=mid();
  g.beginPath();for(let k=0;k<6;k++){const t=al+Math.PI/6+k*Math.PI/3,x=X(hc[0]+2/S3*Math.cos(t)),y=Y(hc[1]+2/S3*Math.sin(t));k?g.lineTo(x,y):g.moveTo(x,y)}g.closePath();
  g.save();g.clip();g.drawImage(off,0,0,W,W);g.restore();g.lineWidth=2.4*q;g.strokeStyle=col('--ink');g.stroke();
  if($('unit').checked){g.lineWidth=1.5*q;g.beginPath();g.arc(X(hc[0]),Y(hc[1]),u,0,7);g.stroke()}
  const r=red(z[0]-hc[0],z[1]-hc[1]);for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const l=rot(2*i+j,S3*j,al);cross(g,X(hc[0]+r[0]+l[0]),Y(hc[1]+r[1]+l[1]),q,i||j?.35:1)}}
-// slide the hexagon to the selected point; the regions stay where they are
-function slide(){const a=[...hc],t0=performance.now(),id=++ani;if(matchMedia('(prefers-reduced-motion:reduce)').matches){hc=[...mid()];return draw()}
- (function step(n){if(id!=ani)return;const k=Math.min(1,Math.max(0,(n-t0)/450)),w=k*k*(3-2*k),m=mid();hc=[a[0]+w*(m[0]-a[0]),a[1]+w*(m[1]-a[1])];draw();if(k<1)requestAnimationFrame(step)})(t0)}
 function cross(g,x,y,q,o){g.globalAlpha=o;for(const[c,w]of[[col('--bg'),5],[col('--ink'),2.2]]){g.strokeStyle=c;g.lineWidth=w*q;g.beginPath();g.moveTo(x-8*q,y);g.lineTo(x+8*q,y);g.moveTo(x,y-8*q);g.lineTo(x,y+8*q);g.stroke()}g.globalAlpha=1}
 function paintA(){const W=size(A),g=A.getContext('2d'),u=W/(2*R),q=W/520,X=p=>W/2+u*p[0],Y=p=>W/2-u*p[1];g.fillStyle=col('--bg');g.fillRect(0,0,W,W);const z0=red(z[0],z[1]);
  for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const l=rot(2*i+j,S3*j,al),c=[z0[0]+l[0],z0[1]+l[1]];if(Math.hypot(...c)>R*1.5+1)continue;g.beginPath();g.arc(X(c),Y(c),u,0,7);g.fillStyle=col('--disk');g.fill();g.strokeStyle=col('--line');g.lineWidth=1.1*q;g.stroke();cross(g,X(c),Y(c),q,1)}
@@ -85,9 +82,9 @@ let live=0;function change(l){live=l?1:0;map=null;draw();clearTimeout(fine);if(l
 const at=(c,e)=>{const b=c.getBoundingClientRect(),u=b.width/(2*R);return[(e.clientX-b.left)/u-R,R-(e.clientY-b.top)/u,u]};
 function near(p){let k=-1,m=16/p[2];P.forEach((r,i)=>{const d=Math.hypot(r[0]-p[0],r[1]-p[1]);if(d<m){m=d;k=i}});return k}
 let drag=null;
-A.onpointerdown=e=>{const p=at(A,e),k=near(p);A.setPointerCapture(e.pointerId);drag={p,k,z:[...z],o:k>=0?[...P[k]]:0};if(k>=0&&k!=sel){sel=k;slide()}};
+A.onpointerdown=e=>{const p=at(A,e),k=near(p);A.setPointerCapture(e.pointerId);drag={p,k,z:[...z],o:k>=0?[...P[k]]:0};if(k>=0&&k!=sel){sel=k;draw()}};
 A.onpointermove=e=>{const p=at(A,e);if(!drag){const k=near(p);if(k!=hov){hov=k;draw()}return}const d=[p[0]-drag.p[0],p[1]-drag.p[1]];
- if(drag.k>=0){if(!drag.m&&Math.hypot(...d)*p[2]<4)return;drag.m=1;const c=v=>Math.max(-LIM,Math.min(LIM,v));P[drag.k]=[c(drag.o[0]+d[0]),c(drag.o[1]+d[1])];ani++;hc=[...P[drag.k]];mark('');change(1)}else{z=[drag.z[0]+d[0],drag.z[1]+d[1]];draw()}};
+ if(drag.k>=0){if(!drag.m&&Math.hypot(...d)*p[2]<4)return;drag.m=1;const c=v=>Math.max(-LIM,Math.min(LIM,v));P[drag.k]=[c(drag.o[0]+d[0]),c(drag.o[1]+d[1])];mark('');change(1)}else{z=[drag.z[0]+d[0],drag.z[1]+d[1]];draw()}};
 let tap=null;A.onpointercancel=()=>drag=null;A.onpointerup=e=>{const g=drag;drag=null;if(!g||g.k>=0)return tap=null;const p=at(A,e);if(Math.hypot(p[0]-g.p[0],p[1]-g.p[1])*p[2]>5)return tap=null;const t=performance.now();if(tap&&t-tap.t<400&&Math.hypot(p[0]-tap.p[0],p[1]-tap.p[1])*p[2]<20){tap=null;if(Math.max(Math.abs(p[0]),Math.abs(p[1]))<=LIM)add([p[0],p[1]])}else tap={t,p}};A.onpointerleave=()=>{if(!drag&&hov>=0){hov=-1;draw()}};
 let db=0;const setz=e=>{const p=at(B,e);z=[p[0],p[1]];draw()};
 B.onpointerdown=e=>{B.setPointerCapture(e.pointerId);db=1;setz(e)};B.onpointerup=B.onpointercancel=()=>db=0;
@@ -96,10 +93,10 @@ B.onpointerleave=()=>{if(hov>=0){hov=-1;draw()}};
 for(const c of[A,B])c.onkeydown=e=>{if(c==A&&(e.key=='Delete'||e.key=='Backspace')){e.preventDefault();return del()}const s=e.shiftKey?.1:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){z=[z[0]+d[0],z[1]+d[1]];e.preventDefault();draw()}};
 function mark(n){document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set==n))}
 const MAX=40;function count(){$('n').value=P.length;$('less').disabled=P.length<2;$('more').disabled=P.length>=MAX}
-function add(p){if(P.length>=MAX)return;if(!p){let b=-1;for(let i=0;i<25;i++){const c=[(Math.random()*2-1)*1.25,(Math.random()*2-1)*1.25],d=Math.min(...P.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));if(d>b){b=d;p=c}}}P.push(p);sel=P.length-1;hov=-1;mark('');count();change();slide()}
-function del(){if(P.length<2)return;P.splice(sel,1);sel=Math.min(sel,P.length-1);hov=-1;mark('');count();change();slide()}
+function add(p){if(P.length>=MAX)return;if(!p){let b=-1;for(let i=0;i<25;i++){const c=[(Math.random()*2-1)*1.5,(Math.random()*2-1)*1.5],d=Math.min(...P.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));if(d>b){b=d;p=c}}}P.push(p);sel=P.length-1;hov=-1;mark('');count();change()}
+function del(){if(P.length<2)return;P.splice(sel,1);sel=Math.min(sel,P.length-1);hov=-1;mark('');count();change()}
 $('more').onclick=()=>add();$('less').onclick=del;
-function load(n){if(n=='rnd')P=Array.from({length:P?P.length:13},()=>[(Math.random()*2-1)*1.3,(Math.random()*2-1)*1.3]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0.0°';mark(n);count();change();hc?slide():0}
+function load(n){if(n=='rnd')P=Array.from({length:P?P.length:13},()=>[(Math.random()*2-1)*1.6,(Math.random()*2-1)*1.6]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0.0°';mark(n);count();change()}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>load(b.dataset.set));
 $('best').onclick=()=>{live=0;compute();const t=info.bz,r=red(t[0]-z[0],t[1]-z[1]),a=[...z],s=performance.now(),slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
  (function step(n){const k=slow?Math.min(1,(n-s)/500):1,w=k*k*(3-2*k);z=[a[0]+w*r[0],a[1]+w*r[1]];draw();if(k<1)requestAnimationFrame(step)})(s)};

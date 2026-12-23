@@ -1,5 +1,9 @@
 import asyncio, pathlib
 URL = pathlib.Path(__file__).with_name('index.html').resolve().as_uri()
+import os, subprocess
+if 'PLAYWRIGHT_BROWSERS_PATH' not in os.environ:      # NixOS keeps the browsers' path in the systemd user environment
+    try: os.environ.update(l.split('=', 1) for l in subprocess.run(['systemctl', '--user', 'show-environment'], capture_output=True, text=True).stdout.splitlines() if l.startswith('PLAYWRIGHT'))
+    except OSError: pass
 from playwright.async_api import async_playwright
 async def main():
     async with async_playwright() as p:
@@ -7,10 +11,12 @@ async def main():
         pg=await b.new_page(viewport={'width':1100,'height':900}); pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
         await pg.goto(URL); await pg.wait_for_timeout(500); say=lambda: pg.evaluate("[...document.querySelectorAll('.v')].map(e=>e.value).join(' | ')")
         print('1 start:',await say()); await pg.screenshot(path='/tmp/w1.png')
-        A=await pg.locator('#a').bounding_box(); B=await pg.locator('#b').bounding_box(); u=A['width']/4.8; at=lambda x,y,K=A:(K['x']+K['width']/2+u*x,K['y']+K['height']/2-u*y)
-        P=await pg.evaluate('P'); await pg.evaluate('window.m0=map;window.tr=[];const D0=paintB;paintB=function(){D0();tr.push([...hc])}'); await pg.mouse.click(*at(*P[0])); await pg.wait_for_timeout(700); print('2 click point 0, sel =',await pg.evaluate('sel'))
-        tr=await pg.evaluate('tr'); x=[a[0] for a in tr]; print('  hexagon slides in',len(tr),'frames to the point; regions untouched:',await pg.evaluate('m0===map')); assert await pg.evaluate('m0===map') and len(tr)>4 and abs(tr[-1][0]-P[0][0])<1e-6 and max(abs(b-a) for a,b in zip(x,x[1:]))<.35
-        z0=await pg.evaluate('z'); await pg.mouse.move(*at(2.1,-2.1)); await pg.mouse.down(); await pg.mouse.move(*at(1.8,-1.9),steps=5); await pg.mouse.up(); z1=await pg.evaluate('z'); print('3 drag packing by (-.3,.2):',[round(b-a,3) for a,b in zip(z0,z1)])
+        A=await pg.locator('#a').bounding_box(); B=await pg.locator('#b').bounding_box(); u=A['width']/4; at=lambda x,y,K=A:(K['x']+K['width']/2+u*x,K['y']+K['height']/2-u*y)
+        P=await pg.evaluate('P'); await pg.evaluate('window.m0=map'); await pg.mouse.click(*at(*P[0])); await pg.wait_for_timeout(150); print('2 click point 0, sel =',await pg.evaluate('sel'),'regions untouched:',await pg.evaluate('m0===map')); assert await pg.evaluate('m0===map&&sel===0')
+        for x,y in ((1.9,1.9),(-1.9,-1.9),(1.9,-1.9)):
+            q=await pg.evaluate('P[0]'); await pg.mouse.move(*at(*q)); await pg.mouse.down(); await pg.mouse.move(*at(x,y),steps=6); await pg.mouse.up(); q=await pg.evaluate('P[0]'); assert abs(q[0]-x)<.02 and abs(q[1]-y)<.02,(q,x,y)
+        await pg.mouse.move(*at(*q)); await pg.mouse.down(); await pg.mouse.move(*at(5,0),steps=4); await pg.mouse.up(); q=await pg.evaluate('P[0]'); assert q[0]<=1.97; print('  a point can be dragged into every corner, and not out of view'); await pg.click('[data-set=hard]'); await pg.evaluate('scrollTo(0,0)'); await pg.wait_for_timeout(150)
+        z0=await pg.evaluate('z'); await pg.mouse.move(*at(1.9,-1.8)); await pg.mouse.down(); await pg.mouse.move(*at(1.6,-1.6),steps=5); await pg.mouse.up(); z1=await pg.evaluate('z'); print('3 drag packing by (-.3,.2):',[round(b-a,3) for a,b in zip(z0,z1)])
         q=await pg.evaluate('P[sel]'); await pg.mouse.click(*at(q[0]+.3,q[1]+.4,B)); await pg.wait_for_timeout(100); print('4 click dual (.3,.4): dist of selected =',await pg.evaluate('dist(P[sel],z)'))
         await pg.click('#best'); await pg.wait_for_timeout(900); print('5 best:',await say(), await pg.evaluate('info.best'))
         await pg.click('[data-set=bn]'); await pg.click('#best'); await pg.wait_for_timeout(900); print('6 18 pts:',await say(), await pg.evaluate('info.best'))
