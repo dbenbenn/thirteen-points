@@ -51,13 +51,13 @@ Before the formulas, here is the structure of the proof in words. Suppose that t
 This cell is a regular hexagon of area $2\sqrt3\approx3.464$. We divide the plane of shifts among the thirteen given points: a shift belongs to the point that is farthest from its nearest disk centre (Figure~\ref{f0}). This is a farthest-point Voronoi diagram, for distances modulo the lattice. We call the region of a point its
 \emph{share}. The average share has area $2\sqrt3/13\approx0.266$.
 
-\begin{figure}[!ht]\centering\includegraphics[width=.94\textwidth]{fig/fig0.pdf}
-\caption{A set of thirteen points. Left: a shift of the packing that misses the orange point; the blue point is covered. Right: the plane of shifts, one cell drawn around the orange point. It is divided into the thirteen shares; those of the orange and the blue point are filled. The large cross marks the same shift in both pictures.
+\begin{figure}[!ht]\centering\includegraphics[width=.8\textwidth]{fig/fig0.pdf}
+\caption{A set of thirteen points. Left: a shift of the packing that misses the orange point; the blue point is covered. Right: one cell of the plane of shifts, divided into the thirteen shares; those of the orange and the blue point are filled. A position here stands for a shift, not for a point: the centre of the hexagon is the shift that places a disk centre on the orange point. The crosses mark the same shift in both pictures, which have the same scale.
 The set is the hardest we know for a packing in a fixed orientation. It is not a counterexample: about $5\%$ of the shifts miss no point.}\label{f0}\end{figure}
 
 \emph{Every shift misses a point.} By assumption, for every shift some point has distance at least~$1$ from its nearest disk centre. This holds in particular for the farthest point. So the share of a point contains only shifts that miss it.
 
-\emph{There is little room for the shares.} Draw the hexagon of shifts around one of the given points, as on the right of Figure~\ref{f0} for the orange point. Then the distance of a shift from the centre of the hexagon is the distance of the point from its nearest disk centre. So the share of the point must avoid the unit disk. What
+\emph{There is little room for the shares.} For one of the given points, take the hexagon whose centre is the shift that places a disk centre on this point, as in Figure~\ref{f0} for the orange point. Then the distance of a shift from the centre of the hexagon equals the distance of the point from its nearest disk centre. So the share of the point must avoid the unit disk. What
 remains are the six corners of the hexagon outside the disk. Their total area is $2\sqrt3-\pi\approx0.322$. So the other twelve points may take away only $0.322-0.266=0.056$ of the corners, on average.
 
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.

@@ -18,16 +18,16 @@ i=np.unravel_index(depth.argmax(),depth.shape); y=Y[i]; z=P[k]+y; print('shift',
 good=(D.max(0)<1)&(H<0); print('area of shifts that miss no point %.5f'%(good.sum()*(g[1]-g[0])**2),'of',2*s3)
 ar=[((A==m)&(H<0)).sum()*(g[1]-g[0])**2 for m in range(n)]; print('shares',np.round(ar,3)); dz=D[:,i[0],i[1]]
 j=max((m for m in range(n) if m!=k and dz[m]<.93),key=lambda m:ar[m]); B=(A==j)&(H<0); print('blue',j,P[j],'distance',dz[j],'share',ar[j])
-f,(a,b)=plt.subplots(1,2,figsize=(6.0,2.95),gridspec_kw={'width_ratios':[1.12,1]})
+f=plt.figure(figsize=(6.0,3.3)); u=3.55; a=f.add_axes([.005,.01,u/6.05,.92]); b=f.add_axes([(u+.1)/6.05,.01,2.4/6.05,.92])      # one inch per unit in both
 for l in L:
     q=z+l
-    if abs(q[0])<2.6 and abs(q[1])<2.4: a.add_patch(plt.Circle(q,1,fc='#ececec',ec=GR,lw=.8)); a.plot(*q,'+',color=INK,ms=6 if np.hypot(*(q-z))<1e-9 else 4,mew=1.2 if np.hypot(*(q-z))<1e-9 else .5)
+    if abs(q[0])<2.6 and abs(q[1])<2.4: a.add_patch(plt.Circle(q,1,fc='#ececec',ec=GR,lw=.8)); a.plot(*q,'+',color=INK,ms=6.5,mew=1.2)
 o=np.arange(n)!=k; a.plot(P[o,0],P[o,1],'o',color=INK,ms=3.2,mew=0); a.plot(*P[k],'o',color=OR,ms=6,mec='w',mew=.8); a.plot(*P[j],'o',color=BL,ms=6,mec='w',mew=.8)
-a.set_xlim(-1.75,1.75); a.set_ylim(-1.6,1.6); a.set_aspect('equal'); a.axis('off'); a.set_title('one shift of the packing',fontsize=9)
+a.set_xlim(-1.96,1.58); a.set_ylim(-1.52,1.52); a.set_aspect('equal'); a.axis('off'); a.set_title('one shift of the packing',fontsize=9)
 b.contourf(g,g,W.astype(float),levels=[.5,1.5],colors=[OR]); b.contourf(g,g,B.astype(float),levels=[.5,1.5],colors=[BL]); T=np.where(H<0,A,-1)
 e=np.zeros((N,N),bool); e[:-1]|=T[:-1]!=T[1:]; e[:,:-1]|=T[:,:-1]!=T[:,1:]; e&=H<-.004
 for m in range(n):
     if (T==m).any(): b.contour(g,g,np.where(H<0,(A==m)*1.,np.nan),levels=[.5],colors=[GR],linewidths=.45)
 V=np.array([(2/s3*np.sin(t),2/s3*np.cos(t)) for t in np.arange(7)*np.pi/3]); b.plot(V[:,0],V[:,1],color=INK,lw=1.1); t=np.linspace(0,2*np.pi,361); b.plot(np.cos(t),np.sin(t),color=INK,lw=.9)
-b.plot(0,0,'o',color=OR,ms=5.5,mec='w',mew=.8); b.plot(*y,'+',color=INK,ms=7,mew=1.4); b.set_aspect('equal'); b.set_xlim(-1.2,1.2); b.set_ylim(-1.2,1.2); b.axis('off'); b.set_title('the plane of shifts',fontsize=9)
-f.subplots_adjust(left=.01,right=.99,bottom=.01,top=.91,wspace=.06); f.savefig('fig0.pdf')
+b.plot(*y,'+',color=INK,ms=6.5,mew=1.2); b.set_aspect('equal'); b.set_xlim(-1.2,1.2); b.set_ylim(-1.2,1.2); b.axis('off'); b.set_title('the plane of shifts',fontsize=9)
+f.savefig('fig0.pdf')
