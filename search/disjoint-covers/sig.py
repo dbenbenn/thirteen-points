@@ -1,6 +1,6 @@
 """GPU oracle for coverings of Q by pairwise DISJOINT open unit disks, and the trimming search on it (cf. ../exact-covers).
 A set is non-coverable iff it meets uncovered(F) for every disjoint disk family F. A family found here is a rigorous cut
-(centres are float32 = exact rationals, distances >= 2 with margin); "no cover found" is only a candidate."""
+(centers are float32 = exact rationals, distances >= 2 with margin); "no cover found" is only a candidate."""
 import sys, os, time, json, numpy as np, wgpu
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'exact-covers'))
 import gpu, trim
@@ -77,7 +77,7 @@ class Oracle:
             at = to; time.sleep(t*(1/duty - 1))
         return np.frombuffer(s.d.queue.read_buffer(s.bo), np.uint32).reshape(s.chains, s.R)[:, :2 + 2*s.K]
     def uncovered(s, rows):
-        """(valid, uncovered points) in float64 from the exact float32 centres"""
+        """(valid, uncovered points) in float64 from the exact float32 centers"""
         c = np.ascontiguousarray(rows).view(np.float32).reshape(-1, s.K, 2).astype(float); d = ((c[:, :, None] - c[:, None])**2).sum(-1); i, j = np.triu_indices(s.K, 1)
         X = s.XY - s.mid; e = ((X[None, None] - c[:, :, None])**2).sum(-1).min(1); return (d[:, i, j] >= 4 + 1e-9).all(1), e >= 1 - 1e-7
 class Trim(trim.Trim):

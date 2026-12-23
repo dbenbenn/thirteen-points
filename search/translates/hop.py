@@ -1,4 +1,4 @@
-"""Basin hopping: maximise f(X) over n-point sets X.  SPEC=13:4,14:2 python3 hop.py OUT.jsonl HOURS  (n:chains, ...)"""
+"""Basin hopping: maximize f(X) over n-point sets X.  SPEC=13:4,14:2 python3 hop.py OUT.jsonl HOURS  (n:chains, ...)"""
 import sys, os, json, time, numpy as np, multiprocessing as mp, tor, fast as slp
 
 def chain(a):

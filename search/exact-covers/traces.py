@@ -1,6 +1,6 @@
 """All sets that an open disk of squared radius R = Rn/Rd induces on a finite set U of integer points, for the
 quadratic form (a,b,c): |(x,y)|^2 = a x^2 + 2b x y + c y^2 (integers). Exact int64 predicates.
-Every face, arc and vertex of the arrangement of circles |v-p|^2=R, p in U, is seen from a vertex v: the disk centred
+Every face, arc and vertex of the arrangement of circles |v-p|^2=R, p in U, is seen from a vertex v: the disk centered
 near v contains I_v (strictly inside) plus the boundary points in an open half-plane (or none)."""
 import numpy as np
 

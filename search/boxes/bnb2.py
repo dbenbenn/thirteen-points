@@ -54,7 +54,7 @@ def cellbox(L, A, B):
 
 @nb.njit(cache=True)
 def nearest_lift(dx, dt):
-    """lattice (i, j) minimising |(dx, dt) - (2i+j, j)| in the metric x^2 + 3 t^2."""
+    """lattice (i, j) minimizing |(dx, dt) - (2i+j, j)| in the metric x^2 + 3 t^2."""
     fj = math.floor(dt)
     best, bi, bj = 1e18, 0, 0
     for jj in range(-1, 3):
@@ -214,7 +214,7 @@ def try_cert(Lv, Av, Bv, m, ux, ut, LI, LJ, P, cellof, deep):
 
 @nb.njit(cache=True)
 def fits(L, A, B, ux, ut):
-    """float test: the whole cell within distance < 1 of u (lift nearest the cell centre)."""
+    """float test: the whole cell within distance < 1 of u (lift nearest the cell center)."""
     x0, t0, wx, wt = cellbox(L, A, B)
     li, lj = nearest_lift(ux - x0 - wx / 2, ut - t0 - wt / 2)
     for s in range(4):
@@ -256,7 +256,7 @@ def rect_min_norm(x0, t0, wx, wt):
 @nb.njit(cache=True)
 def pair_max2(xa, ta, wxa, wta, xb, tb, wxb, wtb):
     """an upper bound on the squared torus distance between any point of cell a and any point of cell b:
-    max corner distance with the lift of b nearest a's centre."""
+    max corner distance with the lift of b nearest a's center."""
     li, lj = nearest_lift(xa + wxa / 2 - xb - wxb / 2, ta + wta / 2 - tb - wtb / 2)
     ox, ot = xb + 2 * li + lj, tb + lj
     dx = max(abs(xa + wxa - ox), abs(ox + wxb - xa))

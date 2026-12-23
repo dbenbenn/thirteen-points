@@ -1,4 +1,4 @@
-"""Fast exact f(X) and SLP polish.  min_u max_i d_T(u,x_i) is attained at the MEC centre of some lift
+"""Fast exact f(X) and SLP polish.  min_u max_i d_T(u,x_i) is attained at the MEC center of some lift
 assignment, i.e. a midpoint of two lifts or a circumcentre of three; g >= f everywhere, so
 f = min over those candidates of g."""
 import numpy as np, tor
@@ -23,7 +23,7 @@ def g_at(C, X):
     return np.sqrt((V ** 2).sum(-1)).max(1)
 
 def candidates(X):
-    """rows: (centre[2], r, support indices (i,j,k or -1), support vectors relative to x_i)."""
+    """rows: (center[2], r, support indices (i,j,k or -1), support vectors relative to x_i)."""
     Cs, Rs, Sup, Vec = [], [], [], []
     for i, (J, V) in enumerate(lifts(X)):
         if len(J) == 0: continue
@@ -78,7 +78,7 @@ def polish(X, iters=400, delta=0.02, rho=0.02, tol=1e-9):
     X = tor.reduce(np.array(X, float)); n = len(X)
     f, (C, R, S, V, G) = fval(X, True)
     for it in range(iters):
-        act = (G <= R + 1e-9) & (R < f + delta)            # valid MEC centres near the minimum
+        act = (G <= R + 1e-9) & (R < f + delta)            # valid MEC centers near the minimum
         if not act.any(): break
         Ra, Sa, Va = R[act], S[act], V[act]
         gr = rgrad(Ra, Sa, Va)

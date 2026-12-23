@@ -19,7 +19,7 @@ F7 = 10**7; R3 = 3**.5/2
 def design(d):
     """(kind, a, b, W, H, ox, oy, shape, group): rows of step a at distance b (brick: every other row shifted by a/2); window W x H"""
     k, a, b, W, H, ox, oy, shape, g = d
-    if (ox, oy) == ('t', 't'): ox, oy = 0., 2/3*b                                         # a triangle centre of the triangular lattice
+    if (ox, oy) == ('t', 't'): ox, oy = 0., 2/3*b                                         # a triangle center of the triangular lattice
     else: ox, oy = ox*a, oy*b
     return lattice((a, 0), (0, b) if k == 'rect' else (a/2, b), W, H, ox, oy, shape)
 L = []

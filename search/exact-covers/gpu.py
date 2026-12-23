@@ -63,7 +63,7 @@ class Oracle:
         s.d = dev or ad.request_device_sync(required_limits={'max-storage-buffers-per-shader-stage': 8})
         bits = np.unpackbits(s.tw.view(np.uint8), axis=1, bitorder='little')[:, :n]
         s.bits = bits
-        nb = s.neighbours(NB)
+        nb = s.neighbors(NB)
         ls = [np.nonzero(bits[:s.T, p])[0] for p in range(n)]; off = np.concatenate([[0], np.cumsum([len(x) for x in ls])])
         U = wgpu.BufferUsage
         mk = lambda arr, u=U.STORAGE: s.d.create_buffer_with_data(data=np.ascontiguousarray(arr), usage=u | U.COPY_DST)
@@ -75,7 +75,7 @@ class Oracle:
         s.pl = s.d.create_compute_pipeline(layout='auto', compute={'module': s.d.create_shader_module(code=code), 'entry_point': 'main'})
         s.bg = s.d.create_bind_group(layout=s.pl.get_bind_group_layout(0), entries=[{'binding': i, 'resource': {'buffer': b}} for i, b in enumerate(bufs)])
         s.seed = int(time.time()*1000) & 0x7fffffff
-    def neighbours(s, NB):
+    def neighbors(s, NB):
         N = s.T+1; U = wgpu.BufferUsage; C = 4096
         code = '''
 @group(0) @binding(0) var<storage,read> tr: array<u32>; @group(0) @binding(1) var<storage,read_write> o: array<u32>; @group(0) @binding(2) var<uniform> u: vec4<u32>;

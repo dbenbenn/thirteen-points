@@ -45,7 +45,7 @@ def greedy(cuts, n, rng, w=None):
     return q
 
 def region(form, R, W, H, ox=0., oy=0.):
-    """lattice points in a W x H rectangle (unit-disk units) centred at the lattice offset (ox,oy)"""
+    """lattice points in a W x H rectangle (unit-disk units) centered at the lattice offset (ox,oy)"""
     a, b, c = form; L = np.linalg.cholesky(np.array([[a, b], [b, c]], float)).T/R**.5; m = int(3*R**.5) + 4
     P = np.array([(x, y) for x in range(-m, m) for y in range(-m, m)]); XY = (P - np.array([ox, oy])) @ L.T
     k = (abs(XY[:, 0]) <= W/2 + 1e-9) & (abs(XY[:, 1]) <= H/2 + 1e-9); return [tuple(map(int, p)) for p in P[k]]
