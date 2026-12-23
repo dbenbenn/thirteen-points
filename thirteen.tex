@@ -176,8 +176,9 @@ Let $T$ be the set of points with a window partner and $t=|T|$. By Lemma~\ref{fo
 \[ \sum_{k\in T}S_k\ \le\ \tfrac23t^2a-te\ =\ \tfrac t3\,(2ta-3e)\ \le\ \tfrac t3\,(26a-3e)\ \le\ 0, \]
 with strict inequality if $t>0$. Points outside $T$ have $S_k<0$ in the third case and $S_k\le-e<0$ in the first. So $\sum_kS_k<0$, a contradiction.\end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{main}] We show by induction on $n\le13$ that $n$ points are covered by pairwise disjoint open unit disks \emph{each of which contains one of the points}. Join two points when their distance is at most~$4$. If the resulting graph is connected, all distances are at most $4\cdot12=48$. Take a copy of the packing from Proposition~\ref{diam} and keep the disks that contain a point.
-If it is not connected, cover the components separately, by induction. Two disks from different components contain points more than $4$ apart, so their centers are more than $2$ apart, and they are disjoint.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}] Join two of the points when their distance is at most~$4$. Within a connected component of the resulting graph, all distances are at most $4\cdot12=48$. So for each component, Proposition~\ref{diam} gives a rotated and shifted copy of the packing that covers it. Keep only those disks of this copy that contain a point of the component. The disks that we keep are finitely many, and they cover all the points.
+
+They are also disjoint. For disks from the same component this is clear, because they belong to the same packing. Two disks kept for different components contain points more than $4$ apart, so their centers are more than $2$ apart. (Here it matters that every disk contains a point of its component: two whole copies of the packing would overlap.)\end{proof}
 
 \begin{remark} The numbers leave more room than the proof shows. With the true values, $12a\approx4.7\beta$ is smaller than $e\approx4.9\beta$, so one excess pays for twelve window partners, and Tur\'an's theorem would not be needed at all. It is needed because the certified values are slightly weaker.\end{remark}
 
