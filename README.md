@@ -5,6 +5,7 @@ Let σ be the largest n such that every n points in the plane can be covered by 
 
 - **Paper (draft):** [thirteen.pdf](thirteen.pdf)
 - **Interactive picture of the main idea:** https://dbenbenn.github.io/thirteen-points/
+- **Interactive version of Figure 3 (shortfall and excess):** https://dbenbenn.github.io/thirteen-points/shortfall.html
 - **Formal proof in Lean:** [`DisjointUnitDisks.thirteen_points`](https://prove2.me/theorems/b00136e0-4ab2-5053-b318-ef158b4efdca) on prove2.me
 
 By David Benbennick, using Claude, an AI model by Anthropic. Claude found the proof and wrote the programs, the formal proof and the text; see the last section of the paper.
@@ -14,7 +15,7 @@ By David Benbennick, using Claude, an AI model by Anthropic. Claude found the pr
 | | |
 |---|---|
 | `thirteen.tex`, `fig/`, `build.sh` | the paper; `fig/data.py` computes the curves, `plots.py`, `shares.py` and `corner.py` draw the figures |
-| `docs/` | the interactive page |
+| `docs/` | the interactive pages |
 | `search/` | programs for related questions: see [search/README.md](search/README.md) |
 | `referee/` | report of an AI referee on an earlier version of the draft, with its programs; the findings have been addressed |
 
