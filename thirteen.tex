@@ -89,13 +89,13 @@ Now take each of the points in turn as ``our'' point. For the point $q_k$, we us
 \[ U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk}). \]
 The rest of the hexagon is the share of~$q_k$, because a shift belongs to the share of $q_k$ if no other point is farther. So $U_k$ is everything that the other points take away from~$q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange.
 
-The first lemma says how much the other points take away on average. The $n$ shares divide up all the shifts, so an average share has area $2\sqrt3/n$, and the other points take away the rest.
-
-\begin{lemma}\label{total} $\sum_k|U_k|=(n-1)\,2\sqrt3$, if no two of the points $q_k$ differ by a vector of $\La$. (If some do, the sum can only be smaller.)\end{lemma}
+\begin{lemma}\label{total} Suppose that no two of the points $q_k$ differ by a vector of $\La$. Then on average over the $n$ points, the other points take away the whole hexagon except for an area of $2\sqrt3/n$:
+\[ \sum_k|U_k|=(n-1)\,2\sqrt3. \]
+(If two of the points do differ by a vector of $\La$, the sum can only be smaller.)\end{lemma}
 \begin{proof} For each $k$, the share of $q_k$ is $\Hex\setminus U_k$, of area $2\sqrt3-|U_k|$. Indeed, $y\notin U_k$ means that $|y|\ge d(y,x_{jk})$ for all $j\ne k$, so for the shift $y$ no other point is farther than~$q_k$. For every shift some point is farthest, so the $n$ shares together contain every shift. Two shares overlap only in shifts for which two points are equally far. These lie on certain lines, which have area~$0$, unless the two points differ by a vector of~$\La$. So the areas of the shares add up to $2\sqrt3$, that is,
 $n\,2\sqrt3-\sum_k|U_k|=2\sqrt3$. If two points do differ by a vector of~$\La$, their shares are the same and are counted twice, so the sum of the areas can only be larger, and that of the $|U_k|$ smaller.\end{proof}
 
-So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the other hand, $U_k$ contains the open unit disk: for a shift $y$ with $|y|<1$, the point $q_k$ is covered, so by \eqref{hole} another point has distance at least~$1$, and is farther. The regions $W(x_{jk})$ have straight sides, so they cannot cover the disk without sticking out of it. To measure how much they stick out, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
+On the other hand, each $U_k$ contains the open unit disk: for a shift $y$ with $|y|<1$, the point $q_k$ is covered, so by \eqref{hole} another point has distance at least~$1$, and is farther. The regions $W(x_{jk})$ have straight sides, so they cannot cover the disk without sticking out of it. To measure how much they stick out, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}). The \exce{excess region} of $x$ is the part of $W(x)$ in the hexagon beyond the core:
 \[ \{y\in\Hex:\ y\in W(x),\ y\notin\Core\}. \]
@@ -107,8 +107,6 @@ Why only some directions? If $x$ were the only other point, our share would be a
 
 The \sfall{joint shortfall} of the points other than $q_k$ is $\Core\setminus U_k$, the part of the core that all of them together leave to our share (dark orange in Figure~\ref{f4}). It is contained in the union of their shortfall regions; this is the main step in the proof of Lemma~\ref{first}. The union can be larger, because what one point misses, another may take. So the area of the joint shortfall is at most the sum of the $K(x_{jk})$, and usually smaller.
 
-The second lemma says that the other points must take away a lot: the whole core except for the joint shortfall, and in addition the excess of any one of them.
-
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
 \begin{minipage}{.46\textwidth}
@@ -116,7 +114,8 @@ The second lemma says that the other points must take away a lot: the whole core
 \end{minipage}
 \end{figure}
 
-\begin{lemma}\label{first} For every $k$ and every $i\ne k$,\quad $|U_k|\ \ge\ |\Core|-\sum_{j\ne k}K(x_{jk})+E(x_{ik})$.\end{lemma}
+\begin{lemma}\label{first} The other points take away at least the area of the core, minus the sum of their shortfalls, plus the excess of any one of them: for every $k$ and every $i\ne k$,
+\[ |U_k|\ \ge\ |\Core|-\sum_{j\ne k}K(x_{jk})+E(x_{ik}). \]\end{lemma}
 \begin{proof} The excess region of $x_{ik}$ lies in $U_k$ and outside $\Core$. It remains to show that every point $y$ of the joint shortfall $\Core\setminus U_k$ lies in the shortfall region of some $x_{jk}$. For $0\le s<1$ and a unit vector $u$, the point $su$ has distance $s<1$ from~$0$, so by \eqref{hole}, applied to $q_k+su$, some $j$, necessarily different from $k$, has $d(su,x_{jk})\ge1>s$, that is,
 $su\in W(x_{jk})$. Hence $|y|\ge1$, since otherwise $y=su$ would lie in $U_k$. Take $u=y/|y|$ and let $s\to1$: one $j$ occurs for $s$ arbitrarily close to $1$, so $d(u,x_{jk})\ge1=|u|$. Since $y\notin W(x_{jk})$, the point $y$ is in the shortfall region of $x_{jk}$.\end{proof}
 
