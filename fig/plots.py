@@ -3,13 +3,13 @@ from data import beta, s3
 plt.rcParams.update({'font.family':'serif','mathtext.fontset':'cm','font.size':9,'axes.spines.top':False,'axes.spines.right':False,'axes.edgecolor':'#999999','xtick.color':'#666666','ytick.color':'#666666','axes.labelcolor':'#191919','text.color':'#191919','axes.linewidth':.6,'pdf.fonttype':42})
 BL,OR,GR='#257de0','#f47230','#666666'; z=np.load('curves.npz'); rs,M=z['rs'],z['M']*1e4
 # Figure 1: Perrault's price, truth against bounds
-P=[(.25,.30,32.8235),(.30,.50,29.7459),(.50,1.43,24.1389),(1.43,1.96,29.8068),(1.96,2.002,42.6601),(2.002,2.005,42.0980),(2.005,2.010,40.3679),(2.010,2.040,40.0956),(2.04,3.25,20.6023),(3.25,3.96,23.4188),(3.96,4,24.2019),(4,4.5,33.4607),(4.5,5.5,33.2697),(5.5,8,32.9641),(8,12,33.0464)]
+P=[(0,.09,66.2627),(.09,.11,64.2844),(.11,.13,55.3281),(.13,.16,49.2902),(.16,.20,43.0459),(.20,.25,37.4906),(.25,.30,32.8235),(.30,.50,29.7459),(.50,1.43,24.1389),(1.43,1.96,29.8068),(1.96,2.002,42.6601),(2.002,2.005,42.0980),(2.005,2.010,40.3679),(2.010,2.040,40.0956),(2.04,3.25,20.6023),(3.25,3.96,23.4188),(3.96,4,24.2019),(4,4.5,33.4607),(4.5,5.5,33.2697),(5.5,8,32.9641),(8,12,33.0464)]
 f,a=plt.subplots(figsize=(5.6,2.9)); x=[];y=[]
 for u,v,b in P: x+=[u,v]; y+=[b,b]
-a.plot(x,y,color=OR,lw=1.6); k=rs>=.25; a.plot(rs[k],M[k,0,0],color=BL,lw=1.6)
+a.plot(x,y,color=OR,lw=1.6); k=rs>0; a.plot(rs[k],M[k,0,0],color=BL,lw=1.6)
 for n in (12,13): b=beta(.0162,n)*1e4; a.axhline(b,color=GR,lw=.8,ls=(0,(4,3))); a.text(12.08,b,r'$\beta_{%d}$'%n,va='center',color='#191919')
-a.text(6.1,35.0,"Perrault's certified bound",color='#191919'); a.text(7.7,14.4,r'true mean shortfall $\overline{K}(r)$',color='#191919')
-a.set_xlim(0,12); a.set_ylim(0,47); a.set_xlabel(r'distance $r$ between two points'); a.set_ylabel(r'area $\times 10^{4}$'); f.tight_layout(pad=.3); f.savefig('fig1.pdf'); plt.close()
+a.text(6.1,36.0,"Perrault's certified bound",color='#191919'); a.text(7.7,14.9,r'true mean shortfall $\overline{K}(r)$',color='#191919')
+a.set_xlim(0,12); a.set_ylim(0,70); a.set_xlabel(r'distance $r$ between two points'); a.set_ylabel(r'area $\times 10^{4}$'); f.tight_layout(pad=.3); f.savefig('fig1.pdf'); plt.close()
 # Figure 2: price 1/50 in units of beta13
 b=beta(.02,13)*1e4; f,(a,c)=plt.subplots(1,2,figsize=(5.9,2.6),gridspec_kw={'width_ratios':[1.35,1]})
 for ax in (a,c): ax.axhspan(0,1,color='#f1f1f1',lw=0); ax.plot(rs,M[:,1,0]/b,color=BL,lw=1.6)
