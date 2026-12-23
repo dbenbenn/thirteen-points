@@ -44,6 +44,26 @@ Sharper estimates are indeed what is needed, and they are available because the 
 \end{enumerate}
 
 \section{The averaging inequality as a comparison of areas}\label{s:area}
+\subsection{The idea}
+Before the formulas, here is the structure of the proof in words. Suppose that thirteen points are given and no shifted and rotated copy of the packing covers them. We look for a contradiction.
+
+\emph{Every shift misses a point.} Fix the orientation of the packing. For each shift, look at how far each of the thirteen points is from the nearest disk centre. By assumption, for every shift at least one point has distance at least~$1$. Assign the shift to a point for which this distance is largest.
+Shifts that differ by a lattice vector are the same, so the shifts form a region of area $2\sqrt3\approx3.464$. The thirteen points share this region, and the average share has area $2\sqrt3/13\approx0.266$.
+
+\emph{There is little room for the shares.} Place a hexagon around a point, the cell of the lattice, so that its positions represent all shifts, and the distance from the centre is the distance from the point to the nearest disk centre. The share of the point must avoid the unit disk. What remains are the six corners of the hexagon outside the disk (Figure~\ref{f3}).
+Their total area is $2\sqrt3-\pi\approx0.322$. So the other twelve points may take away only $0.322-0.266=0.056$ of the corners, on average.
+
+\emph{But the other points must take more.} Another point takes away the shifts for which its distance is larger than ours. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
+
+\emph{Shortfall and excess.} To measure this we fix a thin ring just outside the unit circle. Its part inside the hexagon has area $0.094$. If the twelve regions covered all of it, they would take $0.094$, more than the $0.056$ allowed: a contradiction. So parts of the ring must remain uncovered, on average of total area at least $0.094-0.056=0.038$. We
+charge each uncovered part to a point whose region reaches the unit circle in that direction but stops short of that part. This is the \emph{shortfall} of that point. If a region extends beyond the ring, that is its \emph{excess}, and it counts against the shortfall. So the twelve shortfalls, minus an excess, must average at least one twelfth of $0.038$. We call this number the \emph{budget}.
+
+\emph{Averaging over rotations.} The shortfall of a point depends on its position relative to ours, that is, on a distance and a direction. This is where Perrault's idea comes in: no \emph{rotated} copy of the packing works either, so the inequality holds for every orientation, and we may average over all of them. The direction disappears, and
+only the distance is left. The problem about thirteen points in the plane has become a problem about two functions of one variable, the mean shortfall and the mean excess at distance~$r$.
+
+\emph{The contradiction.} If the mean shortfall were below the budget at every distance, we would be done. It is below the budget at most distances. The exceptions are very close pairs and pairs at distance near~$2$. For these the mean excess is large, and Section~\ref{s:crit} shows that it makes up for the shortfall.
+
+\subsection{The inequality}
 Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centres of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
 \[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
@@ -56,14 +76,14 @@ Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rota
 \begin{proof} Let $F_k$ be the set of $z$ for which $q_k$ is a farthest point: $d(z,q_k)\ge d(z,q_j)$ for all $j$. For $y\in\Hex$ we have $q_k+y\notin F_k$ exactly when $|y|<d(y,x_{jk})$ for some $j$, that is, when $y\in U_k$. So $2\sqrt3-|U_k|$ is the area of
 $F_k$ in one period. The sets $F_k$ cover the plane, so these areas add up to at least $2\sqrt3$.\end{proof}
 
-So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, and let
+So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the width of the ring, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
 \item the \emph{shortfall region}: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
 \item the \emph{excess region}: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
-Let $K(x)$ and $E(x)$ be their areas. In words, $x$ protects the unit circle in the direction $u$; the shortfall says how much of the core beyond the circle it fails to protect in these directions, and the excess how much it protects outside the core.
+Let $K(x)$ and $E(x)$ be their areas. In the language used above, $W(x)$ is the region that the point at $x$ takes away; the condition on $u$ says that it reaches the unit circle in the direction of~$y$.
 
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
@@ -81,7 +101,7 @@ Let $\Kb(r)$ and $\Eb(r)$ be the means of $K$ and $E$ over the circle of radius 
 \begin{proposition}[averaged inequality, after \cite{P}]\label{avg} If no rotated and shifted copy of the packing covers $p_1,\dots,p_n$, then for every choice of indices $i(k)\ne k$
 \begin{equation}\label{ineq} \sum_{k=1}^n\Bigl(\,\sum_{j\ne k}\bigl(\Kb(r_{jk})-\beta_n\bigr)-\Eb(r_{i(k)k})\Bigr)\ \ge\ 0,\qquad \beta_n=\frac{1}{n-1}\Bigl(|\Core|-\frac{n-1}{n}\,2\sqrt3\Bigr).\end{equation}\end{proposition}
 
-We call $\beta_n$ the \emph{budget}: if the mean shortfall were below $\beta_n$ at every distance, \eqref{ineq} would be violated and we would be done. Up to the null sets and notation this is the inequality of~\cite{P}, where $|\Core|-\pi$ is the integral of a ``price'' over directions and $K$, $E$ are integrals over directions.
+Here $\beta_n$ is the \emph{budget}: if the mean shortfall were below $\beta_n$ at every distance, \eqref{ineq} would be violated and we would be done. Up to the null sets and notation this is the inequality of~\cite{P}, where $|\Core|-\pi$ is the integral of a ``price'' over directions and $K$, $E$ are integrals over directions.
 The budget drops quickly with~$n$: for Perrault's price $c=0.0162$,
 \[ \beta_{11}=71.0\ee4,\qquad \beta_{12}=40.7\ee4,\qquad \beta_{13}=18.8\ee4,\qquad \beta_{14}=2.7\ee4. \]
 
