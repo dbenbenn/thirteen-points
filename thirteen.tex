@@ -99,10 +99,10 @@ So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the othe
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
-\item the \sfall{shortfall region}, the part of the core that $W(x)$ misses in the directions in which it reaches the unit circle: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
+\item the \sfall{shortfall region}, the part of the core that $W(x)$ misses in the directions in which it reaches the unit circle: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ such that the point $u=y/|y|$ of the unit circle satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
 \item the \exce{excess region}, the part of $W(x)$ in the hexagon beyond the core: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
-Let $K(x)$ and $E(x)$ be their areas. The condition on $u$ says that $W(x)$ reaches the unit circle in the direction of~$y$, if $x\notin\La$. (For $x\in\La$ it always holds, and $K(x)=|\Core|-\pi$.)
+Let \textcolor{shortfallcolor}{$K(x)$} be the area of the shortfall region, and \textcolor{excesscolor}{$E(x)$} the area of the excess region. In the first definition, $u$ is the point where the ray from $0$ through $y$ crosses the unit circle. The condition says that $u$ is at least as near to $0$ as to every copy of~$x$. For $x\notin\La$ this means that $W(x)$ reaches the unit circle at~$u$. (For $x\in\La$ the condition always holds, although $W(x)$ is empty, and $K(x)=|\Core|-\pi$.)
 
 The restriction on the direction matters. If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
 
