@@ -72,15 +72,19 @@ function draw(){const[x,y]=pos(),[K,E,R]=areas(x,y,FINE),T=i=>Math.min(Math.sqrt
   for(let i=0;i<N;i++){const H=FINE.H[i],t=T(i),q=Math.min(R[i],H);if(q>lo)bar(i,lo,q,pb);if(q<H)bar(i,Math.max(q,lo),H,po);if(R[i]>1&&R[i]<t)bar(i,R[i],t,or);if(q>t)bar(i,t,q,bl)}
   const line=(f,lw,da2,co)=>{g.setLineDash(da2.map(v=>v*d));g.lineWidth=lw*d;g.strokeStyle=co;g.beginPath();let on=0;for(let i=0;i<N;i++){const v=f(i);if(v>hi+.02){on=0;continue}g[on?'lineTo':'moveTo'](X(i+.5),Y(Math.max(v,lo-.02)));on=1}g.stroke();g.setLineDash([])};
   line(i=>FINE.H[i],2,[],col('--ink'));line(()=>1,1.2,[],col('--ink'));line(T,1.2,[1.5,2.5],col('--ink'));line(i=>R[i],1.6,[6,4],col('--mut'))}
- const id=[r.toFixed(4),c.toFixed(5)].join();if(id!=key){key=id;const M=120,a=[],b=[];for(let i=0;i<M/2;i++){const q=(i+.5)*Math.PI/3/M,v=areas(r*Math.cos(q),r*Math.sin(q),FINE);a[i]=a[M-1-i]=v[0];b[i]=b[M-1-i]=v[1]}const m=v=>v.reduce((p,q)=>p+q,0)/M;sweep={a,b,ka:m(a),ea:m(b)}}
+ const id=[r.toFixed(4),c.toFixed(5)].join();if(id!=key){key=id;const M=60,at=q=>{const v=areas(r*Math.cos(q*Math.PI/180),r*Math.sin(q*Math.PI/180),FINE);return[q,v[0],v[1]]},S=[];for(let i=0;i<M;i++)S.push(at((i+.5)*30/M));
+  const m=j=>S.reduce((p,v)=>p+v[j],0)/M,ka=m(1),ea=m(2);
+  // the curve has sharp peaks where a copy of x is at distance 2 (its edge touches the unit circle): sample densely there
+  const Q=new Set([0,30]);for(const l of LAT){const n=Math.hypot(l[0],l[1]),z=(4-r*r-n*n)/(2*r*n);if(n&&Math.abs(z)<=1)for(const s of[1,-1]){let q=((Math.atan2(l[1],l[0])+s*Math.acos(z))*180/Math.PI%60+60)%60;q=Math.min(q,60-q);for(const o of[0,.01,.03,.06,.1,.15,.22,.3,.4])for(const e of[-o,o])if(q+e>=0&&q+e<=30)Q.add(+(q+e).toFixed(3))}}
+  for(const q of Q)S.push(at(q));S.sort((a,b)=>a[0]-b[0]);const all=S.concat(S.slice().reverse().map(v=>[60-v[0],v[1],v[2]]));sweep={a:all.map(v=>[v[0],v[1]]),b:all.map(v=>[v[0],v[2]]),ka,ea}}
  const B=budget();plot('k',sweep.a,sweep.ka,B,K,'--or');plot('e',sweep.b,sweep.ea,null,E,'--bl');
  const f=v=>v.toFixed(1),put=(i,s)=>{const e=$('v-'+i);if(e.value!=s)e.value=s};put('k',f(K));put('km',f(sweep.ka));put('b',f(B));put('e',f(E));put('em',f(sweep.ea));
  $('r').value=r;$('rv').value=r.toFixed(3);$('t').value=t;$('tv').value=t.toFixed(1)+'\u00b0';$('c').value=c;$('cv').value=c.toFixed(4)}
 const STEP=[10,20,50,100,200,500,1000,2000];
-function plot(id,A,mean,B,now,co){const[g,w,h,d]=ctx(id),L=40*d,bot=18*d,top=6*d,mx=Math.max(...A,B||0,now,5)*1.08,X=q=>L+(w-L-4*d)*q/60,Y=v=>h-bot-(h-bot-top)*v/mx,st=STEP.find(s=>mx/s<=4)||5000;
+function plot(id,A,mean,B,now,co){const[g,w,h,d]=ctx(id),L=40*d,bot=18*d,top=6*d,mx=Math.max(...A.map(v=>v[1]),B||0,now,5)*1.08,X=q=>L+(w-L-4*d)*q/60,Y=v=>h-bot-(h-bot-top)*v/mx,st=STEP.find(s=>mx/s<=4)||5000;
  g.textBaseline='middle';g.textAlign='right';for(let v=0;v<=mx;v+=st){g.strokeStyle=col('--btn');g.lineWidth=d;g.beginPath();g.moveTo(L,Y(v));g.lineTo(w,Y(v));g.stroke();g.fillStyle=col('--mut');g.fillText(v,L-6*d,Y(v))}
  g.textAlign='center';g.textBaseline='bottom';for(const q of[0,15,30,45,60])g.fillText(q+'\u00b0',Math.min(X(q),w-12*d),h);
- g.strokeStyle=col(co);g.lineWidth=2*d;g.beginPath();A.forEach((v,i)=>g[i?'lineTo':'moveTo'](X((i+.5)*60/A.length),Y(v)));g.stroke();g.lineWidth=1.4*d;g.strokeStyle=col('--ink');g.beginPath();g.moveTo(L,Y(mean));g.lineTo(w,Y(mean));g.stroke();
+ g.strokeStyle=col(co);g.lineWidth=2*d;g.beginPath();A.forEach((v,i)=>g[i?'lineTo':'moveTo'](X(v[0]),Y(v[1])));g.stroke();g.lineWidth=1.4*d;g.strokeStyle=col('--ink');g.beginPath();g.moveTo(L,Y(mean));g.lineTo(w,Y(mean));g.stroke();
  if(B>0){g.setLineDash([5*d,4*d]);g.beginPath();g.moveTo(L,Y(B));g.lineTo(w,Y(B));g.stroke();g.setLineDash([])}
  g.fillStyle=col(co);g.strokeStyle=col('--bg');g.lineWidth=2*d;g.beginPath();g.arc(X(((t%60)+60)%60),Y(now),5*d,0,7);g.fill();g.stroke()}
 let q=0;const go=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})},mark=n=>document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ex==n));

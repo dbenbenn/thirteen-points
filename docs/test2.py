@@ -26,6 +26,10 @@ async def main():
         for i, m, full in (('k', 44, 60), ('e', 44, 60), ('u', 0, 360)):
             await pg.evaluate('r=1.15;t=350;draw()'); g = await pg.locator('#' + i).bounding_box(); x, y = g['x'] + 100, g['y'] + g['height']/2
             await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + (g['width'] - m)/4, y, steps=4); await pg.mouse.up(); T = await pg.evaluate('[r,t]'); print('drag in', i, T); assert abs(T[0] - 1.15) < 1e-9 and abs(T[1] - (350 + full/4) % 360) < .5
+        # the dot lies on the drawn curves
+        for rr, cc in ((1.15, .0778), (1.15, .02), (2.003, .02), (1, .02), (.1, .02), (1.8, .05)):
+            o = await pg.evaluate("([a,b])=>{r=a;c=b;t=0;draw();const f=(A,q)=>{let i=1;while(i<A.length-1&&A[i][0]<q)i++;const[u,v]=[A[i-1],A[i]],w=v[0]>u[0]?(q-u[0])/(v[0]-u[0]):0;return u[1]+w*(v[1]-u[1])};let m=[0,0];for(let q=.02;q<60;q+=.037){const z=areas(r*Math.cos(q*Math.PI/180),r*Math.sin(q*Math.PI/180),FINE);m=[Math.max(m[0],Math.abs(z[0]-f(sweep.a,q))),Math.max(m[1],Math.abs(z[1]-f(sweep.b,q)))]}return[...m,Math.max(...sweep.a.map(v=>v[1])),Math.max(...sweep.b.map(v=>v[1]))]}", [rr, cc])
+            print('dot off the curve, r', rr, 'c', cc, [round(q, 2) for q in o]); assert o[0] < .03*o[2] + 1 and o[1] < .03*o[3] + 1
         for k in ('two', 'near', 'paper'): await pg.click(f'[data-ex={k}]'); await pg.wait_for_timeout(80); print(k, await v())
         await pg.click('[data-ex=two]'); await pg.wait_for_timeout(100); await pg.screenshot(path='/tmp/s2.png')
         print('ms per move', await pg.evaluate("()=>{const s=performance.now();for(let i=0;i<10;i++){r=1+i*.01;draw()}return (performance.now()-s)/10}"))
