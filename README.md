@@ -13,7 +13,7 @@ By David Benbennick, using Claude, an AI model by Anthropic. Claude found the pr
 
 | | |
 |---|---|
-| `thirteen.tex`, `fig/`, `build.sh` | the paper; `fig/data.py` computes the curves, `plots.py` and `shares.py` draw the figures |
+| `thirteen.tex`, `fig/`, `build.sh` | the paper; `fig/data.py` computes the curves, `plots.py`, `shares.py` and `corner.py` draw the figures |
 | `docs/` | the interactive page |
 | `search/` | programs for related questions: see [search/README.md](search/README.md) |
 | `referee/` | report of an AI referee on an earlier version of the draft, with its programs; the findings have been addressed |
