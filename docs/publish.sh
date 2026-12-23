@@ -3,5 +3,6 @@
 cd "$(dirname "$0")/.."; set -euo pipefail
 python3 docs/test.py
 python3 docs/test2.py
-git add docs && git commit -qm "$1" && git push -q
+git add docs; git diff --cached --quiet || git commit -qm "$1"
+git push -q
 for f in index shortfall; do until curl -s https://dbenbenn.github.io/thirteen-points/$f.html | cmp -s - docs/$f.html; do sleep 8; done; done; echo live
