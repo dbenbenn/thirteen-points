@@ -90,8 +90,8 @@ The rest of the hexagon is the share of~$q_k$, because a shift belongs to the sh
 The first lemma says that the other points cannot take away too much on average, because the $n$ shares together must contain every shift.
 
 \begin{lemma}\label{total} $\sum_k|U_k|\le(n-1)\,2\sqrt3$.\end{lemma}
-\begin{proof} Let $F_k$ be the set of $z$ for which $q_k$ is a farthest point: $d(z,q_k)\ge d(z,q_j)$ for all $j$. For $y\in\Hex$ we have $q_k+y\notin F_k$ exactly when $|y|<d(y,x_{jk})$ for some $j$, that is, when $y\in U_k$. So $2\sqrt3-|U_k|$ is the area of
-$F_k$ in one period. The sets $F_k$ cover the plane, so these areas add up to at least $2\sqrt3$.\end{proof}
+\begin{proof} The share of $q_k$ is $\Hex\setminus U_k$, of area $2\sqrt3-|U_k|$. Indeed, a point $y\in\Hex$ stands for the shift $q_k+y$, whose distance from $q_k$ is $|y|$, and $y\notin U_k$ means that $|y|\ge d(y,x_{jk})$ for all $j$, that is, no $q_j$ is farther than~$q_k$. For every shift some point is farthest, so
+the $n$ shares together contain every shift. Hence their areas add up to at least $2\sqrt3$, that is, $n\,2\sqrt3-\sum_k|U_k|\ge2\sqrt3$.\end{proof}
 
 So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
