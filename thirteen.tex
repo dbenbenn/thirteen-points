@@ -77,23 +77,31 @@ thirteen points, the twelve shortfalls minus one excess stay below twelve times 
 Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centers of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
 \[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
-the points nearer to $0$ than to every copy of~$x$. It is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
+the points nearer to $0$ than to every copy of~$x$. Think of $0$ as our point and of $x$ as the position of another point relative to it. Then $W(x)$ is the region that this other point takes away from ours, like the blue region in Figure~\ref{f4}: the shifts for which it is the farther of the two. It is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
 
-Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$. Then every point of the plane is a bad shift:
+Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$ for the position of $q_j$ relative to $q_k$. Then every point of the plane is a bad shift:
 \begin{equation}\label{hole} \text{for every } z \text{ there is } j \text{ with } d(z,q_j)\ge1. \end{equation}
 
-\begin{lemma}\label{total} Let $U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk})$. Then $\sum_k|U_k|\le(n-1)\,2\sqrt3$.\end{lemma}
+Let
+\[ U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk}). \]
+This is everything that the other points take away from $q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange. The rest of the hexagon is the share of~$q_k$.
+
+The first lemma says that the other points cannot take away too much on average, because the $n$ shares together must contain every shift.
+
+\begin{lemma}\label{total} $\sum_k|U_k|\le(n-1)\,2\sqrt3$.\end{lemma}
 \begin{proof} Let $F_k$ be the set of $z$ for which $q_k$ is a farthest point: $d(z,q_k)\ge d(z,q_j)$ for all $j$. For $y\in\Hex$ we have $q_k+y\notin F_k$ exactly when $|y|<d(y,x_{jk})$ for some $j$, that is, when $y\in U_k$. So $2\sqrt3-|U_k|$ is the area of
 $F_k$ in one period. The sets $F_k$ cover the plane, so these areas add up to at least $2\sqrt3$.\end{proof}
 
-In the language of Section~\ref{s:idea}, $U_k$ is what the other points take away from $q_k$, and the rest of the hexagon, which has the area of $F_k$, is its share. So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
+So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
 \item the \emph{shortfall region}: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
 \item the \emph{excess region}: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
-Let $K(x)$ and $E(x)$ be their areas. Here $W(x)$ is the region that the point at $x$ takes away; the condition on $u$ says that it reaches the unit circle in the direction of~$y$.
+Let $K(x)$ and $E(x)$ be their areas. The condition on $u$ says that $W(x)$ reaches the unit circle in the direction of~$y$.
+
+The second lemma says that the other points must take away a lot: the whole core, except for the parts that are counted as shortfall, and in addition the excess of any one of them.
 
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
