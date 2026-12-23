@@ -47,15 +47,15 @@ Sharper estimates are indeed what is needed, and they are available because the 
 \subsection{The idea}
 Before the formulas, here is the structure of the proof in words. Suppose that thirteen points are given and no shifted and rotated copy of the packing covers them. We look for a contradiction.
 
-\emph{The plane of shifts.} Fix the orientation of the packing. A shift of it is determined by the position $z$ of one disk centre. So take a second copy of the plane, in which every point~$z$ represents a shift. Points that differ by a lattice vector represent the same shift, so one cell of the lattice contains every shift once.
-This cell is a regular hexagon of area $2\sqrt3\approx3.464$. We divide the plane of shifts among the thirteen given points: a shift belongs to the point that is farthest from its nearest disk centre (Figure~\ref{f0}). This is a farthest-point Voronoi diagram, for distances modulo the lattice. We call the region of a point its
+\emph{The plane of shifts.} Fix the orientation of the packing. A shift of it is determined by the position $z$ of one disk center. So take a second copy of the plane, in which every point~$z$ represents a shift. Points that differ by a lattice vector represent the same shift, so one cell of the lattice contains every shift once.
+This cell is a regular hexagon of area $2\sqrt3\approx3.464$. We divide the plane of shifts among the thirteen given points: a shift belongs to the point that is farthest from its nearest disk center (Figure~\ref{f0}). This is a farthest-point Voronoi diagram, for distances modulo the lattice. We call the region of a point its
 \emph{share}. The average share has area $2\sqrt3/13\approx0.266$.
 
 \begin{figure}[!ht]\centering\includegraphics[width=.8\textwidth]{fig/fig0.pdf}
-\caption{A set of thirteen points. Left: a shift of the packing that misses the orange point; the blue point is covered. Right: one cell of the plane of shifts, divided into the thirteen shares; those of the orange and the blue point are filled. A position here stands for a shift, not for a point: the centre of the hexagon is the shift that places a disk centre on the orange point. The crosses mark the same shift in both pictures, which have the same scale.
+\caption{A set of thirteen points. Left: a shift of the packing that misses the orange point; the blue point is covered. Right: one cell of the plane of shifts, divided into the thirteen shares; those of the orange and the blue point are filled. A position here stands for a shift, not for a point: the center of the hexagon is the shift that places a disk center on the orange point. The crosses mark the same shift in both pictures, which have the same scale.
 The set is the hardest we know for a packing in a fixed orientation. It is not a counterexample: about $5\%$ of the shifts miss no point. An interactive version is at \url{https://dbenbenn.github.io/thirteen-points/}.}\label{f0}\end{figure}
 
-\emph{There is little room for the shares.} For one of the given points, take the hexagon whose centre is the shift that places a disk centre on this point, as in Figure~\ref{f0} for the orange point. Then the distance of a shift from the centre of the hexagon equals the distance of the point from its nearest disk centre. The share of the point cannot enter the unit disk around this centre: a shift there has our point at distance less than~$1$, and if our point were also the farthest, the shift would cover all thirteen points. So the share must fit into the six corners of the hexagon outside the disk. Their total area is $2\sqrt3-\pi\approx0.322$. So the other twelve points may take away only $0.322-0.266=0.056$ of the corners, on average.
+\emph{There is little room for the shares.} For one of the given points, take the hexagon whose center is the shift that places a disk center on this point, as in Figure~\ref{f0} for the orange point. Then the distance of a shift from the center of the hexagon equals the distance of the point from its nearest disk center. The share of the point cannot enter the unit disk around this center: a shift there has our point at distance less than~$1$, and if our point were also the farthest, the shift would cover all thirteen points. So the share must fit into the six corners of the hexagon outside the disk. Their total area is $2\sqrt3-\pi\approx0.322$. So the other twelve points may take away only $0.322-0.266=0.056$ of the corners, on average.
 
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
@@ -68,7 +68,7 @@ only the distance is left. The problem about thirteen points in the plane has be
 \emph{The contradiction.} If the mean shortfall were below the budget at every distance, we would be done. It is below the budget at most distances. The exceptions are very close pairs and pairs at distance near~$2$. For these the mean excess is large, and Section~\ref{s:crit} shows that it makes up for the shortfall.
 
 \subsection{The inequality}
-Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centres of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
+Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centers of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
 \[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
 the points nearer to $0$ than to every copy of~$x$. It is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
@@ -128,7 +128,7 @@ Nothing in this is wasteful for twelve points, where it suffices. For thirteen, 
 From now on $c=\frac1{50}$, so $\Core$ is the part of the hexagon in the disk of squared radius $\frac{26}{25}$, and $\beta=\beta_{13}=31.56\ee4$. Figure~\ref{f2} shows both means in units of~$\beta$. The spike at $r=2$ reaches $1.39\,\beta$. It is real: when $|x|$ is slightly more than~$2$, the bisector between $0$ and $x$ just clears the unit circle and cuts off nearly all of the core there.
 
 \begin{figure}[t]\centering\includegraphics[width=.98\textwidth]{fig/fig2.pdf}
-\caption{Price $c=1/50$: mean shortfall (blue) and mean excess (orange) in units of the budget $\beta$ for thirteen points (numerical). The grey band is the region below the budget. Dashed on the right: the window of Theorem~\ref{facts}.}\label{f2}\end{figure}
+\caption{Price $c=1/50$: mean shortfall (blue) and mean excess (orange) in units of the budget $\beta$ for thirteen points (numerical). The gray band is the region below the budget. Dashed on the right: the window of Theorem~\ref{facts}.}\label{f2}\end{figure}
 
 For twelve points Perrault repairs the spike by counting. No four points have all six distances near~$2$, so by Tur\'an's theorem at most $48$ of the $66$ pairs can be in the spike, and the other pairs compensate. For thirteen points this count is no longer enough: Tur\'an's theorem allows $56$ of the $78$ pairs, and
 $56\cdot1.39=77.8$ already uses up practically the whole budget of~$78$, with nothing left for the other $22$ pairs in this count. But Figure~\ref{f2} also shows the remedy: at $r=2$ the mean \emph{excess} is almost $5\beta$. In~\cite{P} the excess is used for pairs at distance below $0.25$ only. We use it at $r=2$ too.
@@ -158,7 +158,7 @@ Let $T$ be the set of points with a window partner and $t=|T|$. By Lemma~\ref{fo
 with strict inequality if $t>0$. Points outside $T$ have $S_k<0$ in the third case and $S_k\le-e<0$ in the first. So $\sum_kS_k<0$, a contradiction.\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}] We show by induction on $n\le13$ that $n$ points are covered by pairwise disjoint open unit disks \emph{each of which contains one of the points}. Join two points when their distance is at most~$4$. If the resulting graph is connected, all distances are at most $4\cdot12=48$. Take a copy of the packing from Proposition~\ref{diam} and keep the disks that contain a point.
-If it is not connected, cover the components separately, by induction. Two disks from different components contain points more than $4$ apart, so their centres are more than $2$ apart, and they are disjoint.\end{proof}
+If it is not connected, cover the components separately, by induction. Two disks from different components contain points more than $4$ apart, so their centers are more than $2$ apart, and they are disjoint.\end{proof}
 
 \begin{remark} The numbers leave more room than the proof shows. With the true values, $12a\approx4.7\beta$ is smaller than $e\approx4.9\beta$, so one excess pays for twelve window partners, and Tur\'an's theorem would not be needed at all. It is needed because the certified values are slightly weaker.\end{remark}
 

@@ -2,7 +2,7 @@
 
 Exploratory programs, not needed for the proof of σ ≥ 13. Λ = Z(2,0) + Z(1,√3) is the lattice of the densest packing of unit disks.
 
-**`translates/`: how many points does a packing in a fixed orientation cover?** f(X) is the smallest, over all shifts, of the largest distance of a point of X from its nearest disk centre; some shift covers X iff f(X) < 1. `hop.py` maximises f by
+**`translates/`: how many points does a packing in a fixed orientation cover?** f(X) is the smallest, over all shifts, of the largest distance of a point of X from its nearest disk center; some shift covers X iff f(X) < 1. `hop.py` maximizes f by
 basin hopping. `best.json` has the best sets found:
 
 | n | 12 | 13 | 14 | 15 | 16 | 17 | 18 |

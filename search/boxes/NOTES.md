@@ -32,7 +32,7 @@ At the n=9 rate (1.5e5 nodes/s on 28 threads) n=12 is ~2 CPU-years; a GPU port (
 
 ## Why so far above the Monte Carlo "ideal"
 A leaf needs each whole cell inside the unit disk about u, with the point anywhere in its cell: a point of slack r
-needs cell diameter <= r (alignment, ~4x area vs a centred disk of radius r), plus size steps (~1.4x binary) and
+needs cell diameter <= r (alignment, ~4x area vs a centered disk of radius r), plus size steps (~1.4x binary) and
 rectangle vs disk (~1.6x): ~9x per point, matching the observed 6-10x.  The MC ideal is also heavy-tailed
 (E[1/r^2] near the boundary) and so optimistic.
 
