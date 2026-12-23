@@ -11,7 +11,7 @@ figure{margin:0;min-width:0}figcaption{font-weight:600}figcaption span{display:b
 canvas{display:block;width:100%;aspect-ratio:1;margin-top:6px;border-radius:6px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 #say{min-height:3em;font-variant-numeric:tabular-nums}#say b{font-weight:650}
 .bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}a{color:var(--bl)}button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
-button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:flex;align-items:center;gap:8px}input[type=range]{width:170px}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:flex;align-items:center;gap:8px}input[type=range]{width:170px;flex:none}#deg{display:inline-block;width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--mut)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 </style></head><body><main>
 <h1>The plane of shifts</h1>
@@ -23,7 +23,7 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 <div class="key"><span><i style="background:var(--or)"></i>selected point and its region</span><span><i style="background:var(--bl)"></i>point under the pointer and its region</span><span><i style="background:var(--gr)"></i>shifts that cover all points</span></div>
 <p id="say" aria-live="polite"></p>
 <div class="bar" role="group" aria-label="Point sets"><button data-set="hard">Hardest 13 points</button><button data-set="bn">18 points: no luck without rotating</button><button data-set="rnd">13 random points</button><button id="best">Go to the best shift</button></div>
-<div class="bar"><label>Rotate the packing <input id="rot" type="range" min="0" max="60" step="0.5" value="0"><output id="deg">0°</output></label><label><input id="unit" type="checkbox" checked> unit circle around the selected point</label></div>
+<div class="bar"><label>Rotate the packing <input id="rot" type="range" min="0" max="60" step="0.5" value="0"><output id="deg">0.0°</output></label><label><input id="unit" type="checkbox" checked> unit circle around the selected point</label></div>
 <p class="mut">The centre of the hexagon is the shift that puts a disk centre exactly on the selected point, so the distance of the cross from the centre is the distance of that point from its nearest disk centre. Outside the unit circle, the shift misses the point.</p>
 <p class="mut">This picture belongs to <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">Every thirteen points in the plane can be covered by disjoint unit disks</a>, which shows that for 13 points a covering by disjoint disks always exists, if the packing may also be rotated and far-apart groups of points are treated separately. <a href="https://github.com/dbenbenn/thirteen-points">Source</a>.</p>
 </main><script>
@@ -81,10 +81,10 @@ B.onpointermove=e=>{if(db)return setz(e);if(!map)return;const p=at(B,e),N=map.N,
 B.onpointerleave=()=>{if(hov>=0){hov=-1;draw()}};
 for(const c of[A,B])c.onkeydown=e=>{const s=e.shiftKey?.1:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){z=[z[0]+d[0],z[1]+d[1]];e.preventDefault();draw()}};
 function mark(n){document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set==n))}
-function load(n){if(n=='rnd')P=Array.from({length:13},()=>[(Math.random()*2-1)*1.4,(Math.random()*2-1)*1.4]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0°';mark(n);change()}
+function load(n){if(n=='rnd')P=Array.from({length:13},()=>[(Math.random()*2-1)*1.4,(Math.random()*2-1)*1.4]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0.0°';mark(n);change()}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>load(b.dataset.set));
 $('best').onclick=()=>{live=0;compute();const t=info.bz,r=red(t[0]-z[0],t[1]-z[1]),a=[...z],s=performance.now(),slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
  (function step(n){const k=slow?Math.min(1,(n-s)/500):1,w=k*k*(3-2*k);z=[a[0]+w*r[0],a[1]+w*r[1]];draw();if(k<1)requestAnimationFrame(step)})(s)};
-$('rot').oninput=e=>{al=e.target.value*Math.PI/180;$('deg').value=e.target.value+'°';change(1)};$('unit').onchange=draw;
+$('rot').oninput=e=>{al=e.target.value*Math.PI/180;$('deg').value=(+e.target.value).toFixed(1)+'°';change(1)};$('unit').onchange=draw;
 new ResizeObserver(()=>{map=null;draw()}).observe(A);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);load('hard');
 </script></body></html>
