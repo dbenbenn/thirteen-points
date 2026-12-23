@@ -5,7 +5,7 @@ async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); errs=[]
         pg=await b.new_page(viewport={'width':1100,'height':900}); pg.on('pageerror',lambda e:errs.append(str(e))); pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
-        await pg.goto(URL); await pg.wait_for_timeout(500); say=lambda: pg.inner_text('#say')
+        await pg.goto(URL); await pg.wait_for_timeout(500); say=lambda: pg.evaluate("[...document.querySelectorAll('.v')].map(e=>e.value).join(' | ')")
         print('1 start:',await say()); await pg.screenshot(path='/tmp/w1.png')
         A=await pg.locator('#a').bounding_box(); B=await pg.locator('#b').bounding_box(); u=A['width']/3.44; at=lambda x,y,K=A:(K['x']+K['width']/2+u*x,K['y']+K['height']/2-u*y)
         P=await pg.evaluate('P'); await pg.mouse.click(*at(*P[0])); await pg.wait_for_timeout(200); print('2 click point 0, sel =',await pg.evaluate('sel'))
@@ -19,6 +19,15 @@ async def main():
         for k in ('hard','bn','rnd'):
             await pg.click(f'[data-set={k}]'); await pg.click('#best'); await pg.wait_for_timeout(700); pos.add(await pg.evaluate("document.getElementById('more').getBoundingClientRect().y+scrollY"))
         assert len(pos)==1,pos; print('buttons stay put')
+        lay=set(); vals=set()
+        box="()=>JSON.stringify([...document.querySelectorAll('#say dt,#say .v')].map(e=>{const b=e.getBoundingClientRect();return [b.x,b.y+scrollY,b.width,b.height].map(x=>+x.toFixed(1))}))"
+        for k in ('hard','bn','rnd','rnd'):
+            await pg.click(f'[data-set={k}]')
+            for i in range(12): await pg.evaluate(f"z=[{i*.17-1},{.9-i*.13}];draw()"); await pg.wait_for_timeout(60); lay.add(await pg.evaluate(box)); vals.add(await say())
+            assert await pg.evaluate("[...document.querySelectorAll('.v')].every(e=>e.scrollWidth<=e.clientWidth)")
+        assert await pg.evaluate("()=>{const e=document.getElementById('v-good'),o=e.value;e.value='< 0.01%';const k=e.scrollWidth<=e.clientWidth;e.value=o;return k}")
+        assert await pg.evaluate("Math.abs(document.getElementById('a').getBoundingClientRect().y-document.getElementById('b').getBoundingClientRect().y)<1"); print('planes aligned')
+        assert len(lay)==1; print('readout layouts:',len(lay),'different readings:',len(vals))
         N=lambda: pg.evaluate('P.length'); await pg.click('[data-set=hard]'); await pg.click('#more'); await pg.click('#more'); assert await N()==15
         await pg.click('[data-set=rnd]'); assert await N()==15; await pg.click('#less'); assert await N()==14; print('stepper ok; shown',await pg.inner_text('#n'))
         await pg.click('[data-set=hard]'); assert await N()==13; await pg.wait_for_timeout(500); await pg.locator('#a').scroll_into_view_if_needed(); A=await pg.locator('#a').bounding_box(); await pg.mouse.dblclick(*at(-1.4,1.4,A)); q=await pg.evaluate('P[P.length-1]'); assert await N()==14 and abs(q[0]+1.4)<.02 and abs(q[1]-1.4)<.02,q
