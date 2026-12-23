@@ -61,12 +61,12 @@ The set is the hardest we know for a packing in a fixed orientation. It is not a
 
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two, whether or not a third point is farther still. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
-\emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$ (Figure~\ref{f4}).
-Each piece of this part is missed by all twelve regions, and at least one of them reaches the unit circle in that direction but stops short of the piece. The \sfall{shortfall} of another point is everything in the core that its region misses in this way, that is, in the directions in which it reaches the unit circle, whether or not a third point takes it. So the part of the core left to our share is at most the sum of the twelve shortfalls. If a region extends beyond the core, that is its \exce{excess}, and it counts against the shortfall. So the
+\emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$. We call this part the \sfall{joint shortfall} of the other points, because it is what they jointly miss (Figure~\ref{f4}).
+In every direction, at least one of the twelve regions reaches the unit circle. The \sfall{shortfall} of a single point is what its region misses of the core, but only in the directions in which it reaches the unit circle. So every piece of the joint shortfall belongs to the shortfall of at least one point, and the joint shortfall is at most the sum of the twelve shortfalls. If a region extends beyond the core, that is its \exce{excess}, and it counts against the shortfall. So the
 twelve shortfalls, minus an excess, must average at least one twelfth of $0.038$. We call this number the \emph{budget}.
 
 \begin{figure}[!ht]\centering\includegraphics[width=\textwidth]{fig/fig4.pdf}
-\caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). It includes a piece of the core (dark orange), which must be accounted for by the shortfalls of the other points. The blue region extends beyond the core, which is its excess (dark blue). The example is one of
+\caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). The part of it inside the core (dark orange) is the joint shortfall of the other points. The blue region extends beyond the core, which is its excess (dark blue). The example is one of
 the eighteen points of Bundo and Nakai \cite[Appendix~C]{BN}, for which every shift of the packing in one orientation misses a point.}\label{f4}\end{figure}
 
 \emph{Averaging over rotations.} The shortfall of a point depends on its position relative to ours, that is, on a distance and a direction. This is where Perrault's idea comes in: no \emph{rotated} copy of the packing works either, so the inequality holds for every orientation, and we may average over all of them. The direction disappears, and
@@ -97,18 +97,17 @@ $n\,2\sqrt3-\sum_k|U_k|=2\sqrt3$. If two points do differ by a vector of~$\La$, 
 
 So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the other hand, $U_k$ contains the open unit disk: for a shift $y$ with $|y|<1$, the point $q_k$ is covered, so by \eqref{hole} another point has distance at least~$1$, and is farther. The regions $W(x_{jk})$ have straight sides, so they cannot cover the disk without sticking out of it. To measure how much they stick out, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
-For a point $x$ define two regions (Figure~\ref{f3}):
-\begin{itemize}\itemsep1pt
-\item the \sfall{shortfall region}, the part of the core that $W(x)$ misses in the directions in which it reaches the unit circle: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ such that the point $u=y/|y|$ of the unit circle satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
-\item the \exce{excess region}, the part of $W(x)$ in the hexagon beyond the core: the $y\in W(x)\cap\Hex$ outside $\Core$.
-\end{itemize}
-Let \textcolor{shortfallcolor}{$K(x)$} be the area of the shortfall region, and \textcolor{excesscolor}{$E(x)$} the area of the excess region. In the first definition, $u$ is the point where the ray from $0$ through $y$ crosses the unit circle. The condition says that $u$ is at least as near to $0$ as to every copy of~$x$. For $x\notin\La$ this means that $W(x)$ reaches the unit circle at~$u$. (For $x\in\La$ the condition always holds, although $W(x)$ is empty, and $K(x)=|\Core|-\pi$.)
+For a point $x$ define two regions (Figure~\ref{f3}). The \exce{excess region} of $x$ is the part of $W(x)$ in the hexagon beyond the core:
+\[ \{y\in\Hex:\ y\in W(x),\ y\notin\Core\}. \]
+Let \textcolor{excesscolor}{$E(x)$} be its area. The \sfall{shortfall region} of $x$ is the part of the core that $W(x)$ misses, but only in the directions in which $W(x)$ reaches the unit circle:
+\[ \{y\in\Core:\ y\notin W(x),\ |y|\ge1,\ \text{ and }u=y/|y|\text{ satisfies }|u|\le|u-c'|\text{ for all }c'\in x+\La\}. \]
+Let \textcolor{shortfallcolor}{$K(x)$} be its area. (If $x\in\La$, then $W(x)$ is empty, but every $u$ satisfies the condition, and $K(x)=|\Core|-\pi$.)
 
-The restriction on the direction matters. If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
+Why only some directions? If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
 
-In Figure~\ref{f4}, where all the other points are present, no restriction is needed: every direction is reached by at least one of them. So every point of the core that is left to our share (dark orange there) lies in the shortfall region of at least one other point; this is the main step in the proof of Lemma~\ref{first}. The converse is false: what one point misses, another may take. So the sum of the $K(x_{jk})$ is at least the area of the dark orange part, and usually larger.
+The \sfall{joint shortfall} of the points other than $q_k$ is $\Core\setminus U_k$, the part of the core that all of them together leave to our share (dark orange in Figure~\ref{f4}). It is contained in the union of their shortfall regions; this is the main step in the proof of Lemma~\ref{first}. The union can be larger, because what one point misses, another may take. So the area of the joint shortfall is at most the sum of the $K(x_{jk})$, and usually smaller.
 
-The second lemma says that the other points must take away a lot: the whole core, except for the parts that are counted as shortfall, and in addition the excess of any one of them.
+The second lemma says that the other points must take away a lot: the whole core except for the joint shortfall, and in addition the excess of any one of them.
 
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
@@ -118,7 +117,7 @@ The second lemma says that the other points must take away a lot: the whole core
 \end{figure}
 
 \begin{lemma}\label{first} For every $k$ and every $i\ne k$,\quad $|U_k|\ \ge\ |\Core|-\sum_{j\ne k}K(x_{jk})+E(x_{ik})$.\end{lemma}
-\begin{proof} The excess region of $x_{ik}$ lies in $U_k$ and outside $\Core$. It remains to show that a point $y\in\Core\setminus U_k$ lies in the shortfall region of some $x_{jk}$. For $0\le s<1$ and a unit vector $u$, the point $su$ has distance $s<1$ from~$0$, so by \eqref{hole}, applied to $q_k+su$, some $j$, necessarily different from $k$, has $d(su,x_{jk})\ge1>s$, that is,
+\begin{proof} The excess region of $x_{ik}$ lies in $U_k$ and outside $\Core$. It remains to show that every point $y$ of the joint shortfall $\Core\setminus U_k$ lies in the shortfall region of some $x_{jk}$. For $0\le s<1$ and a unit vector $u$, the point $su$ has distance $s<1$ from~$0$, so by \eqref{hole}, applied to $q_k+su$, some $j$, necessarily different from $k$, has $d(su,x_{jk})\ge1>s$, that is,
 $su\in W(x_{jk})$. Hence $|y|\ge1$, since otherwise $y=su$ would lie in $U_k$. Take $u=y/|y|$ and let $s\to1$: one $j$ occurs for $s$ arbitrarily close to $1$, so $d(u,x_{jk})\ge1=|u|$. Since $y\notin W(x_{jk})$, the point $y$ is in the shortfall region of $x_{jk}$.\end{proof}
 
 Let $\Kb(r)$ and $\Eb(r)$ be the means of $K$ and $E$ over the circle of radius $r$ about $0$. When $\alpha$ runs over all angles, $x_{jk}$ runs over the circle of radius $r_{jk}=|p_j-p_k|$. Adding Lemma~\ref{first} over $k$, using Lemma~\ref{total} (where only ``$\le$'' is needed) and averaging over $\alpha$ gives the inequality on which everything rests.
@@ -217,7 +216,7 @@ So sharper values of $\Kb$ and $\Eb$ do not rescue the criterion. This does not 
 graph of Tur\'an's theorem needs many points close together, and these have a much larger excess. In fact, a numerical search over sets of fourteen points, for prices near $0.03$, found none that satisfies~\eqref{ineq}. If that is right, the averaging inequality
 as it stands also excludes counterexamples with fourteen points, and what is missing is a better way of counting. For fifteen points the search did find sets that satisfy~\eqref{ineq} at the prices we tried.
 
-Lemma~\ref{first} itself also leaves room. It adds the shortfalls of all partners, although a piece of the core counts as lost only if \emph{no} partner protects it, and it uses the excess of a single partner. An inequality for pairs of partners would recover part of both. Finally, the average gives all rotations the same weight,
+Lemma~\ref{first} itself also leaves room. It adds the shortfalls of all partners, although only the joint shortfall is really lost, and it uses the excess of a single partner. An inequality for pairs of partners would recover part of both. Finally, the average gives all rotations the same weight,
 while a set with many distances near $2$ is close to a piece of the lattice, and then some orientations are much better than others.
 
 How large $\sigma$ really is remains wide open. We only know that $13\le\sigma\le42$.

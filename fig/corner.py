@@ -18,7 +18,7 @@ a.contour(gx,gy,H,levels=[0],colors=[INK],linewidths=1.2); th=np.linspace(np.pi/
 for r,s in ((1,'-'),(RO,(0,(1.2,1.6)))): a.plot(r*np.cos(th),r*np.sin(th),color=INK,lw=1.0,ls=s)
 def lab(txt,xy,at,ha): a.annotate(txt,xy=xy,xytext=at,ha=ha,va='center',arrowprops=dict(arrowstyle='-',color=INK,lw=.6,shrinkA=2,shrinkB=0))
 a.text(-.058,1.068,'our share',ha='center',va='center',fontsize=8.5)
-lab('shortfall',(-.17,1.0),(-.31,1.115),'right'); lab('excess',(.13,1.05),(.25,1.13),'left')
+lab('joint shortfall',(-.17,1.0),(-.31,1.115),'right'); lab('excess',(.13,1.05),(.25,1.13),'left')
 a.text(.125,.948,"another point's region",ha='center',va='center',fontsize=8,bbox=dict(fc=LB,ec='none',pad=1))
 pt=lambda r,g:(r*np.sin(np.radians(g)),r*np.cos(np.radians(g)))
 lab('edge of the core',pt(1.0198,20.6),(.42,1.03),'left'); lab('unit circle',pt(1.0,-22.3),(-.45,1.0),'right')
