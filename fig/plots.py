@@ -31,6 +31,6 @@ from matplotlib.colors import ListedColormap
 for m,co in (((hexa<=0)&(W>=0),'#fbd9c6'),((hexa<=0)&(W<0),'#d3e5fa'),(K,OR),(E,BL)): a.contourf(X,Y,m.astype(float),levels=[.5,1.5],colors=[co])
 a.contour(X,Y,hexa,levels=[0],colors=['#191919'],linewidths=1.1); a.contour(X,Y,W,levels=[0],colors=[GR],linewidths=1.0,linestyles=['--'])
 t=np.linspace(0,2*np.pi,721); a.plot(np.cos(t),np.sin(t),color='#191919',lw=.7); a.plot(R*np.cos(t),R*np.sin(t),color='#191919',lw=.7,ls=':')
-a.plot(0,0,'.',color='#191919',ms=5); a.text(-.1,-.1,'$0$'); a.plot(*v,'.',color=GR,ms=5); a.text(v[0]+.04,v[1]-.1,'$x$')
+a.plot(0,0,'.',color='#191919',ms=5); a.text(-.1,-.1,'$0$'); C=[v+l for l in L if np.hypot(*(v+l))<1.3]; print('copies of x shown',C,'next distances',sorted(np.hypot(*(v+l)) for l in L)[:5]); [a.plot(*q,'.',color='#191919',ms=5) for q in C]; a.text(v[0]+.04,v[1]-.1,'$x$')
 print('K cells',K.sum(),'E cells',E.sum())
-a.set_aspect('equal'); a.set_xlim(-1.2,1.25); a.set_ylim(-1.2,1.2); a.axis('off'); f.tight_layout(pad=.1); f.savefig('fig3.pdf')
+a.set_aspect('equal'); a.set_xlim(-1.2,1.25); a.set_ylim(-1.26,1.19); a.axis('off'); f.tight_layout(pad=.1); f.savefig('fig3.pdf')
