@@ -1,6 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.7cm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage{xcolor}\definecolor{shortfallcolor}{HTML}{BF4A0A}\definecolor{excesscolor}{HTML}{1B62B5}
+\newcommand{\sfall}[1]{\textcolor{shortfallcolor}{\emph{#1}}}\newcommand{\exce}[1]{\textcolor{excesscolor}{\emph{#1}}}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{remark}\newtheorem*{remark}{Remark}
@@ -60,11 +62,11 @@ The set is the hardest we know for a packing in a fixed orientation. It is not a
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two, whether or not a third point is farther still. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
 \emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$ (Figure~\ref{f4}).
-We charge each piece of this part to another point, one whose region reaches the unit circle in that direction but stops short of the piece. This is the \emph{shortfall} of that other point. If a region extends beyond the core, that is its \emph{excess}, and it counts against the shortfall. So the
+Each piece of this part is missed by all twelve regions, and at least one of them reaches the unit circle in that direction but stops short of the piece. The \sfall{shortfall} of another point is everything in the core that its region misses in this way, whether or not a third point takes it. So the part of the core left to our share is at most the sum of the twelve shortfalls. If a region extends beyond the core, that is its \exce{excess}, and it counts against the shortfall. So the
 twelve shortfalls, minus an excess, must average at least one twelfth of $0.038$. We call this number the \emph{budget}.
 
 \begin{figure}[!ht]\centering\includegraphics[width=\textwidth]{fig/fig4.pdf}
-\caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). It includes a piece of the core (dark orange), which counts as shortfall. The blue region extends beyond the core, which is its excess (dark blue). The example is one of
+\caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). It includes a piece of the core (dark orange), which must be accounted for by the shortfalls of the other points. The blue region extends beyond the core, which is its excess (dark blue). The example is one of
 the eighteen points of Bundo and Nakai \cite[Appendix~C]{BN}, for which every shift of the packing in one orientation misses a point.}\label{f4}\end{figure}
 
 \emph{Averaging over rotations.} The shortfall of a point depends on its position relative to ours, that is, on a distance and a direction. This is where Perrault's idea comes in: no \emph{rotated} copy of the packing works either, so the inequality holds for every orientation, and we may average over all of them. The direction disappears, and
@@ -97,10 +99,12 @@ So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the othe
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
-\item the \emph{shortfall region}: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
-\item the \emph{excess region}: the $y\in W(x)\cap\Hex$ outside $\Core$.
+\item the \sfall{shortfall region}: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
+\item the \exce{excess region}: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
 Let $K(x)$ and $E(x)$ be their areas. The condition on $u$ says that $W(x)$ reaches the unit circle in the direction of~$y$.
+
+These regions belong to a single other point~$x$, while the dark orange piece of the core in Figure~\ref{f4} is what \emph{all} the other points together leave to our share. The two are related as follows. Every point of that piece lies in the shortfall region of at least one of the other points; this is the main step in the proof of Lemma~\ref{first}. The converse is false: what one point misses, another may take. So the sum of the $K(x_{jk})$ is at least the area of the piece, and usually larger.
 
 The second lemma says that the other points must take away a lot: the whole core, except for the parts that are counted as shortfall, and in addition the excess of any one of them.
 
@@ -126,7 +130,7 @@ The budget drops quickly with~$n$: for Perrault's price $c=0.0162$,
 
 \section{Where twelve stops, and where the truth is}\label{s:true}
 \begin{figure}[t]\centering\includegraphics[width=.92\textwidth]{fig/fig1.pdf}
-\caption{Perrault's price $c=0.0162$. Orange: the certified upper bounds for the mean shortfall from Tables~1, 2, 4 and~6 of~\cite{P}. Blue: its true value (numerical). Dashed: the budgets for twelve and thirteen points.}\label{f1}\end{figure}
+\caption{Perrault's price $c=0.0162$. Gray: the certified upper bounds for the mean shortfall from Tables~1, 2, 4 and~6 of~\cite{P}. Orange: its true value (numerical). Dashed: the budgets for twelve and thirteen points.}\label{f1}\end{figure}
 
 Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay below the budget $\beta_{12}$ except in two places. For distances up to $0.2$ they exceed it, and there the mean excess $\Eb$, which is large for such close pairs, makes up the difference. Near $r=2$ they exceed it slightly, and this is repaired by Tur\'an's theorem. Perrault's bounds are nowhere below the budget $\beta_{13}$. But the true mean is, except in the same two places: for small~$r$, up to about~$0.17$, and in a spike at $r=2$.
 
@@ -143,7 +147,7 @@ Nothing in this is wasteful for twelve points, where it suffices. For thirteen, 
 From now on $c=\frac1{50}$, so $\Core$ is the part of the hexagon in the disk of squared radius $\frac{26}{25}$, and $\beta=\beta_{13}=31.56\ee4$. Figure~\ref{f2} shows both means in units of~$\beta$. The spike at $r=2$ reaches $1.39\,\beta$. It is real: when $|x|$ is slightly more than~$2$, the bisector between $0$ and $x$ just clears the unit circle and cuts off nearly all of the core there.
 
 \begin{figure}[t]\centering\includegraphics[width=.98\textwidth]{fig/fig2.pdf}
-\caption{Price $c=1/50$: mean shortfall (blue) and mean excess (orange) in units of the budget $\beta$ for thirteen points (numerical). The gray band is the region below the budget. Dashed on the right: the window of Theorem~\ref{facts}.}\label{f2}\end{figure}
+\caption{Price $c=1/50$: mean shortfall (orange) and mean excess (blue) in units of the budget $\beta$ for thirteen points (numerical). The gray band is the region below the budget. Dashed on the right: the window of Theorem~\ref{facts}.}\label{f2}\end{figure}
 
 For twelve points Perrault repairs the spike by counting. No four points have all six distances near~$2$, so by Tur\'an's theorem at most $48$ of the $66$ pairs can be in the spike, and the other pairs compensate. For thirteen points this count is no longer enough: Tur\'an's theorem allows $56$ of the $78$ pairs, and
 $56\cdot1.39=77.8$ already uses up practically the whole budget of~$78$, with nothing left for the other $22$ pairs in this count. But Figure~\ref{f2} also shows the remedy: at $r=2$ the mean \emph{excess} is almost $5\beta$. In~\cite{P} the excess is used for pairs at distance below $0.25$ only. We use it at $r=2$ too.
