@@ -4,7 +4,7 @@ Upload `arxiv.tar.gz` (made by `./build.sh`; TeX source and five PDF figures; pr
 
 - **Title:** Every thirteen points in the plane can be covered by disjoint unit disks
 - **Authors:** David Benbennick
-- **Primary category:** math.MG (Metric Geometry). Cross-list: cs.CG (Computational Geometry)
+- **Primary category:** cs.CG (Computational Geometry), as for Bundo–Nakai; needs an endorsement for cs. Cross-list: math.MG (Metric Geometry). (Or the other way round, with an endorsement for math.)
 - **MSC classes:** 52C15 (Primary) 05B40, 68V20 (Secondary)
 - **Comments:** 11 pages, 5 figures. Draft; a revised version is planned. Proof found, formalized in Lean, and written up using Claude (Anthropic); see the last section
 - **Abstract** (1060 characters; the limit is 1920):
