@@ -47,10 +47,14 @@ Sharper estimates are indeed what is needed, and they are available because the 
 \subsection{The idea}
 Before the formulas, here is the structure of the proof in words. Suppose that thirteen points are given and no shifted and rotated copy of the packing covers them. We look for a contradiction.
 
-\emph{Every shift misses a point.} Fix the orientation of the packing. For each shift, look at how far each of the thirteen points is from the nearest disk centre. By assumption, for every shift at least one point has distance at least~$1$. Assign the shift to a point for which this distance is largest.
+\emph{Every shift misses a point.} Fix the orientation of the packing. For each shift, look at how far each of the thirteen points is from the nearest disk centre. By assumption, for every shift at least one point has distance at least~$1$. Assign the shift to a point for which this distance is largest (Figure~\ref{f0}).
 Shifts that differ by a lattice vector are the same, so the shifts form a region of area $2\sqrt3\approx3.464$. The thirteen points share this region, and the average share has area $2\sqrt3/13\approx0.266$.
 
-\emph{There is little room for the shares.} Place a hexagon around a point, the cell of the lattice, so that its positions represent all shifts, and the distance from the centre is the distance from the point to the nearest disk centre. The share of the point must avoid the unit disk. What remains are the six corners of the hexagon outside the disk (Figure~\ref{f3}).
+\begin{figure}[!ht]\centering\includegraphics[width=.94\textwidth]{fig/fig0.pdf}
+\caption{Every shift misses a point. No such set of thirteen points is known, even for a single orientation of the packing. Shown are eighteen points of Bundo and Nakai \cite[Appendix~C]{BN}, for which every shift in this orientation misses one. Left: a shift that misses the orange point.
+Right: the hexagon of all shifts, drawn around the orange point; a position in it is the position of a disk centre relative to that point. The grey lines divide the shifts into the shares of the eighteen points. The share of the orange point is filled; it lies outside the unit disk, in the corners. The cross is the shift on the left.}\label{f0}\end{figure}
+
+\emph{There is little room for the shares.} Place a hexagon around a point, the cell of the lattice, so that its positions represent all shifts, and the distance from the centre is the distance from the point to the nearest disk centre. The share of the point must avoid the unit disk. What remains are the six corners of the hexagon outside the disk (Figure~\ref{f0}, right).
 Their total area is $2\sqrt3-\pi\approx0.322$. So the other twelve points may take away only $0.322-0.266=0.056$ of the corners, on average.
 
 \emph{But the other points must take more.} Another point takes away the shifts for which its distance is larger than ours. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
