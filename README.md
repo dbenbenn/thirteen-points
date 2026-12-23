@@ -23,4 +23,4 @@ The programs in `search/` are not part of the proof.
 
 ## License
 
-The programs and the interactive page are under the [Apache License 2.0](LICENSE). This does not cover the paper itself (`thirteen.tex`, `thirteen.pdf` and the figures), whose license will be the one chosen for its arXiv version.
+The programs and the interactive pages are under the [Apache License 2.0](LICENSE). This does not cover the paper itself (`thirteen.tex`, `thirteen.pdf` and the figures), whose license will be the one chosen for its arXiv version.

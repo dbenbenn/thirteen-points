@@ -37,7 +37,7 @@ Bundo and Nakai show that their estimate cannot reach thirteen, whatever the wei
 Every set of at most thirteen points in the plane is covered by finitely many pairwise disjoint open unit disks. Hence $\sigma\ge13$.
 \end{theorem}
 
-Sharper estimates are indeed what is needed, and they are available because the true values are much smaller than the known bounds (Figure~\ref{f1}). The new ingredients are the following.
+Sharper estimates are indeed what is needed, and they are available because the true values are much smaller than the known bounds (Figure~\ref{f1}). The new ingredients are the following; Section~\ref{s:idea} explains the terms.
 \begin{enumerate}\itemsep2pt
 \item \emph{A shorter form of the averaging inequality} (Section~\ref{s:area}). The loss identity and polar integrals of~\cite{P} become a comparison of areas inside one hexagon. It holds for every rotation, without exceptional angles, and gives open disks directly.
 \item \emph{True means instead of bounds} (Section~\ref{s:true}). The mean shortfall is computed rather than estimated.
@@ -62,8 +62,9 @@ The set is the hardest we know for a packing in a fixed orientation. It is not a
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two, whether or not a third point is farther still. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
 \emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$. We call this part the \sfall{joint shortfall} of the other points, because it is what they jointly miss (Figure~\ref{f4}).
-In every direction, at least one of the twelve regions reaches the unit circle. The \sfall{shortfall} of a single point is what its region misses of the core, but only in the directions in which it reaches the unit circle. So every piece of the joint shortfall belongs to the shortfall of at least one point, and the joint shortfall is at most the sum of the twelve shortfalls. If a region extends beyond the core, that is its \exce{excess}, and it counts against the shortfall. So the
-twelve shortfalls, minus an excess, must average at least one twelfth of $0.038$. We call this number the \emph{budget}.
+In every direction, at least one of the twelve regions reaches the unit circle. The \sfall{shortfall} of a single point is what its region misses of the core, but only in the directions in which it reaches the unit circle. So every piece of the joint shortfall belongs to the shortfall of at least one point, and the joint shortfall is at most the sum of the twelve shortfalls.
+
+If a region extends beyond the core, the part outside is its \exce{excess}. The other points take it away in addition, so even more of the core must be left to our share. Averaged over the thirteen points, the twelve shortfalls minus one excess therefore add up to at least $0.038$. We call one twelfth of this number the \emph{budget}: it is what a single shortfall may cost.
 
 \begin{figure}[!ht]\centering\includegraphics[width=\textwidth]{fig/fig4.pdf}
 \caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). The part of it inside the core (dark orange) is the joint shortfall of the other points. The blue region extends beyond the core, which is its excess (dark blue). The example is one of
@@ -78,34 +79,18 @@ thirteen points, the twelve shortfalls minus one excess stay below twelve times 
 \subsection{The inequality}
 Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centers of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
-\[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
+\[ W(x)=\{y:\ |y|<|y-x'|\ \text{for all } x'\in x+\La\}, \]
 the points nearer to $0$ than to every copy of~$x$. In terms of shares: suppose that there are only two points, ours at~$0$ and another one at~$x$. Then the hexagon is divided into two shares, and the part of $W(x)$ inside the hexagon is the share of~$x$, although it lies around~$0$. Indeed, a shift near $0$ places a disk center close to our point, so $x$ is the farther of the two, and the shift belongs to~$x$.
-(With more points, the share of $x$ is usually smaller, because a third point can be farther still.) The blue region in Figure~\ref{f4} is an example. The set $W(x)$ is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.) A corner of $W(x)$ can stick out of the hexagon. The shifts there are not new: each is the same as a shift inside the hexagon, which also lies in $W(x)$. So we count only the part inside.
+(With more points, the share of $x$ is usually smaller, because a third point can be farther still.) The blue region in Figure~\ref{f4} is an example.
+
+The set $W(x)$ is an intersection of half-planes, hence convex. A corner of $W(x)$ can stick out of the hexagon. The shifts there are not new: each is the same as a shift inside the hexagon, which also lies in $W(x)$. So we count only the part inside.
 
 Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$ for the position of $q_j$ relative to $q_k$. Then every point of the plane is a bad shift:
 \begin{equation}\label{hole} \text{for every } z \text{ there is } j \text{ with } d(z,q_j)\ge1. \end{equation}
 
 Now take each of the points in turn as ``our'' point. For the point $q_k$, we use the hexagon of shifts centered at~$q_k$, as in Section~\ref{s:idea}: a position $y\in\Hex$ stands for the shift that places a disk center at $q_k+y$. For this shift, the distance of $q_k$ from its nearest disk center is~$|y|$, and that of $q_j$ is $d(y,x_{jk})$. Let
 \[ U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk}). \]
-The rest of the hexagon is the share of~$q_k$, because a shift belongs to the share of $q_k$ if no other point is farther. So $U_k$ is everything that the other points take away from~$q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange.
-
-\begin{lemma}\label{total} Suppose that no two of the points $q_k$ differ by a vector of $\La$. Then on average over the $n$ points, the other points take away the whole hexagon except for an area of $2\sqrt3/n$:
-\[ \sum_k|U_k|=(n-1)\,2\sqrt3. \]
-(If two of the points do differ by a vector of $\La$, the sum can only be smaller.)\end{lemma}
-\begin{proof} For each $k$, the share of $q_k$ is $\Hex\setminus U_k$, of area $2\sqrt3-|U_k|$. Indeed, $y\notin U_k$ means that $|y|\ge d(y,x_{jk})$ for all $j\ne k$, so for the shift $y$ no other point is farther than~$q_k$. For every shift some point is farthest, so the $n$ shares together contain every shift. Two shares overlap only in shifts for which two points are equally far. These lie on certain lines, which have area~$0$, unless the two points differ by a vector of~$\La$. So the areas of the shares add up to $2\sqrt3$, that is,
-$n\,2\sqrt3-\sum_k|U_k|=2\sqrt3$. If two points do differ by a vector of~$\La$, their shares are the same and are counted twice, so the sum of the areas can only be larger, and that of the $|U_k|$ smaller.\end{proof}
-
-On the other hand, each $U_k$ contains the open unit disk: for a shift $y$ with $|y|<1$, the point $q_k$ is covered, so by \eqref{hole} another point has distance at least~$1$, and is farther. The regions $W(x_{jk})$ have straight sides, so they cannot cover the disk without sticking out of it. To measure how much they stick out, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
-\[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
-For a point $x$ define two regions (Figure~\ref{f3}). The \exce{excess region} of $x$ is the part of $W(x)$ in the hexagon beyond the core:
-\[ \{y\in\Hex:\ y\in W(x),\ y\notin\Core\}. \]
-Let \textcolor{excesscolor}{$E(x)$} be its area. The \sfall{shortfall region} of $x$ is the part of the core that $W(x)$ misses, but only in the directions in which $W(x)$ reaches the unit circle:
-\[ \{y\in\Core:\ y\notin W(x),\ |y|\ge1,\ \text{ and }u=y/|y|\text{ satisfies }|u|\le|u-c'|\text{ for all }c'\in x+\La\}. \]
-Let \textcolor{shortfallcolor}{$K(x)$} be its area. (If $x\in\La$, then $W(x)$ is empty, but every $u$ satisfies the condition, and $K(x)=|\Core|-\pi$.)
-
-Why only some directions? If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
-
-The \sfall{joint shortfall} of the points other than $q_k$ is $\Core\setminus U_k$, the part of the core that all of them together leave to our share (dark orange in Figure~\ref{f4}). It is contained in the union of their shortfall regions; this is the main step in the proof of Lemma~\ref{first}. The union can be larger, because what one point misses, another may take. So the area of the joint shortfall is at most the sum of the $K(x_{jk})$, and usually smaller.
+The rest of the hexagon is the share of~$q_k$: there $|y|\ge d(y,x_{jk})$ for all $j\ne k$, so no other point is farther than~$q_k$. So $U_k$ is everything that the other points take away from~$q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange.
 
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
@@ -113,6 +98,24 @@ The \sfall{joint shortfall} of the points other than $q_k$ is $\Core\setminus U_
 \caption{The hexagon, the unit circle (solid) and the circle bounding the core (dotted). The price is exaggerated for legibility: here $1+2c=1.075^2$, in the proof $1.04$. The region inside the dashed line (blue) is $W(x)$ for one point~$x$. Three copies of $x$ are shown, one lattice vector apart; each gives one side of a triangle. A fourth copy, beyond the top of the figure, cuts off the top corner. The lower left corner sticks out of the hexagon; only the part inside counts. The rest of the hexagon (orange) would be our share if $x$ were the only other point. Dark orange: the shortfall region of~$x$. Dark blue: its excess region. An interactive version, also with the price of the proof, is at \url{https://dbenbenn.github.io/thirteen-points/shortfall.html}.}\label{f3}
 \end{minipage}
 \end{figure}
+
+\begin{lemma}\label{total} Suppose that no two of the points $q_k$ differ by a vector of $\La$. Then on average over the $n$ points, the other points take away the whole hexagon except for an area of $2\sqrt3/n$:
+\[ \sum_k|U_k|=(n-1)\,2\sqrt3. \]
+(If two of the points do differ by a vector of $\La$, the sum can only be smaller.)\end{lemma}
+\begin{proof} The share of $q_k$ is $\Hex\setminus U_k$, of area $2\sqrt3-|U_k|$. For every shift some point is farthest, so the $n$ shares together contain every shift. Two shares overlap only in shifts for which two points are equally far. These lie on certain lines, which have area~$0$, unless the two points differ by a vector of~$\La$. So the areas of the shares add up to $2\sqrt3$, that is,
+$n\,2\sqrt3-\sum_k|U_k|=2\sqrt3$. If two points do differ by a vector of~$\La$, their shares are the same and are counted twice, so the sum of the areas can only be larger, and that of the $|U_k|$ smaller.\end{proof}
+
+On the other hand, each $U_k$ contains the open unit disk: for a shift $y$ with $|y|<1$, the point $q_k$ is covered, so by \eqref{hole} another point has distance at least~$1$, and is farther. The regions $W(x_{jk})$ have straight sides, so they cannot cover the disk without sticking out of it. To measure how much they stick out, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
+\[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
+For a point $x$ define two regions (Figure~\ref{f3}). The \exce{excess region} of $x$ is the part of $W(x)$ in the hexagon beyond the core:
+\[ \{y\in\Hex:\ y\in W(x),\ y\notin\Core\}. \]
+Let \textcolor{excesscolor}{$E(x)$} be its area. The \sfall{shortfall region} of $x$ is the part of the core that $W(x)$ misses, but only in the directions in which $W(x)$ reaches the unit circle:
+\[ \{y\in\Core:\ y\notin W(x),\ |y|\ge1,\ \text{ and }u=y/|y|\text{ satisfies }|u|\le|u-x'|\text{ for all }x'\in x+\La\}. \]
+Let \textcolor{shortfallcolor}{$K(x)$} be its area. (If $x\in\La$, then $W(x)$ is empty, but every $u$ satisfies the condition, and $K(x)=|\Core|-\pi$.)
+
+Why only some directions? If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
+
+The \sfall{joint shortfall} of the points other than $q_k$ is $\Core\setminus U_k$, the part of the core that all of them together leave to our share (dark orange in Figure~\ref{f4}). It is contained in the union of their shortfall regions; this is the main step in the proof of Lemma~\ref{first}. The union can be larger, because what one point misses, another may take. So the area of the joint shortfall is at most the sum of the $K(x_{jk})$, and usually smaller.
 
 \begin{lemma}\label{first} The other points take away at least the area of the core, minus the sum of their shortfalls, plus the excess of any one of them: for every $k$ and every $i\ne k$,
 \[ |U_k|\ \ge\ |\Core|-\sum_{j\ne k}K(x_{jk})+E(x_{ik}). \]\end{lemma}
@@ -189,12 +192,12 @@ Theorem~\ref{facts} concerns two explicit functions of one variable, but the bou
 
 \emph{Triangles instead of integrals.} By symmetry it suffices to look at a sector of $30^\circ$, for twelve images of~$x$. Cut the sector into narrow cells by rays from~$0$, so that each cell is a thin wedge with its tip at~$0$. In such a wedge, the core ends at an edge of the hexagon or at an arc of its circle, which we replace by a tangent. So the core in the cell is contained in a triangle: the part of the wedge between~$0$ and a straight line across it. For $x\notin\La$ the set $W(x)$ is convex and contains~$0$. So in the cell it contains a second triangle, spanned by $0$ and the points where the boundary of $W(x)$ meets the two rays; where such a point lies beyond the line, we take the point on the line instead. The shortfall in the cell is at most the difference of the areas of the two triangles. The excess is bounded below in the same way, by a triangle inside $W(x)\cap\Hex$ that reaches beyond the line. Cells in which the shortfall region starts or ends are bisected further.
 
-\emph{Whole disks of $x$.} The distance along a ray to the bisector between $0$ and $c'$ is $|c'|^2/(2u\cdot c')$. Its minimum when $c'$ runs over a small disk has a simple closed form, so each evaluation gives a bound valid on a whole disk of positions~$x$.
+\emph{Whole disks of $x$.} The distance along a ray to the bisector between $0$ and a copy $x'$ of~$x$ is $|x'|^2/(2u\cdot x')$, where $u$ is the unit vector along the ray and $u\cdot x'>0$. Its minimum when $x'$ runs over a small disk has a simple closed form, so each evaluation gives a bound valid on a whole disk of positions~$x$.
 
 \emph{Averaging.} For most distances we tabulate upper bounds of $K$ on $512\times448$ small rectangles, which divide the rectangle $0\le p\le1$, $0\le q\le\frac12$ (enough by symmetry), and bound $\Kb(r)$ by a sum over the rectangles that meet the circle, for a whole interval of~$r$ at once. For large $r$ a coarser table suffices. Closest to $r=2$ and for small $r$, where the bounds must be sharper, we work directly in narrow polar cells.
 
 \medskip
-The computation is formalized in Lean~4 with Mathlib. The soundness of the integer program is a theorem, and the program itself is run by Lean's kernel, in 254 separate theorems (Table~\ref{t}), apart from one short sum for the budget~$\beta$. No compiled code or floating-point arithmetic is trusted. The geometric part, Sections~\ref{s:area} and~\ref{s:crit}, is formalized as well and involves no large computation.
+The computation is formalized in Lean~4 with Mathlib. The soundness of the integer program is a theorem, and the program itself is run by Lean's kernel, in 254 separate theorems (Table~\ref{t}), apart from one short sum for the budget~$\beta$. No compiled code or floating-point arithmetic is trusted. The geometric part, Sections~\ref{s:area} and~\ref{s:crit}, is formalized as well and involves no large computation. (Of Lemma~\ref{total} the formal proof contains only the inequality ``$\le$'', which is all that is used.)
 
 \begin{table}[ht]\centering
 \begin{tabular}{lrr}\toprule kernel computations & theorems & CPU seconds\\\midrule
@@ -226,7 +229,7 @@ This paper is the result of a collaboration in which the mathematics was done by
 pursue and publish. Claude (Anthropic) found the proof, wrote and ran the programs, wrote the formal proof in Lean, and wrote this text. Following the rules of arXiv, Claude is not listed as an author; the author takes responsibility for the
 contents.
 
-Theorem~\ref{main} does not rest on trust in either: its statement and complete proof are checked by Lean's kernel. This does not extend to the exposition here, nor to the numerical values called ``true'' or ``numerical'' in the text, the search over sets of fourteen points, the curves in Figures~\ref{f1} and~\ref{f2} and
+Theorem~\ref{main} does not rest on trust in either: its statement and complete proof are checked by Lean's kernel. This does not extend to the exposition here, nor to the numerical values called ``true'' or ``numerical'' in the text, the statements about the example in Figure~\ref{f0}, the search over sets of fourteen points, the curves in Figures~\ref{f1} and~\ref{f2} and
 Table~\ref{t14}. Those are floating-point computations; they are illustrations, and the proof does not depend on them.
 
 The source of this paper, the programs for the figures, and related search programs are at \url{https://github.com/dbenbenn/thirteen-points}.
