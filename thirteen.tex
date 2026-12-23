@@ -87,13 +87,13 @@ Now take each of the points in turn as ``our'' point. For the point $q_k$, we us
 \[ U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk}). \]
 The rest of the hexagon is the share of~$q_k$, because a shift belongs to the share of $q_k$ if no other point is farther. So $U_k$ is everything that the other points take away from~$q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange.
 
-The first lemma says that the other points cannot take away too much on average, because the $n$ shares together must contain every shift.
+The first lemma says how much the other points take away on average. The $n$ shares divide up all the shifts, so an average share has area $2\sqrt3/n$, and the other points take away the rest.
 
-\begin{lemma}\label{total} $\sum_k|U_k|\le(n-1)\,2\sqrt3$.\end{lemma}
-\begin{proof} For each $k$, the share of $q_k$ is $\Hex\setminus U_k$, of area $2\sqrt3-|U_k|$. Indeed, $y\notin U_k$ means that $|y|\ge d(y,x_{jk})$ for all $j\ne k$, so for the shift $y$ no other point is farther than~$q_k$. For every shift some point is farthest, so
-the $n$ shares together contain every shift. Hence their areas add up to at least $2\sqrt3$, that is, $n\,2\sqrt3-\sum_k|U_k|\ge2\sqrt3$.\end{proof}
+\begin{lemma}\label{total} $\sum_k|U_k|=(n-1)\,2\sqrt3$, if no two of the points $q_k$ differ by a vector of $\La$. (If some do, the sum can only be smaller.)\end{lemma}
+\begin{proof} For each $k$, the share of $q_k$ is $\Hex\setminus U_k$, of area $2\sqrt3-|U_k|$. Indeed, $y\notin U_k$ means that $|y|\ge d(y,x_{jk})$ for all $j\ne k$, so for the shift $y$ no other point is farther than~$q_k$. For every shift some point is farthest, so the $n$ shares together contain every shift. Two shares overlap only in shifts for which two points are equally far. These lie on certain lines, which have area~$0$, unless the two points differ by a vector of~$\La$. So the areas of the shares add up to $2\sqrt3$, that is,
+$n\,2\sqrt3-\sum_k|U_k|=2\sqrt3$. If two points do differ by a vector of~$\La$, their shares are the same and are counted twice, so the sum of the areas can only be larger, and that of the $|U_k|$ smaller.\end{proof}
 
-So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
+So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
@@ -115,7 +115,7 @@ The second lemma says that the other points must take away a lot: the whole core
 \begin{proof} The excess region of $x_{ik}$ lies in $U_k$ and outside $\Core$. It remains to show that a point $y\in\Core\setminus U_k$ lies in the shortfall region of some $x_{jk}$. For $0\le s<1$ and a unit vector $u$, the point $su$ has distance $s<1$ from~$0$, so by \eqref{hole}, applied to $q_k+su$, some $j$, necessarily different from $k$, has $d(su,x_{jk})\ge1>s$, that is,
 $su\in W(x_{jk})$. Hence $|y|\ge1$, since otherwise $y=su$ would lie in $U_k$. Take $u=y/|y|$ and let $s\to1$: one $j$ occurs for $s$ arbitrarily close to $1$, so $d(u,x_{jk})\ge1=|u|$. Since $y\notin W(x_{jk})$, the point $y$ is in the shortfall region of $x_{jk}$.\end{proof}
 
-Let $\Kb(r)$ and $\Eb(r)$ be the means of $K$ and $E$ over the circle of radius $r$ about $0$. When $\alpha$ runs over all angles, $x_{jk}$ runs over the circle of radius $r_{jk}=|p_j-p_k|$. Adding Lemma~\ref{first} over $k$, using Lemma~\ref{total} and averaging over $\alpha$ gives the inequality on which everything rests.
+Let $\Kb(r)$ and $\Eb(r)$ be the means of $K$ and $E$ over the circle of radius $r$ about $0$. When $\alpha$ runs over all angles, $x_{jk}$ runs over the circle of radius $r_{jk}=|p_j-p_k|$. Adding Lemma~\ref{first} over $k$, using Lemma~\ref{total} (where only ``$\le$'' is needed) and averaging over $\alpha$ gives the inequality on which everything rests.
 
 \begin{proposition}[averaged inequality, after \cite{P}]\label{avg} If no rotated and shifted copy of the packing covers $p_1,\dots,p_n$, then for every choice of indices $i(k)\ne k$
 \begin{equation}\label{ineq} \sum_{k=1}^n\Bigl(\,\sum_{j\ne k}\bigl(\Kb(r_{jk})-\beta_n\bigr)-\Eb(r_{i(k)k})\Bigr)\ \ge\ 0,\qquad \beta_n=\frac{1}{n-1}\Bigl(|\Core|-\frac{n-1}{n}\,2\sqrt3\Bigr).\end{equation}\end{proposition}
