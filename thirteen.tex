@@ -62,7 +62,7 @@ The set is the hardest we know for a packing in a fixed orientation. It is not a
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two, whether or not a third point is farther still. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
 \emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$ (Figure~\ref{f4}).
-Each piece of this part is missed by all twelve regions, and at least one of them reaches the unit circle in that direction but stops short of the piece. The \sfall{shortfall} of another point is everything in the core that its region misses in this way, whether or not a third point takes it. So the part of the core left to our share is at most the sum of the twelve shortfalls. If a region extends beyond the core, that is its \exce{excess}, and it counts against the shortfall. So the
+Each piece of this part is missed by all twelve regions, and at least one of them reaches the unit circle in that direction but stops short of the piece. The \sfall{shortfall} of another point is everything in the core that its region misses in this way, that is, in the directions in which it reaches the unit circle, whether or not a third point takes it. So the part of the core left to our share is at most the sum of the twelve shortfalls. If a region extends beyond the core, that is its \exce{excess}, and it counts against the shortfall. So the
 twelve shortfalls, minus an excess, must average at least one twelfth of $0.038$. We call this number the \emph{budget}.
 
 \begin{figure}[!ht]\centering\includegraphics[width=\textwidth]{fig/fig4.pdf}
@@ -99,19 +99,21 @@ So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the othe
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
-\item the \sfall{shortfall region}: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
-\item the \exce{excess region}: the $y\in W(x)\cap\Hex$ outside $\Core$.
+\item the \sfall{shortfall region}, the part of the core that $W(x)$ misses in the directions in which it reaches the unit circle: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
+\item the \exce{excess region}, the part of $W(x)$ beyond the core: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
 Let $K(x)$ and $E(x)$ be their areas. The condition on $u$ says that $W(x)$ reaches the unit circle in the direction of~$y$.
 
-These regions belong to a single other point~$x$, while the dark orange piece of the core in Figure~\ref{f4} is what \emph{all} the other points together leave to our share. The two are related as follows. Every point of that piece lies in the shortfall region of at least one of the other points; this is the main step in the proof of Lemma~\ref{first}. The converse is false: what one point misses, another may take. So the sum of the $K(x_{jk})$ is at least the area of the piece, and usually larger.
+The restriction on the direction matters. If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
+
+In Figure~\ref{f4}, where all the other points are present, no restriction is needed: every direction is reached by at least one of them. So every point of the core that is left to our share (dark orange there) lies in the shortfall region of at least one other point; this is the main step in the proof of Lemma~\ref{first}. The converse is false: what one point misses, another may take. So the sum of the $K(x_{jk})$ is at least the area of the dark orange part, and usually larger.
 
 The second lemma says that the other points must take away a lot: the whole core, except for the parts that are counted as shortfall, and in addition the excess of any one of them.
 
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
 \begin{minipage}{.46\textwidth}
-\caption{The hexagon, the unit circle (solid) and the circle bounding the core (dotted). The price is exaggerated for legibility: here $1+2c=1.075^2$, in the proof $1.04$. The region inside the dashed line is $W(x)$ for one point~$x$. It is a quadrilateral: a triangle whose top corner is cut off by a fourth copy of~$x$. The shortfall region of $x$ is orange, its excess region blue. An interactive version, also with the price of the proof, is at \url{https://dbenbenn.github.io/thirteen-points/shortfall.html}.}\label{f3}
+\caption{The hexagon, the unit circle (solid) and the circle bounding the core (dotted). The price is exaggerated for legibility: here $1+2c=1.075^2$, in the proof $1.04$. The region inside the dashed line (blue) is $W(x)$ for one point~$x$: a triangle whose top corner is cut off by a fourth copy of~$x$. The rest (orange) would be our share if $x$ were the only other point. Dark orange: the shortfall region of~$x$. Dark blue: its excess region. An interactive version, also with the price of the proof, is at \url{https://dbenbenn.github.io/thirteen-points/shortfall.html}.}\label{f3}
 \end{minipage}
 \end{figure}
 

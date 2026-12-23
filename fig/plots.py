@@ -28,7 +28,7 @@ for l in L:
     if n<3.2: W=np.maximum(W,(X*q[0]+Y*q[1])/n-n/2); D=np.maximum(D,(X*q[0]+Y*q[1])/np.maximum(r,1e-9)/n-n/2)
 core=(hexa<=0)&(r<=R); K=core&(r>=1)&(D<=0)&(W>=0); E=(hexa<=0)&(r>R)&(W<0); f,a=plt.subplots(figsize=(3.3,3.3))
 from matplotlib.colors import ListedColormap
-for m,co in ((K,OR),(E,BL)): a.contourf(X,Y,m.astype(float),levels=[.5,1.5],colors=[co])
+for m,co in (((hexa<=0)&(W>=0),'#fbd9c6'),((hexa<=0)&(W<0),'#d3e5fa'),(K,OR),(E,BL)): a.contourf(X,Y,m.astype(float),levels=[.5,1.5],colors=[co])
 a.contour(X,Y,hexa,levels=[0],colors=['#191919'],linewidths=1.1); a.contour(X,Y,W,levels=[0],colors=[GR],linewidths=1.0,linestyles=['--'])
 t=np.linspace(0,2*np.pi,721); a.plot(np.cos(t),np.sin(t),color='#191919',lw=.7); a.plot(R*np.cos(t),R*np.sin(t),color='#191919',lw=.7,ls=':')
 a.plot(0,0,'.',color='#191919',ms=5); a.text(-.1,-.1,'$0$'); a.plot(*v,'.',color=GR,ms=5); a.text(v[0]+.04,v[1]-.1,'$x$')

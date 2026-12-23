@@ -22,6 +22,10 @@ async def main():
         print('formula', x[0], x[3], 'pixel count', px); assert abs(px[0] - x[0]) < 1.5 and abs(px[1] - x[3]) < 1.5
         A = await pg.locator('#p').bounding_box(); u = A['width']/4.24; P = lambda x, y: (A['x'] + A['width']/2 + u*x, A['y'] + A['height']/2 - u*y)
         await pg.click('[data-ex=far]'); a = await pg.evaluate('pos()'); await pg.mouse.move(*P(-1, -1)); await pg.mouse.down(); await pg.mouse.move(*P(-.7, -1.2), steps=5); await pg.mouse.up(); d = await pg.evaluate('pos()'); d = [round(q - w, 2) for q, w in zip(d, a)]; print('drag by (.3,-.2):', d); assert d == [.3, -.2]
+        # dragging in the graphs turns x: 1/4 of the plot is 15 degrees in the curves, 90 in the unrolled ring
+        for i, m, full in (('k', 44, 60), ('e', 44, 60), ('u', 0, 360)):
+            await pg.evaluate('r=1.15;t=350;draw()'); g = await pg.locator('#' + i).bounding_box(); x, y = g['x'] + 100, g['y'] + g['height']/2
+            await pg.mouse.move(x, y); await pg.mouse.down(); await pg.mouse.move(x + (g['width'] - m)/4, y, steps=4); await pg.mouse.up(); T = await pg.evaluate('[r,t]'); print('drag in', i, T); assert abs(T[0] - 1.15) < 1e-9 and abs(T[1] - (350 + full/4) % 360) < .5
         for k in ('two', 'near', 'paper'): await pg.click(f'[data-ex={k}]'); await pg.wait_for_timeout(80); print(k, await v())
         await pg.click('[data-ex=two]'); await pg.wait_for_timeout(100); await pg.screenshot(path='/tmp/s2.png')
         print('ms per move', await pg.evaluate("()=>{const s=performance.now();for(let i=0;i<10;i++){r=1+i*.01;draw()}return (performance.now()-s)/10}"))

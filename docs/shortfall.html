@@ -14,18 +14,18 @@ canvas{display:block;width:100%;aspect-ratio:1;margin-top:6px;border-radius:6px;
 button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:flex;align-items:center;gap:8px}input[type=range]{width:170px;flex:none}#n{display:inline-block;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}#less,#more{min-width:40px}button:disabled{opacity:.4;cursor:default}#deg{display:inline-block;width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--mut)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:14px 0 8px;align-items:start}@media(max-width:760px){.two{grid-template-columns:1fr}}
-.two figure{display:block}.two figure+figure{margin-top:14px}canvas{border-radius:0;cursor:default}#p{cursor:grab;border-radius:6px}#p:active{cursor:grabbing}.strip{aspect-ratio:2.6}.plot{aspect-ratio:3.4}
-.sl{display:grid;grid-template-columns:minmax(0,13em) minmax(80px,260px) 5.8em;gap:8px 12px;align-items:center;margin:12px 0}.sl input{width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}</style></head><body><main>
+.two figure{display:block}.two figure+figure{margin-top:14px}canvas{border-radius:0;cursor:ew-resize;touch-action:pan-y}#p{cursor:grab;touch-action:none;border-radius:6px}#p:active{cursor:grabbing}.strip{aspect-ratio:2.6}.plot{aspect-ratio:3.4}
+.sl{display:grid;grid-template-columns:minmax(0,13em) minmax(80px,260px) 5.8em;gap:8px 12px;align-items:center;margin:12px 0}.sl input{width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}.po{background:color-mix(in srgb,var(--or) 24%,var(--bg))}.pb{background:color-mix(in srgb,var(--bl) 24%,var(--bg))}</style></head><body><main>
 <h1>Shortfall and excess</h1>
 <p class="mut">Our point is at 0, another point is at x. Inside the dashed line lies W(x), the shifts that x takes away from our point. How well does it fill the core, and how far does it stick out?</p>
 <div class="two">
 <figure><figcaption>The hexagon of shifts around our point<span>Drag anywhere to move x. The small dots are its copies, one lattice vector apart.</span></figcaption><canvas id="p" tabindex="0" aria-label="Hexagon with the region W of x. Arrow keys move x."></canvas></figure>
 <div>
-<figure><figcaption>Around the unit circle, unrolled<span>Left to right: once around our point, starting at the right. Heights are magnified.</span></figcaption><canvas id="u" class="strip" role="img" aria-label="The ring outside the unit circle, unrolled"></canvas></figure>
-<figure><figcaption>Shortfall when x turns around our point<span>Same distance, all directions; it repeats every 60&deg;. Line: mean. Dashed: budget for 13 points.</span></figcaption><canvas id="k" class="plot" role="img" aria-label="Shortfall against the direction of x"></canvas></figure>
+<figure><figcaption>Around the unit circle, unrolled<span>Left to right: once around our point, starting at the right. Heights are magnified. Drag sideways to turn x.</span></figcaption><canvas id="u" class="strip" role="img" aria-label="The ring outside the unit circle, unrolled"></canvas></figure>
+<figure><figcaption>Shortfall when x turns around our point<span>Drag sideways to turn x. It repeats every 60&deg;. Line: mean. Dashed: budget for 13 points.</span></figcaption><canvas id="k" class="plot" role="img" aria-label="Shortfall against the direction of x"></canvas></figure>
 <figure><figcaption>Excess when x turns around our point</figcaption><canvas id="e" class="plot" role="img" aria-label="Excess against the direction of x"></canvas></figure>
 </div></div>
-<div class="key"><span><i style="background:var(--or)"></i>shortfall: core that x reaches for but does not take</span><span><i style="background:var(--bl)"></i>excess: what x takes beyond the core</span></div>
+<div class="key"><span><i style="background:var(--or)"></i>shortfall: our share inside the core, only in directions where W(x) reaches the unit circle</span><span><i style="background:var(--bl)"></i>excess: W(x) beyond the core</span><span><i class="po"></i>our share, if x is the only other point</span><span><i class="pb"></i>W(x), the share of x</span></div>
 <div class="sl"><label for="r">Distance of x</label><input id="r" type="range" min="0.01" max="2.05" step="0.001"><output id="rv"></output>
 <label for="t">Direction of x</label><input id="t" type="range" min="0" max="360" step="0.5"><output id="tv"></output>
 <label for="c">Price c (size of the core)</label><input id="c" type="range" min="0.005" max="0.08" step="0.0005"><output id="cv"></output></div>
@@ -37,6 +37,7 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 <div><dt>Excess of x</dt><dd><output id="v-e" class="v"></output></dd></div>
 <div><dt>Mean over all directions</dt><dd><output id="v-em" class="v"></output></dd></div>
 </dl>
+<p class="mut">Why only some directions? Where W(x) stops before the unit circle, x is not to blame for what is missing: if no shift covers all the points, some other point must reach the circle in that direction, and the gap is counted there.</p>
 <p class="mut">Areas are in units of 1/10000; the hexagon has area 34641. With a mean shortfall below the budget at every distance, the proof would be done. It fails for close points and near distance 2, and there the mean excess is large. In the proof the core is only 2% wider than the disk, so its ring is hard to see in the hexagon and clear in the unrolled view.</p>
 <p class="mut">This picture belongs to Section 2 of <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">Every thirteen points in the plane can be covered by disjoint unit disks</a>. See also <a href="./">the plane of shifts</a>. <a href="https://github.com/dbenbenn/thirteen-points">Source</a>.</p>
 </main><script>
@@ -54,18 +55,21 @@ const core=c=>{const a=Math.atan(Math.sqrt(2*c));return Math.PI+6*(Math.sqrt(2*c
 function poly(x,y){let P=[[-5,-5],[5,-5],[5,5],[-5,5]];for(const p of near(x,y,4.7)){const q=(p[0]*p[0]+p[1]*p[1])/2,o=[],f=a=>q-a[0]*p[0]-a[1]*p[1];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],u=f(a),v=f(b);if(u>=0)o.push(a);if((u>0&&v<0)||(u<0&&v>0)){const s=u/(u-v);o.push([a[0]+s*(b[0]-a[0]),a[1]+s*(b[1]-a[1])])}}P=o;if(!P.length)break}
  return P.filter((a,i)=>{const b=P[(i+1)%P.length];return Math.hypot(a[0]-b[0],a[1]-b[1])>1e-7})}
 function ctx(id){const e=$(id),d=Math.min(2,devicePixelRatio||1),w=Math.round(e.clientWidth*d),h=Math.round(e.clientHeight*d);if(e.width!=w||e.height!=h){e.width=w;e.height=h}const g=e.getContext('2d');g.setTransform(1,0,0,1,0,0);g.fillStyle=col('--bg');g.fillRect(0,0,w,h);g.font=`${12*d}px system-ui,sans-serif`;return[g,w,h,d]}
+// a color mixed into the background, opaque so that overlaps do not show
+const rgb=n=>{let h=col(n).slice(1);if(h.length==3)h=[...h].map(a=>a+a).join('');return h.match(/../g).map(a=>parseInt(a,16))},pale=n=>{const a=rgb(n),b=rgb('--bg');return`rgb(${a.map((v,i)=>Math.round(.24*v+.76*b[i]))})`};
 let sweep=null,key='';
 function draw(){const[x,y]=pos(),[K,E,R]=areas(x,y,FINE),T=i=>Math.min(Math.sqrt(1+2*c),FINE.H[i]),da=2*Math.PI/N;
  {const[g,w,h,d]=ctx('p'),u=w/(2*V),X=a=>w/2+u*a,Y=a=>h/2-u*a,hex=()=>{g.beginPath();for(let k=0;k<6;k++){const a=Math.PI/6+k*Math.PI/3;g[k?'lineTo':'moveTo'](X(2/S3*Math.cos(a)),Y(2/S3*Math.sin(a)))}g.closePath()};
-  hex();g.fillStyle=col('--cell');g.fill();
+  const P=poly(x,y),W=()=>{g.beginPath();P.forEach((a,i)=>g[i?'lineTo':'moveTo'](X(a[0]),Y(a[1])));g.closePath()};
+  hex();g.fillStyle=pale('--or');g.fill();g.save();hex();g.clip();W();g.fillStyle=pale('--bl');g.fill();g.restore();
   const band=(co,f)=>{g.fillStyle=col(co);g.beginPath();for(let i=0;i<N;i++){const q=f(i);if(!q)continue;const a=i*da-.0004,b=(i+1)*da+.0004;g.moveTo(X(q[0]*Math.cos(a)),Y(q[0]*Math.sin(a)));g.lineTo(X(q[1]*Math.cos(a)),Y(q[1]*Math.sin(a)));g.lineTo(X(q[1]*Math.cos(b)),Y(q[1]*Math.sin(b)));g.lineTo(X(q[0]*Math.cos(b)),Y(q[0]*Math.sin(b)))}g.fill()};
   band('--or',i=>R[i]>1&&R[i]<T(i)?[R[i],T(i)]:0);band('--bl',i=>Math.min(R[i],FINE.H[i])>T(i)?[T(i),Math.min(R[i],FINE.H[i])]:0);
   hex();g.strokeStyle=col('--ink');g.lineWidth=2*d;g.stroke();g.lineWidth=1.2*d;g.beginPath();g.arc(X(0),Y(0),u,0,7);g.stroke();g.setLineDash([1.5*d,2.5*d]);g.beginPath();g.arc(X(0),Y(0),u*Math.sqrt(1+2*c),0,7);g.stroke();
-  const P=poly(x,y);g.setLineDash([6*d,4*d]);g.lineWidth=1.6*d;g.strokeStyle=col('--mut');g.beginPath();P.forEach((a,i)=>g[i?'lineTo':'moveTo'](X(a[0]),Y(a[1])));g.closePath();g.stroke();g.setLineDash([]);
+  g.setLineDash([6*d,4*d]);g.lineWidth=1.6*d;g.strokeStyle=col('--mut');W();g.stroke();g.setLineDash([]);
   g.fillStyle=col('--line');for(const p of near(x,y,4)){g.beginPath();g.arc(X(p[0]),Y(p[1]),3*d,0,7);g.fill()}
   g.fillStyle=col('--ink');for(const[a,b,s]of[[0,0,'0'],[x,y,'x']]){g.beginPath();g.arc(X(a),Y(b),5*d,0,7);g.fill();g.font=`italic ${15*d}px Georgia,serif`;g.fillText(s,X(a)+8*d,Y(b)-7*d)}}
- {const[g,w,h,d]=ctx('u'),lo=.96,hi=1.165,X=i=>w*i/N,Y=v=>h*(hi-v)/(hi-lo),bar=(i,a,b,co)=>{g.fillStyle=co;const l=Math.floor(X(i));g.fillRect(l,Y(b),Math.max(1,Math.ceil(X(i+1))-l),Y(a)-Y(b))},or=col('--or'),bl=col('--bl'),ce=col('--cell');
-  for(let i=0;i<N;i++){const H=FINE.H[i],t=T(i),q=Math.min(R[i],H);bar(i,lo,H,ce);if(R[i]>1&&R[i]<t)bar(i,R[i],t,or);if(q>t)bar(i,t,q,bl)}
+ {const[g,w,h,d]=ctx('u'),lo=.96,hi=1.165,X=i=>w*i/N,Y=v=>h*(hi-v)/(hi-lo),bar=(i,a,b,co)=>{g.fillStyle=co;const l=Math.floor(X(i));g.fillRect(l,Y(b),Math.max(1,Math.ceil(X(i+1))-l),Y(a)-Y(b))},or=col('--or'),bl=col('--bl'),po=pale('--or'),pb=pale('--bl');
+  for(let i=0;i<N;i++){const H=FINE.H[i],t=T(i),q=Math.min(R[i],H);if(q>lo)bar(i,lo,q,pb);if(q<H)bar(i,Math.max(q,lo),H,po);if(R[i]>1&&R[i]<t)bar(i,R[i],t,or);if(q>t)bar(i,t,q,bl)}
   const line=(f,lw,da2,co)=>{g.setLineDash(da2.map(v=>v*d));g.lineWidth=lw*d;g.strokeStyle=co;g.beginPath();let on=0;for(let i=0;i<N;i++){const v=f(i);if(v>hi+.02){on=0;continue}g[on?'lineTo':'moveTo'](X(i+.5),Y(Math.max(v,lo-.02)));on=1}g.stroke();g.setLineDash([])};
   line(i=>FINE.H[i],2,[],col('--ink'));line(()=>1,1.2,[],col('--ink'));line(T,1.2,[1.5,2.5],col('--ink'));line(i=>R[i],1.6,[6,4],col('--mut'))}
  const id=[r.toFixed(4),c.toFixed(5)].join();if(id!=key){key=id;const M=120,a=[],b=[];for(let i=0;i<M/2;i++){const q=(i+.5)*Math.PI/3/M,v=areas(r*Math.cos(q),r*Math.sin(q),FINE);a[i]=a[M-1-i]=v[0];b[i]=b[M-1-i]=v[1]}const m=v=>v.reduce((p,q)=>p+q,0)/M;sweep={a,b,ka:m(a),ea:m(b)}}
@@ -83,6 +87,8 @@ let q=0;const go=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})},mark=n=>d
 function setx(x,y){r=Math.min(2.05,Math.max(.01,Math.hypot(x,y)));t=(Math.atan2(y,x)*180/Math.PI+360)%360;mark('');go()}
 let g0=null;const at=e=>{const b=$('p').getBoundingClientRect(),u=b.width/(2*V);return[(e.clientX-b.left)/u-V,V-(e.clientY-b.top)/u]};
 $('p').onpointerdown=e=>{$('p').setPointerCapture(e.pointerId);g0={p:at(e),x:pos()}};$('p').onpointermove=e=>{if(!g0)return;const p=at(e);setx(g0.x[0]+p[0]-g0.p[0],g0.x[1]+p[1]-g0.p[1])};$('p').onpointerup=$('p').onpointercancel=()=>g0=null;
+// dragging sideways in a graph turns x around our point; [canvas, degrees across the plot, left and right margin]
+for(const[id,deg,mar]of[['u',360,0],['k',60,44],['e',60,44]]){const e=$(id);let s=null;e.onpointerdown=v=>{e.setPointerCapture(v.pointerId);s=[v.clientX,t]};e.onpointermove=v=>{if(!s)return;t=(((s[1]+(v.clientX-s[0])*deg/(e.clientWidth-mar))%360)+360)%360;mark('');go()};e.onpointerup=e.onpointercancel=()=>s=null}
 $('p').onkeydown=e=>{const s=e.shiftKey?.1:.01,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){e.preventDefault();const x=pos();setx(x[0]+d[0],x[1]+d[1])}};
 $('r').oninput=e=>{r=+e.target.value;mark('');go()};$('t').oninput=e=>{t=+e.target.value;mark('');go()};$('c').oninput=e=>{c=+e.target.value;mark('');go()};$('proof').onclick=()=>{c=.02;mark('');go()};
 const EX={paper:[1.15,27,.0778],two:[2.003,1,.02],far:[1,10,.02],near:[.1,20,.02]};document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{[r,t,c]=EX[b.dataset.ex];mark(b.dataset.ex);go()});
