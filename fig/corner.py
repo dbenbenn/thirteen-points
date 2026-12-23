@@ -9,7 +9,7 @@ def signed(x):                                                    # > 0 where th
     v=(x+L); v=v[(v**2).sum(1)<9]; Z=G@M.T; return np.min([((v_**2).sum()/2-Z@v_)/np.hypot(*v_) for v_ in v],axis=0)
 F=[signed(P[j]-P[k]) for j in range(18) if j!=k]; H=np.min([1-np.abs(G@np.array([np.cos(a),np.sin(a)])) for a in (0,np.pi/3,2*np.pi/3)],axis=0); hexin=H>=0
 U=np.max(F,axis=0)>0; ex=[((f>0)&hexin&(R>RO)).sum() for f in F]; e=int(np.argmax(ex)); share=hexin&~U; print('share inside the disk',(share&(R<1)).sum(),'biggest excess',e,sorted(ex)[-3:])
-f,a=plt.subplots(figsize=(5.9,1.32)); f.subplots_adjust(0,0,1,1)
+f,a=plt.subplots(figsize=(5.9,1.25)); f.subplots_adjust(0,0,1,1)
 def fill(m,co): a.contourf(gx,gy,m.astype(float),levels=[.5,1.5],colors=[co])
 fill(share,LO); fill(share&(R>=1)&(R<=RO),OR); fill((F[e]>0)&hexin,LB); fill((F[e]>0)&hexin&(R>RO),BL)
 for i,q in enumerate(F):
@@ -21,5 +21,5 @@ a.text(-.058,1.068,'our share',ha='center',va='center',fontsize=8.5)
 lab('shortfall',(-.17,1.0),(-.31,1.115),'right'); lab('excess',(.13,1.05),(.25,1.13),'left')
 a.text(.125,.948,"another point's region",ha='center',va='center',fontsize=8,bbox=dict(fc=LB,ec='none',pad=1))
 pt=lambda r,g:(r*np.sin(np.radians(g)),r*np.cos(np.radians(g)))
-lab('ring',pt(1.0099,20.2),(.43,1.03),'left'); lab('unit circle',pt(1.0,-22.3),(-.45,1.0),'right')
-a.set_xlim(X0-.16,X1+.16); a.set_ylim(Y0,Y1+.005); a.set_aspect('equal'); a.axis('off'); f.savefig('fig4.pdf')
+lab('edge of the core',pt(1.0198,20.6),(.42,1.03),'left'); lab('unit circle',pt(1.0,-22.3),(-.45,1.0),'right')
+a.set_xlim(X0-.2,X1+.2); a.set_ylim(Y0,Y1+.005); a.set_aspect('equal'); a.axis('off'); f.savefig('fig4.pdf')

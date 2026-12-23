@@ -44,7 +44,7 @@ Sharper estimates are indeed what is needed, and they are available because the 
 \end{enumerate}
 
 \section{The averaging inequality as a comparison of areas}\label{s:area}
-\subsection{The idea}
+\subsection{The idea}\label{s:idea}
 Before the formulas, here is the structure of the proof in words. Suppose that thirteen points are given and no shifted and rotated copy of the packing covers them. We look for a contradiction.
 
 \emph{The plane of shifts.} Fix the orientation of the packing. A shift of it is determined by the position $z$ of one disk center. So take a second copy of the plane, in which every point~$z$ represents a shift. Points that differ by a lattice vector represent the same shift, so one cell of the lattice contains every shift once.
@@ -59,12 +59,12 @@ The set is the hardest we know for a packing in a fixed orientation. It is not a
 
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
-\emph{Shortfall and excess.} To measure this we fix a thin ring just outside the unit circle. Its part inside the hexagon has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the ring must be left to the share of our point, on average of area at least $0.094-0.056=0.038$ (Figure~\ref{f4}).
-We charge each piece of this part to another point, one whose region reaches the unit circle in that direction but stops short of the piece. This is the \emph{shortfall} of that other point. If a region extends beyond the ring, that is its \emph{excess}, and it counts against the shortfall. So the
+\emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$ (Figure~\ref{f4}).
+We charge each piece of this part to another point, one whose region reaches the unit circle in that direction but stops short of the piece. This is the \emph{shortfall} of that other point. If a region extends beyond the core, that is its \emph{excess}, and it counts against the shortfall. So the
 twelve shortfalls, minus an excess, must average at least one twelfth of $0.038$. We call this number the \emph{budget}.
 
 \begin{figure}[!ht]\centering\includegraphics[width=\textwidth]{fig/fig4.pdf}
-\caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). It includes a piece of the ring (dark orange), which counts as shortfall. The blue region extends beyond the ring, which is its excess (dark blue). The example is one of
+\caption{One corner of the hexagon, enlarged. The regions that the other points take away from ours are outlined; one of them is blue. What they leave is our share (orange). It includes a piece of the core (dark orange), which counts as shortfall. The blue region extends beyond the core, which is its excess (dark blue). The example is one of
 the eighteen points of Bundo and Nakai \cite[Appendix~C]{BN}, for which every shift of the packing in one orientation misses a point.}\label{f4}\end{figure}
 
 \emph{Averaging over rotations.} The shortfall of a point depends on its position relative to ours, that is, on a distance and a direction. This is where Perrault's idea comes in: no \emph{rotated} copy of the packing works either, so the inequality holds for every orientation, and we may average over all of them. The direction disappears, and
@@ -86,14 +86,14 @@ Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rota
 \begin{proof} Let $F_k$ be the set of $z$ for which $q_k$ is a farthest point: $d(z,q_k)\ge d(z,q_j)$ for all $j$. For $y\in\Hex$ we have $q_k+y\notin F_k$ exactly when $|y|<d(y,x_{jk})$ for some $j$, that is, when $y\in U_k$. So $2\sqrt3-|U_k|$ is the area of
 $F_k$ in one period. The sets $F_k$ cover the plane, so these areas add up to at least $2\sqrt3$.\end{proof}
 
-So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the width of the ring, and let
+In the language of Section~\ref{s:idea}, $U_k$ is what the other points take away from $q_k$, and the rest of the hexagon, which has the area of $F_k$, is its share. So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, which sets the size of the core, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
 \item the \emph{shortfall region}: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
 \item the \emph{excess region}: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
-Let $K(x)$ and $E(x)$ be their areas. In the language used above, $W(x)$ is the region that the point at $x$ takes away; the condition on $u$ says that it reaches the unit circle in the direction of~$y$.
+Let $K(x)$ and $E(x)$ be their areas. Here $W(x)$ is the region that the point at $x$ takes away; the condition on $u$ says that it reaches the unit circle in the direction of~$y$.
 
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
