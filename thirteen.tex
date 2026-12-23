@@ -79,8 +79,8 @@ thirteen points, the twelve shortfalls minus one excess stay below twelve times 
 Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centers of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
 \[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
-the points nearer to $0$ than to every copy of~$x$. In terms of shares: suppose that there are only two points, ours at~$0$ and another one at~$x$. Then the hexagon is divided into two shares, and $W(x)$ is the share of~$x$, although it lies around~$0$. Indeed, a shift near $0$ places a disk center close to our point, so $x$ is the farther of the two, and the shift belongs to~$x$.
-(With more points, the share of $x$ is usually smaller, because a third point can be farther still.) The blue region in Figure~\ref{f4} is an example. The set $W(x)$ is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
+the points nearer to $0$ than to every copy of~$x$. In terms of shares: suppose that there are only two points, ours at~$0$ and another one at~$x$. Then the hexagon is divided into two shares, and the part of $W(x)$ inside the hexagon is the share of~$x$, although it lies around~$0$. Indeed, a shift near $0$ places a disk center close to our point, so $x$ is the farther of the two, and the shift belongs to~$x$.
+(With more points, the share of $x$ is usually smaller, because a third point can be farther still.) The blue region in Figure~\ref{f4} is an example. The set $W(x)$ is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.) A corner of $W(x)$ can stick out of the hexagon. The shifts there are not new: each is the same as a shift inside the hexagon, which also lies in $W(x)$. So we count only the part inside.
 
 Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$ for the position of $q_j$ relative to $q_k$. Then every point of the plane is a bad shift:
 \begin{equation}\label{hole} \text{for every } z \text{ there is } j \text{ with } d(z,q_j)\ge1. \end{equation}
@@ -100,9 +100,9 @@ So on average, $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the othe
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
 \item the \sfall{shortfall region}, the part of the core that $W(x)$ misses in the directions in which it reaches the unit circle: the $y\in\Core\setminus W(x)$ with $|y|\ge1$ whose direction $u=y/|y|$ satisfies $|u|\le|u-c'|$ for all $c'\in x+\La$;
-\item the \exce{excess region}, the part of $W(x)$ beyond the core: the $y\in W(x)\cap\Hex$ outside $\Core$.
+\item the \exce{excess region}, the part of $W(x)$ in the hexagon beyond the core: the $y\in W(x)\cap\Hex$ outside $\Core$.
 \end{itemize}
-Let $K(x)$ and $E(x)$ be their areas. The condition on $u$ says that $W(x)$ reaches the unit circle in the direction of~$y$.
+Let $K(x)$ and $E(x)$ be their areas. The condition on $u$ says that $W(x)$ reaches the unit circle in the direction of~$y$, if $x\notin\La$. (For $x\in\La$ it always holds, and $K(x)=|\Core|-\pi$.)
 
 The restriction on the direction matters. If $x$ were the only other point, our share would be all of $\Hex\setminus W(x)$ (pale and dark orange in Figure~\ref{f3}), and it would usually contain much more of the core. We do not blame $x$ for all of that. In a direction in which $W(x)$ stops before the unit circle, some other point must reach the circle, because together the regions $W(x_{jk})$ contain the open disk. What is missing there is counted for that point.
 
@@ -113,7 +113,7 @@ The second lemma says that the other points must take away a lot: the whole core
 \begin{figure}[t]\centering
 \begin{minipage}{.5\textwidth}\centering\includegraphics[width=.86\textwidth]{fig/fig3.pdf}\end{minipage}\hfill
 \begin{minipage}{.46\textwidth}
-\caption{The hexagon, the unit circle (solid) and the circle bounding the core (dotted). The price is exaggerated for legibility: here $1+2c=1.075^2$, in the proof $1.04$. The region inside the dashed line (blue) is $W(x)$ for one point~$x$: a triangle whose top corner is cut off by a fourth copy of~$x$. The rest (orange) would be our share if $x$ were the only other point. Dark orange: the shortfall region of~$x$. Dark blue: its excess region. An interactive version, also with the price of the proof, is at \url{https://dbenbenn.github.io/thirteen-points/shortfall.html}.}\label{f3}
+\caption{The hexagon, the unit circle (solid) and the circle bounding the core (dotted). The price is exaggerated for legibility: here $1+2c=1.075^2$, in the proof $1.04$. The region inside the dashed line (blue) is $W(x)$ for one point~$x$: a triangle whose top corner is cut off by a fourth copy of~$x$. Its lower left corner sticks out of the hexagon; only the part inside counts. The rest of the hexagon (orange) would be our share if $x$ were the only other point. Dark orange: the shortfall region of~$x$. Dark blue: its excess region. An interactive version, also with the price of the proof, is at \url{https://dbenbenn.github.io/thirteen-points/shortfall.html}.}\label{f3}
 \end{minipage}
 \end{figure}
 

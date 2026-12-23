@@ -19,13 +19,13 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 <h1>Shortfall and excess</h1>
 <p class="mut">Our point is at 0, another point is at x. Inside the dashed line lies W(x), the shifts that x takes away from our point. How well does it fill the core, and how far does it stick out?</p>
 <div class="two">
-<figure><figcaption>The hexagon of shifts around our point<span>Drag anywhere to move x. The small dots are its copies, one lattice vector apart.</span></figcaption><canvas id="p" tabindex="0" aria-label="Hexagon with the region W of x. Arrow keys move x."></canvas></figure>
+<figure><figcaption>The hexagon of shifts around our point<span>Drag anywhere to move x. The small dots are its copies, one lattice vector apart. Where W(x) sticks out of the hexagon, it only repeats shifts from inside.</span></figcaption><canvas id="p" tabindex="0" aria-label="Hexagon with the region W of x. Arrow keys move x."></canvas></figure>
 <div>
 <figure><figcaption>Around the unit circle, unrolled<span>Left to right: once around our point, starting at the right. Heights are magnified. Drag sideways to turn x.</span></figcaption><canvas id="u" class="strip" role="img" aria-label="The ring outside the unit circle, unrolled"></canvas></figure>
 <figure><figcaption>Shortfall when x turns around our point<span>Drag sideways to turn x. It repeats every 60&deg;. Line: mean. Dashed: budget for 13 points.</span></figcaption><canvas id="k" class="plot" role="img" aria-label="Shortfall against the direction of x"></canvas></figure>
 <figure><figcaption>Excess when x turns around our point</figcaption><canvas id="e" class="plot" role="img" aria-label="Excess against the direction of x"></canvas></figure>
 </div></div>
-<div class="key"><span><i style="background:var(--or)"></i>shortfall: our share inside the core, only in directions where W(x) reaches the unit circle</span><span><i style="background:var(--bl)"></i>excess: W(x) beyond the core</span><span><i class="po"></i>our share, if x is the only other point</span><span><i class="pb"></i>W(x), the share of x</span></div>
+<div class="key"><span><i style="background:var(--or)"></i>shortfall: our share inside the core, only in directions where W(x) reaches the unit circle</span><span><i style="background:var(--bl)"></i>excess: W(x) beyond the core</span><span><i class="po"></i>our share, if x is the only other point</span><span><i class="pb"></i>W(x) inside the hexagon, the share of x</span></div>
 <div class="sl"><label for="r">Distance of x</label><input id="r" type="range" min="0.01" max="2.05" step="0.001"><output id="rv"></output>
 <label for="t">Direction of x</label><input id="t" type="range" min="0" max="360" step="0.5"><output id="tv"></output>
 <label for="c">Price c (size of the core)</label><input id="c" type="range" min="0.005" max="0.08" step="0.0005"><output id="cv"></output></div>
