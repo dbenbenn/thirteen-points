@@ -13,8 +13,8 @@ a.set_xlim(0,12); a.set_ylim(0,70); a.set_xlabel(r'distance $r$ between two poin
 # Figure 2: price 1/50 in units of beta13
 b=beta(.02,13)*1e4; f,(a,c)=plt.subplots(1,2,figsize=(5.9,2.6),gridspec_kw={'width_ratios':[1.35,1]})
 for ax in (a,c): ax.axhspan(0,1,color='#f1f1f1',lw=0); ax.plot(rs,M[:,1,0]/b,color=OR,lw=1.6)
-a.plot(rs,M[:,1,1]/b,color=BL,lw=1.6); a.set_xlim(0,6); a.set_ylim(0,8); a.set_xlabel(r'$r$'); a.text(2.3,5.2,r'$\overline{E}(r)$'); a.text(4.9,.08+1.05,r'$\overline{K}(r)$'); a.set_ylabel(r'multiples of $\beta$'); a.set_title('all distances',fontsize=9)
-c.set_xlim(1.95,2.06); c.set_ylim(0,1.6); c.set_xticks([1.96,2,2.04]); c.set_xlabel(r'$r$'); c.set_title(r'$\overline{K}$ near $r=2$',fontsize=9)
+a.plot(rs,M[:,1,1]/b,color=BL,lw=1.6); a.set_xlim(0,6); a.set_ylim(0,8); a.set_xlabel(r'distance $r$ between two points'); a.text(2.3,5.2,r'$\overline{E}(r)$'); a.text(4.9,.08+1.05,r'$\overline{K}(r)$'); a.set_ylabel(r'multiples of $\beta$'); a.set_title('all distances',fontsize=9)
+c.set_xlim(1.95,2.06); c.set_ylim(0,1.6); c.set_xticks([1.96,2,2.04]); c.set_xlabel(r'distance $r$'); c.set_title(r'$\overline{K}$ near $r=2$',fontsize=9)
 for w in (507/256,1035/512): c.axvline(w,color=GR,lw=.7,ls=(0,(4,3)))
 c.text(1.9525,1.04,r'$\beta$'); f.tight_layout(pad=.3,w_pad=1.2); f.savefig('fig2.pdf'); plt.close()
 # Figure 3: the regions (cap exaggerated)
