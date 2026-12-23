@@ -15,10 +15,10 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--mut)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 </style></head><body><main>
 <h1>The plane of shifts</h1>
-<p class="mut">Can a honeycomb of disjoint unit disks be shifted so that it covers all the points? Every position on the right stands for one shift of the packing on the left. It belongs to the point that is farthest from its nearest disk centre.</p>
+<p class="mut">Can a honeycomb of disjoint unit disks be shifted so that it covers all the points? Every position on the right stands for one shift of the packing on the left. It belongs to the point that is farthest from its nearest disk center.</p>
 <div class="planes">
 <figure><figcaption>The points and the packing<span>Drag the background to shift the packing. Click a point to select it, or drag it. Double-click to add a point.</span></figcaption><canvas id="a" tabindex="0" aria-label="Points and disk packing. Arrow keys shift the packing, Delete removes the selected point."></canvas></figure>
-<figure><figcaption>The plane of shifts<span>Drag the cross: it is where the disk centre is on the left. The hexagon is one cell, centred on the selected point; everything outside repeats it.</span></figcaption><canvas id="b" tabindex="0" aria-label="Plane of shifts divided into regions. Arrow keys move the cross."></canvas></figure>
+<figure><figcaption>The plane of shifts<span>Drag the cross: it is where the disk center is on the left. The hexagon is one cell, centered on the selected point; everything outside repeats it.</span></figcaption><canvas id="b" tabindex="0" aria-label="Plane of shifts divided into regions. Arrow keys move the cross."></canvas></figure>
 </div>
 <div class="key"><span><i style="background:var(--or)"></i>selected point and its region</span><span><i style="background:var(--bl)"></i>point under the pointer and its region</span><span><i style="background:var(--gr)"></i>shifts that cover all points</span></div>
 <div class="bar" role="group" aria-label="Point sets"><button data-set="hard">Hardest 13 points</button><button data-set="bn">18 points: no luck without rotating</button><button data-set="rnd">Random points</button><button id="best">Go to the best shift</button></div>
@@ -26,14 +26,14 @@ button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:fl
 <div class="bar"><label>Rotate the packing <input id="rot" type="range" min="0" max="60" step="0.5" value="0"><output id="deg">0.0°</output></label><label><input id="unit" type="checkbox" checked> unit circle around the selected point</label></div>
 <dl id="say">
 <div><dt>This shift</dt><dd><output id="v-miss" class="v wide" aria-live="polite"></output></dd></div>
-<div><dt>Farthest point from its nearest disk centre</dt><dd><output id="v-far" class="v" aria-live="off"></output></dd></div>
+<div><dt>Farthest point from its nearest disk center</dt><dd><output id="v-far" class="v" aria-live="off"></output></dd></div>
 <div><dt>The same at the best shift</dt><dd><output id="v-best" class="v" aria-live="off"></output></dd></div>
 <div><dt>Shifts that cover every point</dt><dd><output id="v-good" class="v" aria-live="off"></output></dd></div>
 <div><dt>Share of the selected point</dt><dd><output id="v-share" class="v" aria-live="off"></output></dd></div>
 <div><dt>Average share</dt><dd><output id="v-avg" class="v" aria-live="off"></output></dd></div>
 </dl>
 <p class="mut">A shift covers every point when the farthest distance is below 1. The best shift and the percentage are measured on a grid of pixels, so a very thin green area can be missed.</p>
-<p class="mut">Both planes have the same scale and position. The centre of the hexagon is the shift that puts a disk centre exactly on the selected point, so the distance of the cross from the centre is the distance of that point from its nearest disk centre. Outside the unit circle, the shift misses the point.</p>
+<p class="mut">Both planes have the same scale and position. The center of the hexagon is the shift that puts a disk center exactly on the selected point, so the distance of the cross from the center is the distance of that point from its nearest disk center. Outside the unit circle, the shift misses the point.</p>
 <p class="mut">This picture belongs to <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">Every thirteen points in the plane can be covered by disjoint unit disks</a>, which shows that for 13 points a covering by disjoint disks always exists, if the packing may also be rotated and far-apart groups of points are treated separately. <a href="https://github.com/dbenbenn/thirteen-points">Source</a>.</p>
 </main><script>
 'use strict';
