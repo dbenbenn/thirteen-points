@@ -11,19 +11,20 @@ figure{margin:0;min-width:0}figcaption{font-weight:600}figcaption span{display:b
 canvas{display:block;width:100%;aspect-ratio:1;margin-top:6px;border-radius:6px;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
 #say{min-height:3em;font-variant-numeric:tabular-nums}#say b{font-weight:650}
 .bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}a{color:var(--bl)}button{font:inherit;color:inherit;background:var(--btn);border:0;border-radius:6px;padding:7px 12px;cursor:pointer}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--bl);outline-offset:2px}
-button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:flex;align-items:center;gap:8px}input[type=range]{width:170px;flex:none}#deg{display:inline-block;width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}label{display:flex;align-items:center;gap:8px}input[type=range]{width:170px;flex:none}#n{display:inline-block;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;font-weight:650}#less,#more{min-width:40px}button:disabled{opacity:.4;cursor:default}#deg{display:inline-block;width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
 .key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9rem;color:var(--mut)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 </style></head><body><main>
 <h1>The plane of shifts</h1>
 <p class="mut">Can a honeycomb of disjoint unit disks be shifted so that it covers all the points? Every position on the right stands for one shift of the packing on the left. It belongs to the point that is farthest from its nearest disk centre.</p>
 <div class="planes">
-<figure><figcaption>The points and the packing<span>Drag the background to shift the packing. Click a point to select it, or drag it.</span></figcaption><canvas id="a" tabindex="0" aria-label="Points and disk packing. Arrow keys shift the packing."></canvas></figure>
+<figure><figcaption>The points and the packing<span>Drag the background to shift the packing. Click a point to select it, or drag it. Double-click to add a point.</span></figcaption><canvas id="a" tabindex="0" aria-label="Points and disk packing. Arrow keys shift the packing, Delete removes the selected point."></canvas></figure>
 <figure><figcaption>The plane of shifts<span>Drag the cross. The hexagon is one cell; everything outside repeats it.</span></figcaption><canvas id="b" tabindex="0" aria-label="Plane of shifts divided into regions. Arrow keys move the cross."></canvas></figure>
 </div>
 <div class="key"><span><i style="background:var(--or)"></i>selected point and its region</span><span><i style="background:var(--bl)"></i>point under the pointer and its region</span><span><i style="background:var(--gr)"></i>shifts that cover all points</span></div>
-<p id="say" aria-live="polite"></p>
-<div class="bar" role="group" aria-label="Point sets"><button data-set="hard">Hardest 13 points</button><button data-set="bn">18 points: no luck without rotating</button><button data-set="rnd">13 random points</button><button id="best">Go to the best shift</button></div>
+<div class="bar" role="group" aria-label="Point sets"><button data-set="hard">Hardest 13 points</button><button data-set="bn">18 points: no luck without rotating</button><button data-set="rnd">Random points</button><button id="best">Go to the best shift</button></div>
+<div class="bar" role="group" aria-label="Number of points"><span>Number of points</span><button id="less" aria-label="Remove the selected point" title="Remove the selected point">&minus;</button><output id="n" aria-live="polite">13</output><button id="more" aria-label="Add a point" title="Add a point at a random free place">+</button></div>
 <div class="bar"><label>Rotate the packing <input id="rot" type="range" min="0" max="60" step="0.5" value="0"><output id="deg">0.0°</output></label><label><input id="unit" type="checkbox" checked> unit circle around the selected point</label></div>
+<p id="say" aria-live="polite"></p>
 <p class="mut">The centre of the hexagon is the shift that puts a disk centre exactly on the selected point, so the distance of the cross from the centre is the distance of that point from its nearest disk centre. Outside the unit circle, the shift misses the point.</p>
 <p class="mut">This picture belongs to <a href="https://github.com/dbenbenn/thirteen-points/blob/main/thirteen.pdf">Every thirteen points in the plane can be covered by disjoint unit disks</a>, which shows that for 13 points a covering by disjoint disks always exists, if the packing may also be rotated and far-apart groups of points are treated separately. <a href="https://github.com/dbenbenn/thirteen-points">Source</a>.</p>
 </main><script>
@@ -65,7 +66,7 @@ function paintA(){const W=size(A),g=A.getContext('2d'),u=W/(2*R),q=W/440,X=p=>W/
  P.forEach((p,k)=>{const big=k==sel||k==hov;g.beginPath();g.arc(X(p),Y(p),(big?7:4.5)*q,0,7);g.fillStyle=k==sel?col('--or'):k==hov?col('--bl'):col('--ink');g.fill();g.lineWidth=1.5*q;g.strokeStyle=col('--bg');g.stroke();if(D[k]>=1){g.beginPath();g.arc(X(p),Y(p),11*q,0,7);g.strokeStyle=col('--ink');g.lineWidth=1.6*q;g.stroke()}});
  const miss=D.filter(d=>d>=1).length,f=x=>x.toFixed(3);
  $('say').innerHTML=(miss?`This shift <b>misses ${miss} point${miss>1?'s':''}</b> (ringed). `:'This shift <b>covers every point</b>. ')+`The farthest point is ${f(D[far])} from its nearest disk centre${far==sel?', and it is the selected one':''}. `+
- `The selected point has a share of ${f(info.share[sel]*2*S3)}; the average is ${f(2*S3/P.length)}. `+(info.good>0?`${(100*info.good).toFixed(info.good<.01?2:1)}% of all shifts cover every point.`:`<b>No shift covers every point</b> at this rotation, as far as this grid can tell.`)}
+ `The selected point has a share of ${f(info.share[sel]*2*S3)}; the average for ${P.length} point${P.length>1?'s':''} is ${f(2*S3/P.length)}. `+(info.good>0?`${(100*info.good).toFixed(info.good<.01?2:1)}% of all shifts cover every point.`:`<b>No shift covers every point</b> at this rotation, as far as this grid can tell.`)}
 let q=0;function draw(){if(q)return;q=requestAnimationFrame(()=>{q=0;paintB();paintA()})}
 let live=0;function change(l){live=l?1:0;map=null;draw();clearTimeout(fine);if(l)fine=setTimeout(()=>{live=0;map=null;draw()},160)}
 const at=(c,e)=>{const b=c.getBoundingClientRect(),u=b.width/(2*R);return[(e.clientX-b.left)/u-R,R-(e.clientY-b.top)/u,u]};
@@ -74,14 +75,18 @@ let drag=null;
 A.onpointerdown=e=>{const p=at(A,e),k=near(p);A.setPointerCapture(e.pointerId);drag={p,k,z:[...z],o:k>=0?[...P[k]]:0};if(k>=0&&k!=sel){sel=k;change()}};
 A.onpointermove=e=>{const p=at(A,e);if(!drag){const k=near(p);if(k!=hov){hov=k;draw()}return}const d=[p[0]-drag.p[0],p[1]-drag.p[1]];
  if(drag.k>=0){if(!drag.m&&Math.hypot(...d)*p[2]<4)return;drag.m=1;const c=v=>Math.max(-R+.05,Math.min(R-.05,v));P[drag.k]=[c(drag.o[0]+d[0]),c(drag.o[1]+d[1])];mark('');change(1)}else{z=[drag.z[0]+d[0],drag.z[1]+d[1]];draw()}};
-A.onpointerup=A.onpointercancel=()=>drag=null;A.onpointerleave=()=>{if(!drag&&hov>=0){hov=-1;draw()}};
+let tap=null;A.onpointercancel=()=>drag=null;A.onpointerup=e=>{const g=drag;drag=null;if(!g||g.k>=0)return tap=null;const p=at(A,e);if(Math.hypot(p[0]-g.p[0],p[1]-g.p[1])*p[2]>5)return tap=null;const t=performance.now();if(tap&&t-tap.t<400&&Math.hypot(p[0]-tap.p[0],p[1]-tap.p[1])*p[2]<20){tap=null;add([p[0],p[1]])}else tap={t,p}};A.onpointerleave=()=>{if(!drag&&hov>=0){hov=-1;draw()}};
 let db=0;const setz=e=>{const p=at(B,e),m=mid();z=[m[0]+p[0],m[1]+p[1]];draw()};
 B.onpointerdown=e=>{B.setPointerCapture(e.pointerId);db=1;setz(e)};B.onpointerup=B.onpointercancel=()=>db=0;
 B.onpointermove=e=>{if(db)return setz(e);if(!map)return;const p=at(B,e),N=map.N,i=Math.floor((p[0]+R)/(2*R)*N),j=Math.floor((R-p[1])/(2*R)*N),k=i>=0&&j>=0&&i<N&&j<N?map.ix[j*N+i]:-1,h=k==sel?-1:k;if(h!=hov){hov=h;draw()}};
 B.onpointerleave=()=>{if(hov>=0){hov=-1;draw()}};
-for(const c of[A,B])c.onkeydown=e=>{const s=e.shiftKey?.1:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){z=[z[0]+d[0],z[1]+d[1]];e.preventDefault();draw()}};
+for(const c of[A,B])c.onkeydown=e=>{if(c==A&&(e.key=='Delete'||e.key=='Backspace')){e.preventDefault();return del()}const s=e.shiftKey?.1:.02,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,s],ArrowDown:[0,-s]}[e.key];if(d){z=[z[0]+d[0],z[1]+d[1]];e.preventDefault();draw()}};
 function mark(n){document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set==n))}
-function load(n){if(n=='rnd')P=Array.from({length:13},()=>[(Math.random()*2-1)*1.4,(Math.random()*2-1)*1.4]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0.0°';mark(n);change()}
+const MAX=40;function count(){$('n').value=P.length;$('less').disabled=P.length<2;$('more').disabled=P.length>=MAX}
+function add(p){if(P.length>=MAX)return;if(!p){let b=-1;for(let i=0;i<25;i++){const c=[(Math.random()*2-1)*1.35,(Math.random()*2-1)*1.35],d=Math.min(...P.map(q=>Math.hypot(q[0]-c[0],q[1]-c[1])));if(d>b){b=d;p=c}}}P.push(p);sel=P.length-1;hov=-1;mark('');count();change()}
+function del(){if(P.length<2)return;P.splice(sel,1);sel=Math.min(sel,P.length-1);hov=-1;mark('');count();change()}
+$('more').onclick=()=>add();$('less').onclick=del;
+function load(n){if(n=='rnd')P=Array.from({length:P?P.length:13},()=>[(Math.random()*2-1)*1.4,(Math.random()*2-1)*1.4]);else P=(n=='bn'?BN:HARD).map(p=>[...p]);sel=n=='hard'?6:0;hov=-1;al=0;$('rot').value=0;$('deg').value='0.0°';mark(n);count();change()}
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>load(b.dataset.set));
 $('best').onclick=()=>{live=0;compute();const t=info.bz,r=red(t[0]-z[0],t[1]-z[1]),a=[...z],s=performance.now(),slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
  (function step(n){const k=slow?Math.min(1,(n-s)/500):1,w=k*k*(3-2*k);z=[a[0]+w*r[0],a[1]+w*r[1]];draw();if(k<1)requestAnimationFrame(step)})(s)};
