@@ -3,3 +3,5 @@ __pycache__/
 *.aux
 *.log
 *.out
+arxiv.tar.gz
+thirteen.txt

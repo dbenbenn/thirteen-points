@@ -8,16 +8,17 @@
 \DeclareMathOperator{\Hex}{Hex}\DeclareMathOperator{\Core}{Core}
 \newcommand{\ee}[1]{\cdot 10^{-#1}}
 \title{Every thirteen points in the plane\\ can be covered by disjoint unit disks}
-\author{\emph{Draft, 23 December 2026 --- authors to be decided}}
-\date{}
+\author{David Benbennick\\[2pt] \normalsize using Claude, an AI model by Anthropic\thanks{Claude found the proof, wrote the programs and the formal proof, and wrote this text, prompted and
+directed by the author. See ``How this work was done'' at the end.}}
+\date{\textbf{Draft}, version 1, 23 December 2026}
 \begin{document}\maketitle
 \begin{abstract}\noindent
 Let $\sigma$ be the largest $n$ such that every $n$ points in the plane can be covered by pairwise disjoint open unit disks. We prove
 $\sigma\ge13$; the best previous bound was $\sigma\ge12$, due to Bundo and Nakai and, for closed disks, to Perrault. The proof is Perrault's averaging over rotations of the densest
-lattice packing. Perrault remarks that this method does not extend directly to thirteen points. We locate the obstacle: it lies mainly in the hand estimates of a certain mean area, which are too
-large by a factor of about three at long range, and much less in the method. We restate the method as a short comparison of areas, replace the estimates by certified values of the means, and let pairs
+lattice packing. Perrault remarks that this method does not extend directly to thirteen points. We locate the obstacle: it lies mainly in the estimates of a certain mean area, which are too
+large by a factor of about three at long range. We restate the method as a short comparison of areas, replace the estimates by certified values of the means, and let pairs
 of points at distance near~$2$, where the means really are too large, pay for themselves through a term that Perrault uses only for very close points. The complete proof, including the
-numerical part, is checked by the kernel of the Lean proof assistant. For fourteen points the same scheme fails, by a clear margin.
+numerical part, is checked by the kernel of the Lean proof assistant. For fourteen points our counting argument fails, by a clear margin, but the averaging inequality behind it may not be exhausted.
 \end{abstract}
 
 \section{Introduction}
@@ -27,7 +28,7 @@ How far can this be pushed? Let $\sigma$ be the largest $n$ for which every $n$-
 
 Eleven points follow from work of Aloupis, Hearn, Iwasawa and Uehara~\cite{AHIU}, whose argument for twelve contains a numerical error. Twelve points were settled in December 2026 by two
 papers that appeared within two days of each other and use different methods. Bundo and Nakai~\cite{BN} keep the packing in a fixed orientation and find, by linear programming, weights on the torus of shifts; they also show
-$\sigma\le42$. Perrault~\cite{P} averages over all \emph{rotations} of the packing, for closed disks with disjoint interiors, with estimates that can be done by hand. Both papers explain why they stop at twelve.
+$\sigma\le42$. Perrault~\cite{P} averages over all \emph{rotations} of the packing, for closed disks with disjoint interiors, with analytic estimates and a modest amount of certified numerics; that proof is formalized in Lean as well. Both papers explain why they stop at twelve.
 Bundo and Nakai show that their estimate cannot reach thirteen, whatever the weights. Perrault writes that ``much sharper estimates, or a different price, would be needed''.
 
 \begin{theorem}\label{main}
@@ -38,7 +39,7 @@ Sharper estimates are indeed what is needed, and they are available because the 
 \begin{enumerate}\itemsep2pt
 \item \emph{A shorter form of the averaging inequality} (Section~\ref{s:area}). The loss identity and polar integrals of~\cite{P} become a comparison of areas inside one hexagon. It holds for every rotation, without exceptional angles, and gives open disks directly.
 \item \emph{True means instead of bounds} (Section~\ref{s:true}). The mean shortfall is computed rather than estimated.
-\item \emph{A different balance near distance $2$} (Section~\ref{s:crit}). There the mean shortfall exceeds the budget for thirteen points, and Tur\'an's theorem alone no longer compensates. We use the \emph{excess} of such a pair as well.
+\item \emph{A different balance near distance $2$} (Section~\ref{s:crit}). There the mean shortfall exceeds the budget for thirteen points, and counting pairs with Tur\'an's theorem no longer compensates by itself. We use the \emph{excess} of such a pair as well.
 \item \emph{Clusters} (Section~\ref{s:crit}). Points far apart can be treated separately, so only distances up to $48$ matter, and no asymptotic analysis is needed.
 \end{enumerate}
 
@@ -46,16 +47,16 @@ Sharper estimates are indeed what is needed, and they are available because the 
 Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centres of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
 \[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
-the points nearer to $0$ than to every copy of~$x$. It is an intersection of half-planes, hence convex.
+the points nearer to $0$ than to every copy of~$x$. It is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
 
-Suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$. Then every point of the plane is a bad shift:
+Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$. Then every point of the plane is a bad shift:
 \begin{equation}\label{hole} \text{for every } z \text{ there is } j \text{ with } d(z,q_j)\ge1. \end{equation}
 
 \begin{lemma}\label{total} Let $U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk})$. Then $\sum_k|U_k|\le(n-1)\,2\sqrt3$.\end{lemma}
 \begin{proof} Let $F_k$ be the set of $z$ for which $q_k$ is a farthest point: $d(z,q_k)\ge d(z,q_j)$ for all $j$. For $y\in\Hex$ we have $q_k+y\notin F_k$ exactly when $|y|<d(y,x_{jk})$ for some $j$, that is, when $y\in U_k$. So $2\sqrt3-|U_k|$ is the area of
 $F_k$ in one period. The sets $F_k$ cover the plane, so these areas add up to at least $2\sqrt3$.\end{proof}
 
-So on average $U_k$ falls short of the full hexagon by $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and reaches beyond the unit circle in every direction. To measure this, fix a number $c>0$, called the \emph{price}, and let
+So on average $U_k$ falls short of the full hexagon by at least $2\sqrt3/n$. On the other hand, \eqref{hole} forces $U_k$ to be large: it contains the open unit disk, and in every direction some $W(x_{jk})$ reaches at least to the unit circle. To measure this, fix a number $c>0$, called the \emph{price}, and let
 \[ \Core=\{y\in\Hex:\ |y|^2\le1+2c\}. \]
 For a point $x$ define two regions (Figure~\ref{f3}):
 \begin{itemize}\itemsep1pt
@@ -72,8 +73,8 @@ Let $K(x)$ and $E(x)$ be their areas. In words, $x$ protects the unit circle in 
 \end{figure}
 
 \begin{lemma}\label{first} For every $k$ and every $i\ne k$,\quad $|U_k|\ \ge\ |\Core|-\sum_{j\ne k}K(x_{jk})+E(x_{ik})$.\end{lemma}
-\begin{proof} The excess region of $x_{ik}$ lies in $U_k$ and outside $\Core$. It remains to show that a point $y\in\Core\setminus U_k$ lies in the shortfall region of some $x_{jk}$. For $0\le s<1$ and a unit vector $u$, the point $su$ has distance $s<1$ from~$0$, so by \eqref{hole}, applied to $q_k+su$, some $j\ne k$ has $d(su,x_{jk})\ge1>s$, that is,
-$su\in W(x_{jk})$. Hence $|y|\ge1$. Take $u=y/|y|$ and let $s\to1$: one $j$ occurs for $s$ arbitrarily close to $1$, so $d(u,x_{jk})\ge1=|u|$. Since $y\notin W(x_{jk})$, the point $y$ is in the shortfall region of $x_{jk}$.\end{proof}
+\begin{proof} The excess region of $x_{ik}$ lies in $U_k$ and outside $\Core$. It remains to show that a point $y\in\Core\setminus U_k$ lies in the shortfall region of some $x_{jk}$. For $0\le s<1$ and a unit vector $u$, the point $su$ has distance $s<1$ from~$0$, so by \eqref{hole}, applied to $q_k+su$, some $j$, necessarily different from $k$, has $d(su,x_{jk})\ge1>s$, that is,
+$su\in W(x_{jk})$. Hence $|y|\ge1$, since otherwise $y=su$ would lie in $U_k$. Take $u=y/|y|$ and let $s\to1$: one $j$ occurs for $s$ arbitrarily close to $1$, so $d(u,x_{jk})\ge1=|u|$. Since $y\notin W(x_{jk})$, the point $y$ is in the shortfall region of $x_{jk}$.\end{proof}
 
 Let $\Kb(r)$ and $\Eb(r)$ be the means of $K$ and $E$ over the circle of radius $r$ about $0$. When $\alpha$ runs over all angles, $x_{jk}$ runs over the circle of radius $r_{jk}=|p_j-p_k|$. Adding Lemma~\ref{first} over $k$, using Lemma~\ref{total} and averaging over $\alpha$ gives the inequality on which everything rests.
 
@@ -88,7 +89,7 @@ The budget drops quickly with~$n$: for Perrault's price $c=0.0162$,
 \begin{figure}[t]\centering\includegraphics[width=.92\textwidth]{fig/fig1.pdf}
 \caption{Perrault's price $c=0.0162$. Orange: the certified upper bounds for the mean shortfall from Tables~1, 2 and~4 of~\cite{P}, for $r\ge0.25$. Blue: its true value (numerical). Dashed: the budgets for twelve and thirteen points.}\label{f1}\end{figure}
 
-Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay just below the budget $\beta_{12}$, except near $r=2$, where a short excursion is repaired by Tur\'an's theorem. They are nowhere below $\beta_{13}$. But the true curve is, except in two places: for very small~$r$, and in a spike at $r=2$.
+Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. For $r\ge0.25$ the bounds stay below the budget $\beta_{12}$, by $18\%$ or more, except near $r=2$, where a short excursion is repaired by Tur\'an's theorem. (Below $0.25$ they exceed it, and the excess pays.) They are nowhere below $\beta_{13}$. But the true curve is, except in two places: for small~$r$, up to about~$0.17$, and in a spike at $r=2$.
 
 It is instructive to see where the bound loses. As $r\to\infty$ it tends to $30.2\ee4$, while the mean of $K$ over the torus, around which $\Kb(r)$ oscillates, is about $8.9\ee4$. The factor $3.4$ has two sources of similar size.
 \begin{itemize}\itemsep2pt
@@ -105,8 +106,8 @@ From now on $c=\frac1{50}$, so $\Core$ is the part of the hexagon in the disk of
 \begin{figure}[t]\centering\includegraphics[width=.98\textwidth]{fig/fig2.pdf}
 \caption{Price $c=1/50$: mean shortfall (blue) and mean excess (orange) in units of the budget $\beta$ for thirteen points (numerical). The grey band is the region below the budget. Dashed on the right: the window of Theorem~\ref{facts}.}\label{f2}\end{figure}
 
-For twelve points Perrault repairs the spike by counting. No four points have all six distances near~$2$, so by Tur\'an's theorem at most $48$ of the $66$ pairs can be in the spike, and the other pairs compensate. For thirteen points this is no longer enough: Tur\'an's theorem allows $56$ of the $78$ pairs, and
-$56\cdot1.39=77.8$ already uses up practically the whole budget of~$78$, with nothing left for the other $22$ pairs. But Figure~\ref{f2} also shows the remedy: at $r=2$ the mean \emph{excess} is almost $5\beta$. In~\cite{P} the excess is used for pairs at distance below $0.25$ only. We use it at $r=2$ too.
+For twelve points Perrault repairs the spike by counting. No four points have all six distances near~$2$, so by Tur\'an's theorem at most $48$ of the $66$ pairs can be in the spike, and the other pairs compensate. For thirteen points this count is no longer enough: Tur\'an's theorem allows $56$ of the $78$ pairs, and
+$56\cdot1.39=77.8$ already uses up practically the whole budget of~$78$, with nothing left for the other $22$ pairs in this count. But Figure~\ref{f2} also shows the remedy: at $r=2$ the mean \emph{excess} is almost $5\beta$. In~\cite{P} the excess is used for pairs at distance below $0.25$ only. We use it at $r=2$ too.
 
 \begin{theorem}[certified by computation]\label{facts} Let $c=\frac1{50}$, $a=1.6651\ee3$ and $e=1.4890\ee2$. Then $\beta>0$, $26a<3e$, and
 \begin{enumerate}\itemsep1pt
@@ -142,14 +143,14 @@ Theorem~\ref{facts} concerns two explicit functions of one variable, but the bou
 
 \emph{Rational coordinates.} Write a point as $(p,q\sqrt3)$. Then $|x|^2=p^2+3q^2$ is rational for rational $p,q$, the lattice consists of integer points, and dividing all areas by $\sqrt3$ makes the area of a polygon with rational vertices rational. The number $\pi$ enters only once, as the length of the interval over which we average.
 
-\emph{Triangles instead of integrals.} By symmetry it suffices to look at a sector of $30^\circ$, for twelve images of~$x$. Cut the sector into narrow cells by rays from~$0$. The core in a cell lies below a straight line. Since $W(x)$ is convex and contains~$0$, it contains the triangle spanned by the points where it meets the two bounding rays. So the shortfall in the cell is at most the difference of the areas of two triangles, and the excess is bounded below in the same way. Cells in which the shortfall region starts or ends are bisected further.
+\emph{Triangles instead of integrals.} By symmetry it suffices to look at a sector of $30^\circ$, for twelve images of~$x$. Cut the sector into narrow cells by rays from~$0$. The core in a cell lies below a straight line. For $x\notin\La$ the set $W(x)$ is convex and contains~$0$, so it contains the triangle spanned by the points where it meets the two bounding rays. So the shortfall in the cell is at most the difference of the areas of two triangles, and the excess is bounded below in the same way. Cells in which the shortfall region starts or ends are bisected further.
 
 \emph{Whole disks of $x$.} The distance along a ray to the bisector between $0$ and $c'$ is $|c'|^2/(2u\cdot c')$. Its minimum when $c'$ runs over a small disk has a simple closed form, so each evaluation gives a bound valid on a whole disk of positions~$x$.
 
-\emph{Averaging.} For most distances we tabulate upper bounds of $K$ on $512\times448$ rectangles, a fundamental domain up to symmetry, and bound $\Kb(r)$ by a sum over the rectangles that meet the circle, for a whole interval of~$r$ at once. For large $r$ a coarser table suffices. In the window and for small $r$, where the bounds must be sharper, we work directly in narrow polar cells.
+\emph{Averaging.} For most distances we tabulate upper bounds of $K$ on $512\times448$ small rectangles, which divide the rectangle $0\le p\le1$, $0\le q\le\frac12$ (enough by symmetry), and bound $\Kb(r)$ by a sum over the rectangles that meet the circle, for a whole interval of~$r$ at once. For large $r$ a coarser table suffices. Closest to $r=2$ and for small $r$, where the bounds must be sharper, we work directly in narrow polar cells.
 
 \medskip
-The computation is formalized in Lean~4 with Mathlib. The soundness of the integer program is a theorem, and the program itself is run by Lean's kernel, in 254 separate theorems (Table~\ref{t}). No compiled code or floating-point arithmetic is trusted. The geometric part, Sections~\ref{s:area} and~\ref{s:crit}, is formalized as well and involves no large computation.
+The computation is formalized in Lean~4 with Mathlib. The soundness of the integer program is a theorem, and the program itself is run by Lean's kernel, in 254 separate theorems (Table~\ref{t}), apart from one short sum for the budget~$\beta$. No compiled code or floating-point arithmetic is trusted. The geometric part, Sections~\ref{s:area} and~\ref{s:crit}, is formalized as well and involves no large computation.
 
 \begin{table}[ht]\centering
 \begin{tabular}{lrr}\toprule kernel computations & theorems & CPU seconds\\\midrule
@@ -157,27 +158,37 @@ table of the shortfall & 112 & 9\,056\\ sums over circles, and coarser tables & 
 \caption{The computational part of the formal proof.}\label{t}\end{table}
 
 \begin{sloppypar}The statement and its proof are public on \texttt{prove2.me}: the theorem is \href{https://prove2.me/theorems/b00136e0-4ab2-5053-b318-ef158b4efdca}{\texttt{DisjointUnitDisks.\allowbreak thirteen\_points}}, Theorem~\ref{facts} is \href{https://prove2.me/theorems/64411231-e360-5024-937a-2c68b4d688c8}{\texttt{SigmaThirteen.facts}}, and the deduction of the first from the second is
-\href{https://prove2.me/theorems/eea1aa8e-7642-554b-80d0-64a331edd6f1}{\texttt{SigmaThirteen.\allowbreak thirteen\_points\_\allowbreak of\_facts}}. (The formal version states $a$ and $e$ for areas divided by~$\sqrt3$.)\end{sloppypar}
+\href{https://prove2.me/theorems/eea1aa8e-7642-554b-80d0-64a331edd6f1}{\texttt{SigmaThirteen.\allowbreak thirteen\_points\_\allowbreak of\_facts}}. The formal version is stated for sets of exactly thirteen points, to which smaller sets reduce by adding points. It measures areas divided by $\sqrt3$ and asserts that suitable $a$ and $e$ exist; the values, $9613333/10^{10}$ and $5373043/625000000$ in that unit, are in the lemmas \texttt{window\_means} and \texttt{small\_means}.\end{sloppypar}
 
 \section{Fourteen points, and beyond}
-For fourteen points the scheme fails, and not narrowly. The requirement at the spike becomes $\frac{28}3a<e$, where now $a=\Kb(2)-\beta_{14}$. Table~\ref{t14} gives true values, computed numerically. The budget is positive only for prices above about $0.0154$, and for all of these the spike needs at least about $1.6$ times the excess that is available. For the smaller ones, the budget is also below the mean shortfall at other distances.
+For fourteen points the criterion of Section~\ref{s:crit} fails, and not narrowly. The requirement at the spike becomes $\frac{28}3a<e$, where now $a=\Kb(2)-\beta_{14}$. Table~\ref{t14} gives true values, computed numerically. The budget is positive only for prices above about $0.0154$, and for all of these the spike needs at least about $1.6$ times the excess that is available. For the smaller ones, the budget is also below the mean shortfall at other distances.
 
 \begin{table}[ht]\centering
 \begin{tabular}{ccccc}\toprule price $c$ & $\beta_{14}$ & $\Kb(2)$ & $\Eb(2)$ & $\frac{28}3a\,/\,\Eb(2)$\\\midrule
 0.016 & 2.1 & 32.5 & 174.5 & 1.63\\ 0.020 & 14.5 & 43.9 & 156.6 & 1.75\\ 0.026 & 31.8 & 61.8 & 133.5 & 2.10\\ 0.032 & 47.7 & 80.2 & 113.9 & 2.66\\\bottomrule\end{tabular}
-\caption{Fourteen points at distance $r=2$ (just above); areas in units of $10^{-4}$. The scheme needs a value below $1$ in the last column.}\label{t14}\end{table}
+\caption{Fourteen points at distance $r=2$ (just above); areas in units of $10^{-4}$. The criterion needs a value below $1$ in the last column.}\label{t14}\end{table}
 
-So better numerical bounds cannot help here; the inequality itself must be improved. Lemma~\ref{first} is wasteful in two ways. It adds the shortfalls of all partners, although a piece of the core counts as lost only if \emph{no} partner protects it, and it uses the excess of a single partner. An inequality for pairs of partners would recover part of both. Another freedom is not used at all: the average gives all rotations the same weight, while a set with many distances near $2$ is close to a piece of the lattice itself, and then some orientations are much better than others.
+So sharper values of $\Kb$ and $\Eb$ do not rescue the criterion. This does not mean that inequality~\eqref{ineq} is exhausted. The criterion discards the negative terms of all pairs outside the window. Moreover, the extremal
+graph of Tur\'an's theorem needs many points close together, and these have a much larger excess. In fact, a numerical search over sets of fourteen points, for prices near $0.03$, found none that satisfies~\eqref{ineq}. If that is right, the averaging inequality
+as it stands also excludes counterexamples with fourteen points, and what is missing is a better way of counting. For fifteen points the search did find sets that satisfy~\eqref{ineq} at the prices we tried.
+
+Lemma~\ref{first} itself also leaves room. It adds the shortfalls of all partners, although a piece of the core counts as lost only if \emph{no} partner protects it, and it uses the excess of a single partner. An inequality for pairs of partners would recover part of both. Finally, the average gives all rotations the same weight,
+while a set with many distances near $2$ is close to a piece of the lattice, and then some orientations are much better than others.
 
 How large $\sigma$ really is remains wide open. We only know that $13\le\sigma\le42$.
 
 \section*{How this work was done}
-{\emph{[To be edited by the authors.]} The proof was found, and the formalization, the computations and this draft were produced, by Claude (Anthropic) working under the direction of the human author. The numerical values called ``true'' or ``numerical'' in the text, the curves in Figures~\ref{f1} and~\ref{f2} and Table~\ref{t14} are floating-point computations. They are illustrations, and the proof does not depend on them.}
+This paper is the result of a collaboration in which the mathematics was done by an AI system. The author asked whether the known bounds could be improved, suggested directions and chose among them, and decided what to
+pursue and publish. Claude (Anthropic) found the proof, wrote and ran the programs, wrote the formal proof in Lean, and wrote this text. Following the rules of arXiv, Claude is not listed as an author; the author takes responsibility for the
+contents.
+
+Theorem~\ref{main} does not rest on trust in either: its statement and complete proof are checked by Lean's kernel. This does not extend to the exposition here, nor to the numerical values called ``true'' or ``numerical'' in the text, the search over sets of fourteen points, the curves in Figures~\ref{f1} and~\ref{f2} and
+Table~\ref{t14}. Those are floating-point computations; they are illustrations, and the proof does not depend on them.
 
 \begin{thebibliography}{9}\itemsep2pt
 \bibitem{AHIU} G.~Aloupis, R.~A. Hearn, H.~Iwasawa and R.~Uehara, \emph{Covering points with disjoint unit disks}, Proc.\ 24th Canadian Conference on Computational Geometry (CCCG 2012), 41--46.
 \bibitem{BN} S.~Bundo and T.~Nakai, \emph{Improved bounds for two unit disk covering problems}, \href{https://arxiv.org/abs/2612.13642}{arXiv:2612.13642}, 2026.
-\bibitem{Inaba} N.~Inaba, \emph{Ten dots} (in Japanese), 2008, \url{http://inabapuzzle.com/hirameki/suuri_4.html}.
-\bibitem{P} P.~Perrault, \emph{Any 12 points can be covered by disjoint unit disks}, \href{https://arxiv.org/abs/2612.16399}{arXiv:2612.16399}, 2026.
+\bibitem{Inaba} N.~Inaba, \emph{Ten dots} (in Japanese), 2008, \url{http://inabapuzzle.com/hirameki/suuri_4.html}; solution: \url{http://inabapuzzle.com/hirameki/suuri_ans4.html}.
+\bibitem{P} P.~Perrault, \emph{Any 12 points can be covered by disjoint unit disks}, \href{https://arxiv.org/abs/2612.16399}{arXiv:2612.16399}, 2026. Formalization: \url{https://github.com/p2perrault/cover12points}.
 \end{thebibliography}
 \end{document}
