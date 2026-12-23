@@ -57,7 +57,7 @@ The set is the hardest we know for a packing in a fixed orientation. It is not a
 
 \emph{There is little room for the shares.} For one of the given points, take the hexagon whose center is the shift that places a disk center on this point, as in Figure~\ref{f0} for the orange point. Then the distance of a shift from the center of the hexagon equals the distance of the point from its nearest disk center. The share of the point cannot enter the unit disk around this center: a shift there has our point at distance less than~$1$, and if our point were also the farthest, the shift would cover all thirteen points. So the share must fit into the six corners of the hexagon outside the disk. Their total area is $2\sqrt3-\pi\approx0.322$. On average, the share itself takes up $0.266$ of this. That leaves only $0.322-0.266=0.056$ for the other twelve points to take away.
 
-\emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
+\emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two, whether or not a third point is farther still. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
 \emph{Shortfall and excess.} To measure this we take a slightly larger disk, and call its part inside the hexagon the \emph{core}. The part of the core outside the unit disk has area $0.094$. If the twelve regions covered all of it, they would take away at least $0.094$. This cannot happen for every one of the thirteen points, since the average is only $0.056$. So a part of the core must be left to the share of our point, on average of area at least $0.094-0.056=0.038$ (Figure~\ref{f4}).
 We charge each piece of this part to another point, one whose region reaches the unit circle in that direction but stops short of the piece. This is the \emph{shortfall} of that other point. If a region extends beyond the core, that is its \emph{excess}, and it counts against the shortfall. So the
@@ -77,14 +77,14 @@ thirteen points, the twelve shortfalls minus one excess stay below twelve times 
 Let $\La=\mathbb Z(2,0)+\mathbb Z(1,\sqrt3)$, the centers of the densest lattice packing of unit disks, and let $d(x,y)=\min_{\lambda\in\La}|x-y-\lambda|$. Let $\Hex$ be the closed Voronoi cell of~$0$: the regular hexagon of
 inradius~$1$, circumradius $2/\sqrt3$ and area $2\sqrt3$. For $y\in\Hex$ we have $d(y,0)=|y|$. For a point $x$ put
 \[ W(x)=\{y:\ |y|<|y-c|\ \text{for all } c\in x+\La\}, \]
-the points nearer to $0$ than to every copy of~$x$. Think of $0$ as our point and of $x$ as the position of another point relative to it. Then $W(x)$ is the region that this other point takes away from ours, like the blue region in Figure~\ref{f4}: the shifts for which it is the farther of the two. It is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
+the points nearer to $0$ than to every copy of~$x$. In terms of shares: suppose that there are only two points, ours at~$0$ and another one at~$x$. Then the hexagon is divided into two shares, and $W(x)$ is the share of the other point. (With more points, its share is usually smaller, because a third point can be farther still.) The blue region in Figure~\ref{f4} is an example. The set $W(x)$ is an intersection of half-planes, hence convex. (If $x\in\La$, it is empty.)
 
 Let $n\ge2$, and suppose that $p_1,\dots,p_n$ are \emph{not} covered by any rotated and shifted copy of the packing. Fix a rotation angle $\alpha$, let $q_k$ be the point $p_k$ rotated by $\alpha$, and write $x_{jk}=q_j-q_k$ for the position of $q_j$ relative to $q_k$. Then every point of the plane is a bad shift:
 \begin{equation}\label{hole} \text{for every } z \text{ there is } j \text{ with } d(z,q_j)\ge1. \end{equation}
 
 Let
 \[ U_k=\Hex\cap\bigcup_{j\ne k}W(x_{jk}). \]
-This is everything that the other points take away from $q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange. The rest of the hexagon is the share of~$q_k$.
+The rest of the hexagon is the share of~$q_k$, because a shift belongs to the share of $q_k$ if no other point is farther. So $U_k$ is everything that the other points take away from~$q_k$: in Figure~\ref{f4}, the part of the hexagon that is not orange.
 
 The first lemma says that the other points cannot take away too much on average, because the $n$ shares together must contain every shift.
 
