@@ -5,3 +5,4 @@ __pycache__/
 *.out
 arxiv.tar.gz
 thirteen.txt
+search/exact-covers/ec

@@ -53,7 +53,7 @@ This cell is a regular hexagon of area $2\sqrt3\approx3.464$. We divide the plan
 
 \begin{figure}[!ht]\centering\includegraphics[width=.8\textwidth]{fig/fig0.pdf}
 \caption{A set of thirteen points. Left: a shift of the packing that misses the orange point; the blue point is covered. Right: one cell of the plane of shifts, divided into the thirteen shares; those of the orange and the blue point are filled. A position here stands for a shift, not for a point: the centre of the hexagon is the shift that places a disk centre on the orange point. The crosses mark the same shift in both pictures, which have the same scale.
-The set is the hardest we know for a packing in a fixed orientation. It is not a counterexample: about $5\%$ of the shifts miss no point.}\label{f0}\end{figure}
+The set is the hardest we know for a packing in a fixed orientation. It is not a counterexample: about $5\%$ of the shifts miss no point. An interactive version is at \url{https://dbenbenn.github.io/thirteen-points/}.}\label{f0}\end{figure}
 
 \emph{Every shift misses a point.} By assumption, for every shift some point has distance at least~$1$ from its nearest disk centre. This holds in particular for the farthest point. So the share of a point contains only shifts that miss it.
 
@@ -211,6 +211,8 @@ contents.
 
 Theorem~\ref{main} does not rest on trust in either: its statement and complete proof are checked by Lean's kernel. This does not extend to the exposition here, nor to the numerical values called ``true'' or ``numerical'' in the text, the search over sets of fourteen points, the curves in Figures~\ref{f1} and~\ref{f2} and
 Table~\ref{t14}. Those are floating-point computations; they are illustrations, and the proof does not depend on them.
+
+The source of this paper, the programs for the figures, and related search programs are at \url{https://github.com/dbenbenn/thirteen-points}.
 
 \begin{thebibliography}{9}\itemsep2pt
 \bibitem{AHIU} G.~Aloupis, R.~A. Hearn, H.~Iwasawa and R.~Uehara, \emph{Covering points with disjoint unit disks}, Proc.\ 24th Canadian Conference on Computational Geometry (CCCG 2012), 41--46.

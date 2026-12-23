@@ -1,4 +1,21 @@
 # Every thirteen points in the plane can be covered by disjoint unit disks
 
-Paper draft. `thirteen.tex`, figures in `fig/` (`data.py` computes the curves, `plots.py` draws them), `build.sh` typesets and makes `arxiv.tar.gz`,
-`ARXIV.md` has the text for the arXiv form, `referee/` the pre-submission referee report and its programs. Submitted versions are tagged (`v1`, ...).
+Let σ be the largest n such that every n points in the plane can be covered by pairwise disjoint open unit disks. We prove **σ ≥ 13**
+(previously σ ≥ 12: Bundo–Nakai, [arXiv:2612.13642](https://arxiv.org/abs/2612.13642), and Perrault, [arXiv:2612.16399](https://arxiv.org/abs/2612.16399)).
+
+- **Paper (draft):** [thirteen.pdf](thirteen.pdf)
+- **Interactive picture of the main idea:** https://dbenbenn.github.io/thirteen-points/
+- **Formal proof in Lean:** [`DisjointUnitDisks.thirteen_points`](https://prove2.me/theorems/b00136e0-4ab2-5053-b318-ef158b4efdca) on prove2.me
+
+By David Benbennick, using Claude, an AI model by Anthropic. Claude found the proof and wrote the programs, the formal proof and the text; see the last section of the paper.
+
+## Contents
+
+| | |
+|---|---|
+| `thirteen.tex`, `fig/`, `build.sh` | the paper; `fig/data.py` computes the curves, `plots.py` and `shares.py` draw the figures |
+| `docs/` | the interactive page |
+| `search/` | programs for related questions: see [search/README.md](search/README.md) |
+| `referee/` | report of an AI referee on an earlier version of the draft, with its programs; the findings have been addressed |
+
+The programs in `search/` are not part of the proof.
