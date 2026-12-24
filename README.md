@@ -6,7 +6,7 @@ Let σ be the largest n such that every n points in the plane can be covered by 
 - **Paper (draft):** [thirteen.pdf](thirteen.pdf)
 - **Interactive picture of the main idea:** https://dbenbenn.github.io/thirteen-points/
 - **Interactive version of Figure 3 (shortfall and excess):** https://dbenbenn.github.io/thirteen-points/shortfall.html
-- **Forty points that disjoint disks cannot cover (σ ≤ 39), interactive:** https://dbenbenn.github.io/thirteen-points/forty.html. This is a separate result, not in the paper; [proved in Lean](https://prove2.me/theorems/8eaffbc7-31b4-5e44-bdbf-37abfab61ad3) on prove2.me
+- **Thirty-nine points that disjoint disks cannot cover (σ ≤ 38), interactive:** https://dbenbenn.github.io/thirteen-points/disjoint.html. This is a separate result, not in the paper; [proved in Lean](https://prove2.me/theorems/e868173e-a219-55c4-aa77-49ec68747604) on prove2.me. An earlier set has [40 points](https://dbenbenn.github.io/thirteen-points/forty.html)
 - **132 points that cannot be covered exactly once (σ̂ ≤ 131), interactive:** https://dbenbenn.github.io/thirteen-points/exact.html. Also separate from the paper; [proved in Lean](https://prove2.me/theorems/0f4c549a-3606-5c13-b562-56bffe7d1035) on prove2.me
 - **Formal proof in Lean:** [`DisjointUnitDisks.thirteen_points`](https://prove2.me/theorems/b00136e0-4ab2-5053-b318-ef158b4efdca) on prove2.me
 

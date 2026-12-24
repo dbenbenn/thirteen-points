@@ -22,7 +22,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid 
 <div class="bar"><label><input id="push" type="checkbox" checked> a dragged disk pushes the others away</label></div>
 <p id="help" class="mut">Click a point to see disjoint disks that cover all the others. Double-click an empty place to add a disk there; drag a disk out of the picture to remove it. With the keyboard: arrow keys move the selected disk (with Shift in tiny steps), N selects the next disk, Delete removes it.</p>
 <h2 style="font-size:1.1rem;margin:1.4em 0 0">What this shows</h2>
-<p>Let σ be the largest number such that every σ points in the plane can be covered by disjoint open disks of radius 1. These 40 points show that σ ≤ 39. The previous bound was σ ≤ 42, from a set of 43 points by <a href="https://arxiv.org/abs/2612.13642">Bundo and Nakai</a>. In the other direction, σ ≥ 13: see <a href="./">the plane of shifts</a>.</p>
+<p>Let σ be the largest number such that every σ points in the plane can be covered by disjoint open disks of radius 1. These 40 points show that σ ≤ 39. The bound before was σ ≤ 42, from a set of 43 points by <a href="https://arxiv.org/abs/2612.13642">Bundo and Nakai</a>. By now there is a <a href="disjoint.html">set of 39 points</a>, which shows that σ ≤ 38. In the other direction, σ ≥ 13: see <a href="./">the plane of shifts</a>.</p>
 <p>That no disjoint disks cover these points is <a href="https://prove2.me/theorems/8eaffbc7-31b4-5e44-bdbf-37abfab61ad3">proved in Lean</a>, a language for proofs that a computer checks. The points were found by a computer search. Their coordinates are multiples of 1/256, and they have no symmetry.</p>
 <p class="mut">“Closest to covering all 40” is the best arrangement we found: every point is within 1.00015 of a center. A point is covered only when its distance is less than 1. If the disks may overlap, but no point may lie in two of them, there is <a href="exact.html">a set of 132 points</a>. <a href="https://github.com/dbenbenn/thirteen-points">Source</a>.</p>
 </main><script>
@@ -61,7 +61,7 @@ function paint(){const s=Math.min(2.5,devicePixelRatio||1),W=Math.max(200,Math.r
  C.forEach((c,k)=>{const on=k==sel;g.beginPath();g.arc(X(c),Y(c),u-(on?1.1:.6)*z,0,7);g.lineWidth=(on?2.4:1.2)*z;g.strokeStyle=on?bl:col('--line');g.stroke();g.lineWidth=1.6*z;g.beginPath();g.moveTo(X(c)-6*z,Y(c));g.lineTo(X(c)+6*z,Y(c));g.moveTo(X(c),Y(c)-6*z);g.lineTo(X(c),Y(c)+6*z);g.stroke()});
  const D=dist(C),miss=P.map((p,i)=>i).filter(i=>!(D[i][0]<1));
  P.forEach((p,i)=>{const m=!(D[i][0]<1);g.beginPath();g.arc(X(p),Y(p),(i==hov?6.5:4.5)*z,0,7);g.fillStyle=m?or:ink;g.fill();g.lineWidth=1.5*z;g.strokeStyle=bg;g.stroke();if(m){g.beginPath();g.arc(X(p),Y(p),(i==hov?11:9)*z,0,7);g.strokeStyle=or;g.lineWidth=1.8*z;g.stroke()}});
- const n=40-miss.length,far=Math.max(...miss.map(i=>D[i][0]));let t=C.length?(n==39?'39 of 40 points covered: the best possible':n+' of 40 points covered'):'No disks',v='';
+ const n=P.length-miss.length,far=Math.max(...miss.map(i=>D[i][0]));let t=C.length?n+' of '+P.length+' points covered'+(n==P.length-1?': the best possible':''):'No disks',v='';
  if(note)v=note;else if(C.length&&miss.length)v=(miss.length==1?'The point left out is ':miss.length+' points are left out. The farthest is ')+(far<1.01?far.toFixed(5):far.toFixed(3))+' from the nearest center; it would have to be less than 1.';note='';
  if($('say').textContent!=t)$('say').textContent=t;$('more').textContent=v;
  $('del').disabled=!C.length;$('undo').disabled=!hist.length;$('add').disabled=C.length>=MAXD}
@@ -79,6 +79,6 @@ A.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const s=e.shiftKey?.000
  if(d&&C.length){e.preventDefault();const c=C[sel],N=move(C,sel,[c[0]+d[0],c[1]+d[1]]);if(N){save();C=N;mode='';out=-1;tidy();draw()}}
  else if(e.key=='n'||e.key=='N'){sel=C.length?(sel+1)%C.length:0;draw()}else if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();remove(sel)}};
 $('add').onclick=()=>place();$('del').onclick=()=>remove(sel);$('undo').onclick=()=>{if(hist.length){[C,sel,out,mode]=hist.pop();draw()}};$('reset').onclick=()=>show(START,'',-1);$('near').onclick=()=>show(DATA.near,'near',-1);
-let last=39;const step=d=>{last=((out>=0?out:last)+d+40)%40;leave(last)};$('one').onclick=$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
+let last=P.length-1;const step=d=>{last=((out>=0?out:last)+d+P.length)%P.length;leave(last)};$('one').onclick=$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);
 new ResizeObserver(draw).observe(A);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);draw();
 </script></body></html>
