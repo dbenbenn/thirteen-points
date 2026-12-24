@@ -137,11 +137,14 @@ The budget drops quickly with~$n$: for Perrault's price $c=0.0162$,
 
 Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay below the budget $\beta_{12}$ except in two places. For distances up to $0.2$ they exceed it, and there the mean excess $\Eb$, which is large for such close pairs, makes up the difference. Near $r=2$ they exceed it slightly, and this is repaired by Tur\'an's theorem. Perrault's bounds are nowhere below the budget $\beta_{13}$. But the true mean is, except in the same two places: for small~$r$, between about $0.01$ and~$0.17$, and in a spike at $r=2$.
 
-It is instructive to see where the bound loses. As $r\to\infty$ it tends to $30.2\ee4$, while the mean of $K$ over the torus, to which $\Kb(r)$ converges, is about $8.9\ee4$. The factor $3.4$ has two sources of similar size.
+It is instructive to see where the bound loses. As $r\to\infty$ it tends to $30.2\ee4$, while the mean of $K$ over the torus, to which $\Kb(r)$ converges, is exactly $(|\Core|-\pi)^2/(4\sqrt3)\approx8.9\ee4$. The factor $3.4$ has two sources of similar size.
 \begin{itemize}\itemsep2pt
-\item Perrault bounds $K(x)$ by a sum over the copies of $x$ of a function of their distance alone, replacing the price by its largest value~$c$. The torus mean of this majorant is exactly $2\pi^2c^2/(2\sqrt3)\approx15.0\ee4$. This costs a factor~$1.7$.
+\item Perrault bounds $K(x)$ by a sum over the copies of $x$ of a function of their distance alone, replacing the price by its largest value~$c$. The torus mean of this majorant is exactly $2\pi^2c^2/(2\sqrt3)\approx15.0\ee4$: the same formula, with the area $2\pi c$ of the whole ring $1\le|y|^2\le1+2c$ in place of the area $|\Core|-\pi$ of its part in the hexagon. This costs a factor~$1.7$.
 \item The circular means of the majorant are then estimated by an elegant line-integral inequality, uniformly in the distance. This costs the remaining factor~$2.0$.
 \end{itemize}
+The formula for the mean of $K$ has a short proof. Let $R$ be the part of the core outside the open unit disk, of area $|\Core|-\pi$. For $y\in R$ and $u=y/|y|$, the point $y$ is in the shortfall region of~$x$ exactly when some copy of $x$ lies in the closed disk of radius $|y|$ about~$y$, but none in the open unit disk about~$u$, which is contained in it.
+Modulo $\La$, the points at distance at most $\rho$ from a given point fill the same area as the part of the hexagon within distance $\rho$ of~$0$. So the points $x$ in question have the same area as $\{z\in R:|z|\le|y|\}$. Integrating over $y\in R$ gives $\frac12|R|^2$, and dividing by the area $2\sqrt3$ of the hexagon gives the mean. Without the hexagon, the same argument gives the mean of the majorant.
+
 Nothing in this is wasteful for twelve points, where it suffices. For thirteen, we compute $\Kb$ and $\Eb$ themselves.
 
 \begin{remark} The price need not even change. Numerically, the three conditions of Section~\ref{s:crit} hold for thirteen points with $c=0.0162$ as well. We take $c=\frac1{50}$ because it leaves more room: outside $[1.96,2.04]$ and for $r\ge0.3$ the largest true value of $\Kb/\beta_{13}$ drops from $0.77$ to~$0.67$.\end{remark}
