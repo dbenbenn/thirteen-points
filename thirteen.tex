@@ -12,7 +12,7 @@
 \title{Every thirteen points in the plane\\ can be covered by disjoint unit disks}
 \author{David Benbennick\\[2pt] \normalsize using Claude, an AI model by Anthropic\thanks{Claude found the proof, wrote the programs and the formal proof, and wrote this text, prompted and
 directed by the author. See ``How this work was done'' at the end.}}
-\date{\textbf{Draft}, version 1, 23 December 2026}
+\date{\textbf{Draft} of version 2}
 \begin{document}\maketitle
 \begin{abstract}\noindent
 Let $\sigma$ be the largest $n$ such that every $n$ points in the plane can be covered by pairwise disjoint open unit disks. We prove
@@ -51,13 +51,13 @@ Before the formulas, here is the structure of the proof in words. Suppose that t
 
 \emph{The plane of shifts.} Fix the orientation of the packing. A shift of it is determined by the position $z$ of one disk center. So take a second copy of the plane, in which every point~$z$ represents a shift. Points that differ by a lattice vector represent the same shift, so one cell of the lattice contains every shift once.
 This cell is a regular hexagon of area $2\sqrt3\approx3.464$. We divide the plane of shifts among the thirteen given points: a shift belongs to the point that is farthest from its nearest disk center (Figure~\ref{f0}). This is a farthest-point Voronoi diagram, for distances modulo the lattice. We call the region of a point its
-\emph{share}. The average share has area $2\sqrt3/13\approx0.266$.
+\emph{share}. The average share has area $2\sqrt3/13\approx0.2665$.
 
 \begin{figure}[!ht]\centering\includegraphics[width=.8\textwidth]{fig/fig0.pdf}
 \caption{A set of thirteen points. Left: a shift of the packing that misses the orange point; the blue point is covered. Right: one cell of the plane of shifts, divided into the thirteen shares; those of the orange and the blue point are filled. A position here stands for a shift, not for a point: the center of the hexagon is the shift that places a disk center on the orange point. The crosses mark the same shift in both pictures, which have the same scale.
-The set is the hardest we know for a packing in a fixed orientation. It is not a counterexample: about $5\%$ of the shifts miss no point. An interactive version is at \url{https://dbenbenn.github.io/thirteen-points/}.}\label{f0}\end{figure}
+The set is the hardest we know for a packing in a fixed orientation. It is not a counterexample: about $5\%$ of the shifts miss no point. Its coordinates are in the file \texttt{fig/p13.json} of the repository named at the end. An interactive version is at \url{https://dbenbenn.github.io/thirteen-points/}.}\label{f0}\end{figure}
 
-\emph{There is little room for the shares.} For one of the given points, take the hexagon whose center is the shift that places a disk center on this point, as in Figure~\ref{f0} for the orange point. Then the distance of a shift from the center of the hexagon equals the distance of the point from its nearest disk center. The share of the point cannot enter the unit disk around this center: a shift there has our point at distance less than~$1$, and if our point were also the farthest, the shift would cover all thirteen points. So the share must fit into the six corners of the hexagon outside the disk. Their total area is $2\sqrt3-\pi\approx0.322$. On average, the share itself takes up $0.266$ of this. That leaves only $0.322-0.266=0.056$ for the other twelve points to take away.
+\emph{There is little room for the shares.} For one of the given points, take the hexagon whose center is the shift that places a disk center on this point, as in Figure~\ref{f0} for the orange point. Then the distance of a shift from the center of the hexagon equals the distance of the point from its nearest disk center. The share of the point cannot enter the unit disk around this center: a shift there has our point at distance less than~$1$, and if our point were also the farthest, the shift would cover all thirteen points. So the share must fit into the six corners of the hexagon outside the disk. Their total area is $2\sqrt3-\pi\approx0.3225$. On average, the share itself takes up $0.2665$ of this. That leaves only $0.3225-0.2665=0.056$ for the other twelve points to take away.
 
 \emph{But the other points must take more.} Another point takes away from ours the shifts for which it is the farther of the two, whether or not a third point is farther still. In the hexagon, this is a region with straight sides. Together, the twelve regions must cover the whole unit disk, because no shift there belongs to the share of our point. Regions with straight sides cannot cover a disk without sticking out into the corners. The question is how much they must stick out.
 
@@ -135,7 +135,7 @@ The budget drops quickly with~$n$: for Perrault's price $c=0.0162$,
 \begin{figure}[t]\centering\includegraphics[width=.92\textwidth]{fig/fig1.pdf}
 \caption{Perrault's price $c=0.0162$. Gray: the certified upper bounds for the mean shortfall from Tables~1, 2, 4 and~6 of~\cite{P}. Orange: its true value (numerical). Dashed: the budgets for twelve and thirteen points.}\label{f1}\end{figure}
 
-Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay below the budget $\beta_{12}$ except in two places. For distances up to $0.2$ they exceed it, and there the mean excess $\Eb$, which is large for such close pairs, makes up the difference. Near $r=2$ they exceed it slightly, and this is repaired by Tur\'an's theorem. Perrault's bounds are nowhere below the budget $\beta_{13}$. But the true mean is, except in the same two places: for small~$r$, up to about~$0.17$, and in a spike at $r=2$.
+Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay below the budget $\beta_{12}$ except in two places. For distances up to $0.2$ they exceed it, and there the mean excess $\Eb$, which is large for such close pairs, makes up the difference. Near $r=2$ they exceed it slightly, and this is repaired by Tur\'an's theorem. Perrault's bounds are nowhere below the budget $\beta_{13}$. But the true mean is, except in the same two places: for small~$r$, between about $0.01$ and~$0.17$, and in a spike at $r=2$.
 
 It is instructive to see where the bound loses. As $r\to\infty$ it tends to $30.2\ee4$, while the mean of $K$ over the torus, around which $\Kb(r)$ oscillates, is about $8.9\ee4$. The factor $3.4$ has two sources of similar size.
 \begin{itemize}\itemsep2pt
@@ -192,7 +192,7 @@ Theorem~\ref{facts} concerns two explicit functions of one variable, but the bou
 
 \emph{Triangles instead of integrals.} By symmetry it suffices to look at a sector of $30^\circ$, for twelve images of~$x$. Cut the sector into narrow cells by rays from~$0$, so that each cell is a thin wedge with its tip at~$0$. In such a wedge, the core ends at an edge of the hexagon or at an arc of its circle, which we replace by a tangent. So the core in the cell is contained in a triangle: the part of the wedge between~$0$ and a straight line across it. For $x\notin\La$ the set $W(x)$ is convex and contains~$0$. So in the cell it contains a second triangle, spanned by $0$ and the points where the boundary of $W(x)$ meets the two rays; where such a point lies beyond the line, we take the point on the line instead. The shortfall in the cell is at most the difference of the areas of the two triangles. The excess is bounded below in the same way, by a triangle inside $W(x)\cap\Hex$ that reaches beyond the line. Cells in which the shortfall region starts or ends are bisected further.
 
-\emph{Whole disks of $x$.} The distance along a ray to the bisector between $0$ and a copy $x'$ of~$x$ is $|x'|^2/(2u\cdot x')$, where $u$ is the unit vector along the ray and $u\cdot x'>0$. Its minimum when $x'$ runs over a small disk has a simple closed form, so each evaluation gives a bound valid on a whole disk of positions~$x$.
+\emph{Whole disks of $x$.} The distance along a ray to the bisector between $0$ and a copy $x'$ of~$x$ is $|x'|^2/(2u\cdot x')$, where $u$ is the unit vector along the ray and $u\cdot x'>0$. Its minimum when $x'$ runs over a small disk has a simple closed form: for the disk with center $z$ and radius $\rho<|z|$ it is $(|z|^2-\rho^2)/(2(u\cdot z+\rho))$, if $u\cdot z+\rho>0$. So each evaluation gives a bound valid on a whole disk of positions~$x$.
 
 \emph{Averaging.} For most distances we tabulate upper bounds of $K$ on $512\times448$ small rectangles, which divide the rectangle $0\le p\le1$, $0\le q\le\frac12$ (enough by symmetry), and bound $\Kb(r)$ by a sum over the rectangles that meet the circle, for a whole interval of~$r$ at once. For large $r$ a coarser table suffices. Closest to $r=2$ and for small $r$, where the bounds must be sharper, we work directly in narrow polar cells.
 
@@ -222,7 +222,7 @@ as it stands also excludes counterexamples with fourteen points, and what is mis
 Lemma~\ref{first} itself also leaves room. It adds the shortfalls of all partners, although only the joint shortfall is really lost, and it uses the excess of a single partner. An inequality for pairs of partners would recover part of both. Finally, the average gives all rotations the same weight,
 while a set with many distances near $2$ is close to a piece of the lattice, and then some orientations are much better than others.
 
-How large $\sigma$ really is remains wide open. We only know that $13\le\sigma\le42$.
+How large $\sigma$ really is remains wide open. The bounds in this paper and in~\cite{BN} are $13\le\sigma\le42$. A set of $40$ points that disjoint unit disks cannot cover, found after the first version of this paper, improves the upper bound to $\sigma\le39$; its formal proof is public as \href{https://prove2.me/theorems/8eaffbc7-31b4-5e44-bdbf-37abfab61ad3}{\texttt{DisjointUnitDisks.\allowbreak not\_coverable\_\allowbreak P40\_\allowbreak and\_\allowbreak sigma\_le\_39}}.
 
 \section*{How this work was done}
 This paper is the result of a collaboration in which the mathematics was done by an AI system. The author asked whether the known bounds could be improved, suggested directions and chose among them, and decided what to
