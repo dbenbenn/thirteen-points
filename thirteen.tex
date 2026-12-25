@@ -135,7 +135,7 @@ The budget drops quickly with~$n$: for Perrault's price $c=0.0162$,
 \begin{figure}[t]\centering\includegraphics[width=.92\textwidth]{fig/fig1.pdf}
 \caption{Perrault's price $c=0.0162$. Gray: the certified upper bounds for the mean shortfall from Tables~1, 2, 4 and~6 of~\cite{P}. Orange: its true value (numerical). Dashed: the budgets for twelve and thirteen points.}\label{f1}\end{figure}
 
-Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay below the budget $\beta_{12}$ except in two places. For distances up to $0.2$ they exceed it, and there the mean excess $\Eb$, which is large for such close pairs, makes up the difference. Near $r=2$ they exceed it slightly, and this is repaired by Tur\'an's theorem. Perrault's bounds are nowhere below the budget $\beta_{13}$. But the true mean is, except in the same two places: for small~$r$, between about $0.01$ and~$0.17$, and in a spike at $r=2$.
+Figure~\ref{f1} compares the bounds in~\cite{P} with a numerical evaluation of $\Kb$. The bounds stay below the budget $\beta_{12}$ except in two places. For distances up to $0.2$ they exceed it, and there the mean excess $\Eb$, which is large for such close pairs, makes up the difference. Near $r=2$ they exceed it slightly, and this is repaired by Tur\'an's theorem. Perrault's bounds are nowhere below the budget $\beta_{13}$. But the true mean is, at every distance up to~$48$ (larger ones will not be needed), except in the same two places: for small~$r$, between about $0.01$ and~$0.17$, and in a spike at $r=2$.
 
 It is instructive to see where the bound loses. As $r\to\infty$ it tends to $30.2\ee4$, while the mean of $K$ over the torus, to which $\Kb(r)$ converges, is exactly $(|\Core|-\pi)^2/(4\sqrt3)\approx8.9\ee4$. The factor $3.4$ has two sources of similar size.
 \begin{itemize}\itemsep2pt
@@ -147,7 +147,7 @@ Modulo $\La$, the points at distance at most $\rho$ from a given point fill the 
 
 Nothing in this is wasteful for twelve points, where it suffices. For thirteen, we compute $\Kb$ and $\Eb$ themselves.
 
-\begin{remark} The price need not even change. Numerically, the three conditions of Section~\ref{s:crit} hold for thirteen points with $c=0.0162$ as well. We take $c=\frac1{50}$ because it leaves more room: outside $[1.96,2.04]$ and for $r\ge0.3$ the largest true value of $\Kb/\beta_{13}$ drops from $0.77$ to~$0.67$.\end{remark}
+\begin{remark} The price need not even change. Numerically, the three conditions of Section~\ref{s:crit} hold for thirteen points with $c=0.0162$ as well. We take $c=\frac1{50}$ because it leaves more room: for $0.3\le r\le48$ outside $[1.96,2.04]$ the largest true value of $\Kb/\beta_{13}$ drops from $0.77$ to~$0.67$.\end{remark}
 
 \section{The criterion for thirteen points}\label{s:crit}
 From now on $c=\frac1{50}$, so $\Core$ is the part of the hexagon in the disk of squared radius $\frac{26}{25}$, and $\beta=\beta_{13}=31.56\ee4$. Figure~\ref{f2} shows both means in units of~$\beta$. The spike at $r=2$ reaches $1.39\,\beta$. It is real: when $|x|$ is slightly more than~$2$, the bisector between $0$ and $x$ just clears the unit circle and cuts off nearly all of the core there.
